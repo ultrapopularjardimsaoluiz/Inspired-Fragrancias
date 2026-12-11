@@ -1,0 +1,38 @@
+{
+  "background_color": "#000000",
+  "description": "Inspired Brasil Fragrâncias: 107 perfumes inspirados em versão Eau de Parfum, frasco de 50ml.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "180x180",
+      "src": "apple-touch-icon.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "https://ultrapopularjardimsaoluiz.github.io/Inspired-Fragrancias/",
+  "lang": "pt-BR",
+  "name": "Inspired Fragrâncias",
+  "scope": "https://ultrapopularjardimsaoluiz.github.io/Inspired-Fragrancias/",
+  "short_name": "Inspired",
+  "start_url": "https://ultrapopularjardimsaoluiz.github.io/Inspired-Fragrancias/",
+  "theme_color": "#000000"
+}

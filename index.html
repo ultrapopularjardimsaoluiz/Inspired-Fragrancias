@@ -1,0 +1,1551 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="shortcut icon" type="image/x-icon" href="assets/favicon.ico" />
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+<link rel="apple-touch-icon-precomposed" href="assets/apple-touch-icon.png" />
+<link rel="manifest" href="assets/manifest.webmanifest" />
+<meta name="theme-color" content="#000000" />
+<meta name="application-name" content="Inspired Fragrâncias" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Inspired" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<title>Inspired Fragrâncias — Perfumes Inspirados 50ml</title>
+<meta name="description" content="Inspired Brasil Fragrâncias: 107 perfumes inspirados em versão Eau de Parfum, frasco de 50ml. Feitos um por um no nosso studio, desde 2022. Pedido pelo WhatsApp." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#ffffff; --bg-soft:#f7f5f0; --bg-soft2:#efeadf;
+    --ink:#14161c; --muted:#5d6169; --line:#e6e1d3;
+    --gold:#a8842c; --gold-2:#c9a24b; --gold-soft:#f3e9cf;
+    --card:#ffffff; --card-line:#e6e1d3;
+    --dark:#0a0f1a; --dark-2:#101827; --dark-ink:#f4ecd9; --dark-muted:#a9b0bd;
+    --wa:#1faa55; --wa-dark:#128c4a;
+    --off:#b8912f;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(20,22,28,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0f1a; --bg-soft:#0d1421; --bg-soft2:#111a2c;
+      --ink:#f2ead8; --muted:#a9b0bd; --line:#263046;
+      --gold:#d9b45c; --gold-2:#c9a24b; --gold-soft:#1d2740;
+      --card:#101827; --card-line:#263046;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif}
+  .gold{color:var(--gold)}
+  .italic{font-style:italic}
+
+  /* ---------- Topbar (Lab8 style) ---------- */
+  .topbar{background:#000;color:#f4ecd9;font-size:.82rem;position:relative;z-index:60}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px}
+  .topbar-msg{display:block;margin:0 auto;text-align:center;padding:6px 4px}
+  .topbar-msg b{color:var(--gold-2)}
+  .topbar button{background:none;border:0;color:#f4ecd9;font-size:1rem;padding:6px 10px;min-height:36px;min-width:36px}
+  .topbar-links{display:flex;gap:14px;font-size:.75rem;letter-spacing:.08em}
+  .topbar-links a{text-decoration:none;color:#d8d2c2}
+  @media(max-width:720px){.topbar-links{display:none}.topbar-msg{font-size:.76rem}}
+
+  /* ---------- Header ---------- */
+  header.site{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+  .header-in{display:flex;align-items:center;gap:22px;padding:12px 0}
+  .logo{text-decoration:none;line-height:1.05;flex-shrink:0;display:flex;align-items:center;gap:12px}
+  .logo-img{width:118px;height:54px;object-fit:cover;object-position:center 42%;border-radius:8px;border:1px solid #c9a24b;display:block}
+  .logo .l1{font-family:"Playfair Display",serif;font-weight:700;font-size:1.15rem;letter-spacing:.22em}
+  .logo .l1 span{color:var(--gold)}
+  .logo .l2{font-size:.55rem;letter-spacing:.32em;color:var(--gold);font-weight:700}
+  @media(max-width:560px){.logo-img{width:92px;height:46px}.logo-txt{display:none}}
+  /* Variations */
+  .grid-var{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:980px){.grid-var{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.grid-var{grid-template-columns:1fr}}
+  .var-card{border-radius:16px;overflow:hidden;color:#fff;box-shadow:var(--shadow)}
+  .var-card img{width:100%;height:300px;object-fit:cover;object-position:center top}
+  .var-card .var-body{padding:16px 18px 18px}
+  .var-card h3{margin:0 0 4px;font-size:1.15rem}
+  .var-card p{margin:0;font-size:.88rem;opacity:.92}
+  .var-rosa{background:linear-gradient(160deg,#8e3b52,#3d1220)}
+  .var-verde{background:linear-gradient(160deg,#245c3f,#0f2b1d)}
+  .var-preto{background:linear-gradient(160deg,#23242a,#05070c)}
+  .var-azul{background:linear-gradient(160deg,#1d4e79,#0b2238)}
+  /* Kits */
+  .grid-kits{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:820px){.grid-kits{grid-template-columns:1fr}}
+  .kit-card{background:var(--card);border:1px solid var(--card-line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .kit-card img{width:100%;height:380px;object-fit:cover;object-position:center top}
+  .kit-card .kit-body{padding:22px}
+  .kit-card h3{margin:0 0 6px;font-size:1.5rem}
+  .kit-price{font-family:"Playfair Display",serif;font-size:2rem;color:var(--gold);font-weight:700}
+  .kit-price s{font-size:1rem;color:var(--muted);font-family:"Manrope",sans-serif}
+  .kit-list{list-style:none;margin:14px 0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:.94rem}
+  .kit-list li::before{content:"✓ ";color:var(--gold);font-weight:800}
+  .kit-builder{background:var(--dark);color:var(--dark-ink);border-radius:18px;padding:28px;margin-top:26px}
+  .kit-builder h3{color:#f4ecd9}
+  .kb-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:24px}
+  @media(max-width:860px){.kb-grid{grid-template-columns:1fr}}
+  .kb-select{width:100%;padding:13px 14px;border-radius:10px;border:1.5px solid #33405c;background:#131d31;color:#e9e2cf;font:inherit;font-weight:700}
+  .kb-side{background:#101827;border:1px solid #263046;border-radius:14px;padding:20px}
+  .kb-total{font-family:"Playfair Display",serif;font-size:2rem;color:#ecd28a;font-weight:700}
+  .comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;margin-top:26px}
+  @media(max-width:820px){.comp-grid{grid-template-columns:1fr}}
+  .comp-grid img{border-radius:16px;width:100%;height:520px;object-fit:cover;object-position:center top;box-shadow:var(--shadow)}
+  nav.main{display:flex;gap:20px;margin-left:8px}
+  nav.main a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.04em;color:var(--ink);padding:8px 2px;white-space:nowrap}
+  nav.main a:hover{color:var(--gold)}
+  .header-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .searchbox{display:flex;align-items:center;border-bottom:1.5px solid var(--ink);min-width:170px}
+  .searchbox input{border:0;background:none;outline:none;font:inherit;font-size:.88rem;color:var(--ink);width:100%;padding:6px 4px}
+  .searchbox button{background:none;border:0;font-size:1rem;padding:4px 6px;color:var(--ink)}
+  .btn-wa-head{background:var(--wa);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:.85rem;text-decoration:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+  .btn-wa-head:hover{background:var(--wa-dark)}
+  @media(max-width:980px){nav.main{display:none}.searchbox{display:none}}
+  .subnav{display:none}
+  @media(max-width:980px){
+    .subnav{display:flex;gap:6px;flex-wrap:wrap;padding:0 20px 10px}
+    .subnav::-webkit-scrollbar{display:none}
+    .subnav a{flex-shrink:0;text-decoration:none;font-size:.8rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--ink)}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;background:var(--dark);color:var(--dark-ink);overflow:hidden}
+  .hero-bg{position:absolute;inset:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center right}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,9,16,.88) 0%,rgba(6,9,16,.62) 42%,rgba(6,9,16,.08) 72%)}
+  .hero-in{position:relative;padding:64px 0 58px;display:grid;grid-template-columns:minmax(0,600px) 1fr;gap:30px;align-items:end;min-height:520px}
+  .hero-badge{display:inline-block;border:1px solid var(--gold-2);color:#ecd9a0;border-radius:999px;padding:6px 14px;font-size:.72rem;font-weight:800;letter-spacing:.22em}
+  .hero h1{font-size:clamp(2.3rem,5.2vw,4rem);line-height:1.06;margin:18px 0 14px;font-weight:600}
+  .hero h1 em{color:#ecd28a}
+  .hero p.lead{color:#d9d4c6;max-width:46ch;margin:0 0 22px;font-size:1.02rem}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:10px;padding:13px 22px;font-weight:800;font-size:.95rem;border:1.5px solid transparent}
+  .btn-gold{background:var(--gold-2);color:#171106}
+  .btn-gold:hover{background:#dcbc66}
+  .btn-ghost{border-color:rgba(244,236,217,.5);color:#f4ecd9;background:rgba(0,0,0,.25)}
+  .btn-ghost:hover{border-color:#f4ecd9}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn-wa:hover{background:var(--wa-dark)}
+  .hero-prices{display:flex;flex-direction:column;gap:16px;align-items:flex-end;text-align:right;background:rgba(5,8,14,.58);border:1px solid rgba(201,162,75,.35);border-radius:16px;padding:20px 22px;backdrop-filter:blur(3px);justify-self:end;width:min(420px,100%)}
+  .hero-price .hp-top{font-size:.8rem;letter-spacing:.14em;font-weight:800;color:#e9dfc4}
+  .hero-price .hp-old{text-decoration:line-through;opacity:.75}
+  .hero-price .hp-big{font-family:"Playfair Display",serif;font-size:clamp(2rem,4vw,3.1rem);font-weight:700;color:#ecd28a;line-height:1}
+  .hero-price .hp-note{font-size:.8rem;color:#cfc9b8}
+  .off-bubble{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #f4ecd9;border-radius:50%;width:92px;height:92px;text-align:center;font-weight:800;font-size:.78rem;line-height:1.25;padding:8px;transform:rotate(6deg)}
+  @media(max-width:860px){
+    .hero-in{grid-template-columns:1fr;min-height:0;padding:44px 0 40px}
+    .hero-bg::after{background:linear-gradient(180deg,rgba(6,9,16,.82),rgba(6,9,16,.66))}
+    .hero-prices{align-items:flex-start;text-align:left;flex-direction:row;flex-wrap:wrap;gap:22px;justify-self:stretch;width:100%}
+  }
+
+  /* ---------- Benefits strip ---------- */
+  .benefits{border-bottom:1px solid var(--line);background:var(--bg)}
+  .benefits .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:20px;padding-bottom:20px}
+  .benefit{display:flex;gap:12px;align-items:flex-start}
+  .benefit svg{flex-shrink:0;margin-top:2px}
+  .benefit b{display:block;font-size:.92rem}
+  .benefit span{font-size:.82rem;color:var(--muted)}
+  @media(max-width:860px){.benefits .wrap{grid-template-columns:1fr 1fr}}
+  @media(max-width:460px){.benefits .wrap{grid-template-columns:1fr}}
+
+  .seals{background:var(--bg-soft);border-bottom:1px solid var(--line)}
+  .seals .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:14px;padding-bottom:14px}
+  .seal{border:1.5px solid var(--gold-2);color:var(--ink);border-radius:10px;padding:8px 14px;font-size:.8rem;font-weight:800;letter-spacing:.05em;display:inline-flex;gap:8px;align-items:center;background:var(--card)}
+  .seal small{font-weight:600;color:var(--muted);letter-spacing:0}
+  .aviso-estoque{border:1px solid var(--gold-2);background:var(--gold-soft);color:var(--ink);border-radius:12px;padding:13px 16px;font-size:.88rem;margin:0 0 22px}
+  .aviso-estoque b{color:var(--gold)}
+  .nota-ilustrativa{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+
+  /* ---------- Sections ---------- */
+  section.block{padding:56px 0}
+  section.block.soft{background:var(--bg-soft)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+  .sec-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin:0;font-weight:600;letter-spacing:.01em;text-transform:uppercase}
+  .sec-head h2 .thin{text-transform:none}
+  .sec-sub{color:var(--muted);max-width:70ch;margin:6px 0 26px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .tabs button{border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 18px;font-weight:800;font-size:.85rem}
+  .tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  @media (prefers-color-scheme: dark){.tabs button[aria-pressed="true"]{background:var(--gold-2);border-color:var(--gold-2);color:#171106}}
+
+  /* ---------- Product cards (Lab8 style) ---------- */
+  .grid-products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:1020px){.grid-products{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:760px){.grid-products{grid-template-columns:repeat(2,1fr);gap:12px}}
+  .pcard{background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+  .pcard-media{position:relative;aspect-ratio:4/4.4;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:#0a0f1a}
+  .pcard-media .halo{position:absolute;inset:0}
+  .pcard-media img.bottle-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .pcard-media .pcard-shade{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .badge-off{position:absolute;top:12px;right:12px;background:#efe3c2;color:#6d5410;font-weight:800;font-size:.74rem;border-radius:8px;padding:5px 9px;z-index:2}
+  .badge-code{position:absolute;top:12px;left:12px;border:1.5px solid var(--gold-2);color:var(--gold);background:rgba(255,255,255,.75);font-weight:800;font-size:.74rem;border-radius:8px;padding:4px 9px;z-index:2}
+  @media (prefers-color-scheme: dark){.badge-code{background:rgba(10,15,26,.7);color:#ecd28a}}
+  @media(max-width:760px){.badge-off{top:46px}}
+  .badge-premium{position:absolute;bottom:12px;left:12px;background:#171106;color:#ecd28a;font-weight:800;font-size:.7rem;letter-spacing:.08em;border-radius:8px;padding:5px 9px;z-index:2}
+  .pcard-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .pcard-cat{font-size:.7rem;font-weight:800;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+  .pcard-name{font-family:"Playfair Display",serif;font-size:1.18rem;font-weight:600;line-height:1.2;margin:0}
+  .pcard-ref{font-size:.82rem;color:var(--muted)}
+  .pcard-price{margin-top:6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .pcard-price .old{color:var(--muted);text-decoration:line-through;font-size:.88rem}
+  .pcard-price .now{font-size:1.28rem;font-weight:800}
+  .pcard-price .unit{font-size:.8rem;color:var(--muted)}
+  .pcard-price .duo{font-size:.8rem;color:var(--gold);font-weight:700;width:100%}
+  .pcard-price .duo s{color:var(--muted);font-weight:600}
+  .pcard-ml{font-size:.78rem;color:var(--muted);width:100%}
+  .pcard-ml b{color:var(--ink)}
+  .seal-off{display:inline-flex;align-items:center;gap:6px;background:#b8912f;color:#fff;font-weight:800;font-size:.74rem;letter-spacing:.06em;border-radius:999px;padding:5px 11px;margin-top:8px;width:fit-content}
+  .hero-trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+  .hero-trust span{border:1px solid rgba(201,162,75,.55);background:rgba(5,8,14,.45);color:#e9dfc4;border-radius:999px;padding:7px 13px;font-size:.8rem;font-weight:700}
+  .hero-trust b{color:#ecd28a}
+  .depo-box{border:1.5px dashed var(--line);border-radius:16px;padding:26px;background:var(--card);text-align:center}
+  .depo-box h3{margin:0 0 6px;font-size:1.3rem;font-weight:600}
+  .depo-box p{margin:0 auto 16px;color:var(--muted);max-width:56ch;font-size:.94rem}
+  .pcard-actions{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:8px}
+  .btn-pedir{background:var(--wa);color:#fff;border:0;border-radius:9px;padding:12px;font-weight:800;font-size:.92rem;display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none}
+  .btn-pedir:hover{background:var(--wa-dark)}
+  .btn-pir{background:none;border:1.5px solid var(--card-line);color:var(--gold);border-radius:9px;padding:10px;font-weight:700;font-size:.86rem}
+  .piramide{display:none;border-top:1px dashed var(--card-line);margin-top:10px;padding-top:10px;font-size:.84rem}
+  .piramide.open{display:block}
+  .piramide p{margin:4px 0}
+  .piramide b{color:var(--gold);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;display:block}
+
+  /* ---------- Carrossel Mais procurados ---------- */
+  .carousel-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .carousel-track::-webkit-scrollbar{display:none}
+  .carousel-track .pcard{flex:0 0 calc((100% - 54px)/4);scroll-snap-align:start}
+  @media(max-width:1020px){.carousel-track .pcard{flex-basis:calc((100% - 36px)/3)}}
+  @media(max-width:760px){.carousel-track .pcard{flex-basis:calc((100% - 18px)/2)}}
+  @media(max-width:560px){.carousel-track .pcard{flex-basis:84%}}
+  .carousel-track.dragging{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing;user-select:none}
+  .carousel-track img{-webkit-user-drag:none}
+  .carousel-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:2px}
+  .carousel-arrow{width:46px;height:46px;min-height:46px;border-radius:50%;border:1.5px solid var(--gold-2);background:var(--card);color:var(--gold);font-size:1.55rem;line-height:1;display:flex;align-items:center;justify-content:center;padding:0 0 4px;flex-shrink:0}
+  .carousel-arrow:hover:not(:disabled){background:var(--gold-2);color:#171106}
+  .carousel-arrow:disabled{opacity:.32;cursor:not-allowed}
+  .carousel-dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .carousel-dot{width:11px;height:11px;min-height:11px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;padding:0}
+  .carousel-dot.active{background:var(--gold-2);border-color:var(--gold-2);transform:scale(1.3)}
+
+  /* ---------- Premium banner ---------- */
+  .premium-banner{background:linear-gradient(120deg,#2b0d12,#571c1c 55%,#7a4416);color:#fdf3e0;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;box-shadow:var(--shadow)}
+  .premium-banner .pb-txt{padding:36px 34px}
+  .premium-banner h3{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 10px;font-weight:600;text-transform:uppercase}
+  .premium-banner p{color:#ecd9b8;max-width:48ch}
+  .premium-list{list-style:none;margin:18px 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .premium-list li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(236,217,184,.3);padding-bottom:7px;font-size:.95rem}
+  .premium-list b{color:#ffd98a;white-space:nowrap}
+  .premium-banner .pb-img{min-height:320px}
+  .premium-banner .pb-img img{width:100%;height:100%;object-fit:cover}
+  @media(max-width:820px){.premium-banner{grid-template-columns:1fr}.premium-banner .pb-img{min-height:230px;order:-1}}
+
+  /* ---------- Occasions / categories ---------- */
+  .grid-occ{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:820px){.grid-occ{grid-template-columns:1fr}}
+  .occ{position:relative;border-radius:16px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;text-decoration:none;color:#fff;box-shadow:var(--shadow)}
+  .occ img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .occ::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,8,14,.82))}
+  .occ-in{position:relative;z-index:1;padding:22px}
+  .occ-in h3{margin:0 0 4px;font-size:1.5rem;font-weight:600}
+  .occ-in p{margin:0 0 14px;color:#e6dfcd;font-size:.92rem}
+  .occ-in .btn{padding:10px 18px;font-size:.88rem}
+
+  .grid-fam{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+  @media(max-width:1020px){.grid-fam{grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:640px){.grid-fam{grid-template-columns:repeat(2,1fr)}}
+  .fam{border:0;border-radius:14px;padding:20px 12px 16px;text-align:center;color:#fff;font-weight:800;font-size:.95rem;min-height:118px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;box-shadow:var(--shadow)}
+  .fam small{font-weight:600;opacity:.85;font-size:.76rem}
+  .fam:hover{outline:2.5px solid var(--gold-2);outline-offset:2px}
+
+  /* ---------- Frasco / presentation ---------- */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.grid-3{grid-template-columns:1fr}}
+  .present-card{background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .present-card .pc-img{height:210px}
+  .present-card .pc-img img{width:100%;height:100%;object-fit:cover}
+  .present-card .pc-body{padding:18px 20px 20px}
+  .present-card h3{margin:0 0 6px;font-size:1.25rem;font-weight:600}
+  .present-card p{margin:0;color:var(--muted);font-size:.94rem}
+
+  /* ---------- Catalog ---------- */
+  .catalog-tools{position:sticky;top:118px;z-index:20;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}
+  @media(max-width:980px){.catalog-tools{top:104px}}
+  .search-big{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:4px 16px;background:var(--card);margin-bottom:12px}
+  .search-big input{flex:1;border:0;background:none;outline:none;font:inherit;font-size:1rem;color:var(--ink);padding:10px 0}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .filters button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 18px;font-weight:800;font-size:.88rem}
+  .filters button[aria-pressed="true"]{background:var(--gold-2);border-color:var(--gold-2);color:#171106}
+  .count-line{font-size:.92rem;color:var(--muted);margin:16px 0}
+  .count-line b{color:var(--gold)}
+  .empty{display:none;border:1.5px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--muted)}
+  .empty.show{display:block}
+
+  /* ---------- Monte (dark) ---------- */
+  .monte{background:var(--dark);color:var(--dark-ink)}
+  .monte .sec-sub{color:var(--dark-muted)}
+  .monte-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:26px;align-items:start}
+  @media(max-width:900px){.monte-grid{grid-template-columns:1fr}}
+  .monte h3{font-size:1.3rem;margin:22px 0 10px;font-weight:600}
+  .monte h3:first-child{margin-top:0}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chips button,.seg button,.nota{border:1.5px solid #33405c;background:#131d31;color:#e9e2cf;border-radius:999px;padding:9px 15px;font-weight:700;font-size:.88rem}
+  .chips button[aria-pressed="true"],.seg button[aria-pressed="true"],.nota[aria-pressed="true"]{background:var(--gold-2);border-color:var(--gold-2);color:#171106}
+  .nota:disabled{opacity:.35;cursor:not-allowed}
+  .seg{display:inline-flex;border:1.5px solid #33405c;border-radius:999px;overflow:hidden}
+  .seg button{border:0;border-radius:0}
+  .nivel-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0}
+  .nivel-row label{font-weight:700;font-size:.92rem;min-width:110px}
+  .cont{font-size:.8rem;color:var(--dark-muted);margin-left:8px}
+  .monte-side{background:#101827;border:1px solid #263046;border-radius:16px;padding:22px;position:sticky;top:130px}
+  .monte-side h3{margin-top:0}
+  .pir-row{border-bottom:1px dashed #33405c;padding:9px 0}
+  .pir-row b{font-size:.72rem;letter-spacing:.14em;color:#ecd28a;text-transform:uppercase;display:block}
+  .vazio-txt{color:#7c8698;font-style:italic}
+  .preco-big{font-family:"Playfair Display",serif;font-size:2.3rem;color:#ecd28a;font-weight:700}
+  .detalhe{list-style:none;margin:12px 0;padding:0;font-size:.88rem}
+  .detalhe li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed #263046}
+  .tam-row{display:flex;gap:8px;margin:10px 0}
+  .tam-row button{flex:1;border:1.5px solid #33405c;background:#131d31;color:#e9e2cf;border-radius:10px;padding:11px;font-weight:800}
+  .tam-row button[aria-pressed="true"]{background:var(--gold-2);border-color:var(--gold-2);color:#171106}
+  .btn-exclusivo{width:100%;background:var(--wa);color:#fff;border:0;border-radius:10px;padding:14px;font-weight:800;font-size:1rem}
+  .btn-exclusivo:disabled{opacity:.45;cursor:not-allowed}
+  .monte-note{font-size:.84rem;color:var(--dark-muted)}
+  #monte-aviso{color:#ffd98a;font-size:.86rem;min-height:1.2em}
+
+  /* ---------- About / steps ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:26px}
+  .stat{padding:20px;text-align:center;background:var(--card)}
+  .stat+.stat{border-left:1px solid var(--line)}
+  .stat .n{font-family:"Playfair Display",serif;font-size:1.7rem;color:var(--gold);font-weight:700}
+  .stat .t{font-size:.72rem;letter-spacing:.14em;font-weight:800;color:var(--muted);text-transform:uppercase}
+  @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat+.stat{border-left:0}.stat:nth-child(even){border-left:1px solid var(--line)}}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .step .num{font-family:"Playfair Display",serif;font-size:2rem;color:var(--gold);font-weight:700}
+  .step h3{margin:6px 0;font-size:1.2rem;font-weight:600}
+  .step p{margin:0;color:var(--muted);font-size:.94rem}
+
+  /* ---------- Footer ---------- */
+  footer{background:#05080f;color:#cfc9b8;padding:48px 0 30px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:26px}
+  @media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
+  footer h4{color:#f4ecd9;font-size:.85rem;letter-spacing:.14em;margin:0 0 12px;text-transform:uppercase}
+  footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:.92rem}
+  footer a{text-decoration:none}
+  footer a:hover{color:#ecd28a}
+  .foot-bottom{border-top:1px solid #1c2536;margin-top:30px;padding-top:18px;font-size:.82rem;color:#8b93a3;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  .wa-float{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;background:var(--wa);color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.35);text-decoration:none}
+  .wa-float:hover{background:var(--wa-dark)}
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div class="wrap">
+    <button type="button" id="topPrev" aria-label="Mensagem anterior">‹</button>
+    <p class="topbar-msg" id="topMsg"></p>
+    <button type="button" id="topNext" aria-label="Próxima mensagem">›</button>
+    <div class="topbar-links"><a href="#como-pedir">COMO PEDIR</a><a href="#quem-somos">QUEM SOMOS</a></div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site">
+  <div class="wrap header-in">
+    <a class="logo" href="#inicio" aria-label="Inspired Brasil Fragrâncias — início">
+      <img class="logo-img" src="assets/logo-inspired.jpg" alt="Logomarca Inspired — I dourado com louros sobre fundo preto" />
+      <span class="logo-txt"><span class="l1">INSPIRED<span>.</span></span><br />
+      <span class="l2">BRASIL FRAGRÂNCIAS</span></span>
+    </a>
+    <nav class="main" aria-label="Navegação principal">
+      <a href="#inicio">INÍCIO</a>
+      <a href="#mais-procurados">MAIS PROCURADOS</a>
+      <a href="#ofertas">OFERTAS</a>
+      <a href="#catalogo">CATÁLOGO</a>
+      <a href="#kits">KITS &amp; PRESENTES</a>
+      <a href="#monte">MONTE O SEU</a>
+    </nav>
+    <div class="header-actions">
+      <form class="searchbox" id="headSearch" role="search">
+        <input type="search" id="headSearchInput" placeholder="Buscar perfume…" aria-label="Buscar perfume" />
+        <button type="submit" aria-label="Buscar">⌕</button>
+      </form>
+      <a class="btn-wa-head" href="https://wa.me/5511992623051?text=Ol%C3%A1!%20Quero%20conhecer%20os%20perfumes%20Inspired." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+  <div class="subnav" aria-label="Navegação rápida">
+    <a href="#mais-procurados">Mais procurados</a><a href="#ofertas">Ofertas</a><a href="#catalogo">Catálogo</a><a href="#kits">Kits &amp; presentes</a><a href="#monte">Monte o seu</a><a href="#como-pedir">Como pedir</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"><img src="assets/bottle-classic.jpg" alt="Frasco Inspired retangular de tampa preta, etiqueta clara com logomarca dourada, ao lado da caixa preta com logo dourada Inspired" /></div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="hero-badge">PERFUMES INSPIRADOS · EAU DE PARFUM</span>
+      <h1>Perfume que <em>marca presença</em>, feito aqui, um por um.</h1>
+      <p class="lead">Fragrâncias inspiradas nos grandes perfumes do mundo, em versão Eau de Parfum — com a identidade e a logomarca Inspired no frasco de sempre, e a etiqueta na cor de cada fragrância.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#catalogo">Ver o catálogo</a>
+        <a class="btn btn-wa" href="https://wa.me/5511992623051?text=Ol%C3%A1!%20Quero%20pedir%20um%20perfume%20Inspired." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+      </div>
+      <div class="hero-trust" aria-label="Condições de compra">
+        <span><b>Até 4x sem juros</b> · parcele seu pedido</span>
+        <span><b>Frete grátis acima de R$ 299</b> · demais pedidos: frete calculado para o seu endereço</span>
+        <span><b>Troca em até 7 dias úteis</b> · após o recebimento</span>
+      </div>
+    </div>
+    <div class="hero-prices">
+      <div class="off-bubble">LINHA PREMIUM<br />LEVE 2 COM<br />25% OFF</div>
+      <div class="hero-price">
+        <div class="hp-top">FRASCO 50ML · EAU DE PARFUM</div>
+        <div class="hp-big">R$ 120,00</div>
+        <div class="hp-note">R$ 2,40 por ml · ou 4x de R$ 30,00 sem juros · 107 fragrâncias no catálogo</div>
+      </div>
+      <div class="hero-price">
+        <div class="hp-top">KIT 2×50ML = 100ML</div>
+        <div class="hp-big">R$ 240,00</div>
+        <div class="hp-note">Dois frascos de 50ml da linha clássica — monte o seu par</div>
+      </div>
+      <div class="hero-price">
+        <div class="hp-top">LINHA PREMIUM 50ML</div>
+        <div class="hp-big">R$ 150,00</div>
+        <div class="hp-note">R$ 3,00 por ml · Leve 2 frascos = <b>100ml</b>: de <s>R$ 300,00</s> por <b>R$ 225,00</b> com 25% OFF (R$ 2,25/ml)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits -->
+<div class="benefits">
+  <div class="wrap">
+    <div class="benefit">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a8842c" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg>
+      <div><b>Até 4x sem juros</b><span>Parcele seu pedido em até 4x sem juros — confirme o valor de cada parcela no WhatsApp, antes de fechar</span></div>
+    </div>
+    <div class="benefit">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a8842c" stroke-width="1.6" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="17" cy="18.5" r="1.8"/></svg>
+      <div><b>Frete grátis acima de R$ 299</b><span>Pedidos de R$ 299 ou mais não pagam frete; abaixo disso, o frete é calculado para o seu endereço no atendimento</span></div>
+    </div>
+    <div class="benefit">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a8842c" stroke-width="1.6" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14.5-3L20 7.5M20 4v4h-4M20 15a8 8 0 0 1-14.5 3L4 16.5M4 20v-4h4"/></svg>
+      <div><b>Troca em até 7 dias úteis</b><span>Você tem até 7 dias úteis após o recebimento para solicitar a troca — combine os detalhes no WhatsApp</span></div>
+    </div>
+    <div class="benefit">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a8842c" stroke-width="1.6" aria-hidden="true"><path d="M9 3h6M10 3v5.5L4.8 18a2.4 2.4 0 0 0 2.1 3.5h10.2a2.4 2.4 0 0 0 2.1-3.5L14 8.5V3"/><path d="M7.5 15h9"/></svg>
+      <div><b>Feito um por um, desde 2022</b><span>Cada frasco Eau de Parfum 50ml é preparado no nosso studio, direto com a Inspired no WhatsApp</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Seals -->
+<div class="seals">
+  <div class="wrap">
+    <span class="seal">107 <small>fragrâncias no catálogo</small></span>
+    <span class="seal">50ml <small>Eau de Parfum</small></span>
+    <span class="seal">FEITO NO BRASIL <small>no nosso studio</small></span>
+    <span class="seal">CAIXA PRETA E DOURADA <small>pronta para presentear</small></span>
+    <span class="seal">ETIQUETA NA COR <small>de cada fragrância</small></span>
+    <span class="seal">ATÉ 4X SEM JUROS <small>no seu pedido</small></span>
+    <span class="seal">FRETE GRÁTIS <small>acima de R$ 299</small></span>
+    <span class="seal">TROCA EM ATÉ 7 DIAS ÚTEIS <small>após o recebimento</small></span>
+  </div>
+</div>
+
+<!-- Mais procurados -->
+<section class="block" id="mais-procurados">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Mais procurados</h2>
+      <div class="tabs" role="group" aria-label="Filtrar destaques">
+        <button type="button" data-feat="todos" aria-pressed="true">TODOS</button>
+        <button type="button" data-feat="fem" aria-pressed="false">FEMININOS</button>
+        <button type="button" data-feat="masc" aria-pressed="false">MASCULINOS</button>
+        <button type="button" data-feat="premium" aria-pressed="false">PREMIUM</button>
+      </div>
+    </div>
+    <p class="sec-sub">Os inspirados que mais saem do studio — agora em clima de Paris: homens e mulheres elegantes segurando o frasco Inspired de 50ml, com a caixa preta e o logo dourado da marca. Deslize para o lado, use as setas ou as bolinhas para passear pelas 8 fragrâncias — e toque em “Pedir este” para o WhatsApp já abrir com o perfume escolhido.</p>
+    <p class="nota-ilustrativa">Imagens meramente ilustrativas. A tampa e o frasco podem variar conforme o estoque da loja — a fragrância, o volume de 50ml e a apresentação na caixa preta e dourada Inspired são mantidos.</p>
+    <div class="carousel" id="featCarousel">
+      <div class="carousel-track" id="featuredGrid" tabindex="0" aria-label="Carrossel das fragrâncias mais procuradas — deslize para o lado"></div>
+      <div class="carousel-nav" id="featNav">
+        <button type="button" class="carousel-arrow" id="featPrev" aria-label="Ver fragrâncias anteriores">‹</button>
+        <div class="carousel-dots" id="featDots" role="group" aria-label="Ir direto para uma fragrância do carrossel"></div>
+        <button type="button" class="carousel-arrow" id="featNext" aria-label="Ver próximas fragrâncias">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ofertas premium -->
+<section class="block soft" id="ofertas" style="padding-top:0;background:var(--bg)">
+  <div class="wrap">
+    <div class="sec-head"><h2>Melhores ofertas de hoje</h2></div>
+    <p class="sec-sub">A linha premium Inspired: frasco de 50ml por R$ 150,00 (R$ 3,00/ml, ou 4x de R$ 37,50 sem juros) — e levando 2 frascos, são <b>100ml no total</b> com <b>25% OFF</b>: de R$ 300,00 os dois saem por <b>R$ 225,00</b> (R$ 2,25/ml). Troca em até <b>7 dias úteis</b> após o recebimento. Cada fragrância tem nome próprio Inspired; o nome do perfume original aparece só como referência, em “inspirado em…”.</p>
+    <div class="premium-banner">
+      <div class="pb-txt">
+        <h3>Linha Premium <span style="color:#ffd98a">−25%</span></h3>
+        <p>Os inspirados de nicho mais desejados, na apresentação premium Inspired. Combine dois iguais ou diferentes e o desconto entra na conversa do WhatsApp.</p>
+        <ul class="premium-list">
+          <li><span>Inspired N95 · inspirado em Althaïr</span><b>R$ 150,00</b></li>
+          <li><span>Inspired N105 · inspirado em Erba Pura</span><b>R$ 150,00</b></li>
+          <li><span>Inspired N99 · inspirado em Sospiro Vibrato</span><b>R$ 150,00</b></li>
+          <li><span>Inspired N90 · inspirado em Baccarat Rouge 540</span><b>R$ 150,00</b></li>
+          <li><span>Inspired N107 · inspirado em Delina <span style="color:#ffd98a">(novidade)</span></span><b>R$ 150,00</b></li>
+        </ul>
+        <p style="margin:0 0 14px"><s style="opacity:.75">2 frascos: R$ 300,00</s> &nbsp;<b style="color:#ffd98a">2 frascos = 100ml por R$ 225,00, com 25% OFF</b></p>
+        <a class="btn btn-wa" href="https://wa.me/5511992623051?text=Ol%C3%A1!%20Quero%20aproveitar%20a%20oferta%20da%20linha%20premium%3A%202%20frascos%20com%2025%25%20OFF." target="_blank" rel="noopener">Quero os 2 com 25% OFF</a>
+      </div>
+      <div class="pb-img"><img src="assets/bottle-wine.jpg" alt="Frasco Inspired com etiqueta vinho e logomarca dourada dentro da caixa preta com logo dourada" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- Prova social real -->
+<section class="block" id="avaliacoes" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>Quem compra, <span class="thin serif italic gold">conhece</span></h2></div>
+    <p class="sec-sub">Números reais da Inspired — sem avaliação inventada: o que dá para contar hoje é o catálogo e o tempo de studio. Os depoimentos entram aqui com nome e permissão de quem comprou.</p>
+    <div class="stats" style="margin-top:0">
+      <div class="stat"><div class="n">107</div><div class="t">Fragrâncias no catálogo</div></div>
+      <div class="stat"><div class="n">50 + 50 + 7</div><div class="t">Femininas · masculinas · compartilháveis</div></div>
+      <div class="stat"><div class="n">Desde 2022</div><div class="t">Studio ativo, feito um por um</div></div>
+      <div class="stat"><div class="n">2×50ml = 100ml</div><div class="t">Premium com 25% OFF no par</div></div>
+    </div>
+    <div class="depo-box" style="margin-top:22px">
+      <h3>Depoimentos de clientes</h3>
+      <p>Estamos reunindo os primeiros depoimentos para publicar aqui, com o nome de cada cliente e a fragrância que ele escolheu. Comprou com a Inspired? Conte como foi — o seu depoimento, com o seu nome, pode ser o próximo desta página.</p>
+      <a class="btn btn-wa" href="https://wa.me/5511992623051?text=Ol%C3%A1!%20Comprei%20com%20a%20Inspired%20e%20quero%20deixar%20meu%20depoimento%20com%20meu%20nome%20para%20a%20p%C3%A1gina." target="_blank" rel="noopener">Enviar meu depoimento no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- Categorias com foto -->
+<section class="block soft">
+  <div class="wrap">
+    <div class="sec-head"><h2>Explore por estilo</h2></div>
+    <p class="sec-sub">Cada frasco ganha um fundo que combina com a fragrância — floral para os femininos, pedra e cedro para os masculinos, cristal e âmbar para a linha premium.</p>
+    <div class="grid-occ">
+      <a class="occ" href="#catalogo" data-goto-filter="fem">
+        <img src="assets/bottle-wine.jpg" alt="Frasco Inspired com etiqueta vinho e logomarca dourada dentro da caixa preta" />
+        <span class="occ-in"><h3>Femininos</h3><p>50 fragrâncias — do floral clássico ao intenso da noite, na etiqueta vinho.</p><span class="btn btn-gold">Ver seleção</span></span>
+      </a>
+      <a class="occ" href="#catalogo" data-goto-filter="masc">
+        <img src="assets/bottle-green.jpg" alt="Frasco Inspired com etiqueta verde, tampa dourada e caixa preta com logomarca dourada" />
+        <span class="occ-in"><h3>Masculinos</h3><p>50 fragrâncias — frescos, amadeirados e marcantes, na etiqueta verde.</p><span class="btn btn-gold">Ver seleção</span></span>
+      </a>
+      <a class="occ" href="#catalogo" data-goto-filter="premium">
+        <img src="assets/bottle-white-box.jpg" alt="Frasco Inspired com etiqueta branca e logomarca dourada na caixa preta aberta" />
+        <span class="occ-in"><h3>Linha Premium</h3><p>Nicho e árabes — 25% OFF levando 2 frascos.</p><span class="btn btn-gold">Ver seleção</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Famílias olfativas -->
+<section class="block" id="familias" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>Conheça as famílias olfativas</h2></div>
+    <p class="sec-sub">Toque numa família para começar a montar o seu perfume exclusivo com esse perfil — ou use como guia para escolher no catálogo.</p>
+    <div class="grid-fam">
+      <button type="button" class="fam" data-family="Cítrico" style="background:linear-gradient(150deg,#d9a514,#7a9a1e)">Cítrico<small>bergamota, limão, frescor</small></button>
+      <button type="button" class="fam" data-family="Floral" style="background:linear-gradient(150deg,#b4567c,#6e2547)">Floral<small>rosa, jasmim, peônia</small></button>
+      <button type="button" class="fam" data-family="Amadeirado" style="background:linear-gradient(150deg,#7a4a22,#3c2412)">Amadeirado<small>cedro, sândalo, vetiver</small></button>
+      <button type="button" class="fam" data-family="Doce" style="background:linear-gradient(150deg,#a03d5c,#571c33)">Doce<small>baunilha, caramelo, praliné</small></button>
+      <button type="button" class="fam" data-family="Gourmand" style="background:linear-gradient(150deg,#8a5a1d,#4a2c0d)">Gourmand<small>café, cacau, fava tonka</small></button>
+      <button type="button" class="fam" data-family="Aquático" style="background:linear-gradient(150deg,#2e6f8e,#173f57)">Aquático<small>notas marinhas, frescor azul</small></button>
+      <button type="button" class="fam" data-family="Fougère" style="background:linear-gradient(150deg,#3f6b4f,#1f3d2a)">Fougère<small>lavanda, musgo, clássico</small></button>
+    </div>
+  </div>
+</section>
+
+<!-- O frasco -->
+<section class="block soft">
+  <div class="wrap">
+    <div class="sec-head"><h2>O frasco Inspired, <span class="thin serif italic gold">do seu jeito</span></h2></div>
+    <p class="sec-sub">O formato do frasco e a logomarca na etiqueta são a nossa assinatura. O que muda é a cor da etiqueta, que acompanha o estilo de cada fragrância.</p>
+    <p class="aviso-estoque"><b>Imagens meramente ilustrativas.</b> A <b>tampa</b> e o <b>frasco</b> podem variar conforme o <b>estoque da loja</b> — por exemplo, tampa preta com anéis dourados ou tampa dourada, conforme a disponibilidade no momento do preparo. A fragrância escolhida, o volume e a qualidade Eau de Parfum não mudam.</p>
+    <div class="grid-3">
+      <article class="present-card">
+        <div class="pc-img"><img src="assets/bottle-cream.jpg" alt="Frasco Inspired com etiqueta creme e tampa dourada ao lado da caixa preta com logomarca dourada" /></div>
+        <div class="pc-body"><h3>Na caixa preta e dourada</h3><p>O frasco chega ao lado da caixa preta com a logomarca dourada da Inspired — exatamente como nas novas fotos: tampa dourada, líquido âmbar e a caixa pronta para presentear.</p></div>
+      </article>
+      <article class="present-card">
+        <div class="pc-img"><img src="assets/bottle-wine.jpg" alt="Frasco Inspired com etiqueta vinho, tampa dourada e logomarca dourada ao lado da caixa preta" /></div>
+        <div class="pc-body"><h3>Etiqueta na cor da fragrância</h3><p>A etiqueta acompanha o estilo de cada perfume: vinho para os intensos, creme para os clássicos, verde para os marcantes e azul para os frescos e sofisticados — sempre com a mesma logomarca dourada.</p></div>
+      </article>
+      <article class="present-card">
+        <div class="pc-img"><img src="assets/bottle-blue.jpg" alt="Frasco Inspired com etiqueta azul, tampa dourada e logomarca prateada ao lado da caixa preta com logo dourada" /></div>
+        <div class="pc-body"><h3>Nova etiqueta azul</h3><p>A mais nova variação do frasco Inspired — retangular, tampa dourada e etiqueta azul-marinho com a logomarca — na foto gerada no Dola, ao lado da caixa preta da marca.</p></div>
+      </article>
+    </div>
+    <h3 style="margin:38px 0 6px;font-size:1.6rem">Variações do frasco — mesma logomarca, fundos que mudam</h3>
+    <p class="sec-sub">Você pediu variações com fundos rosa, verde, preto e azul. A logomarca fica exatamente como nas suas fotos; o que muda é o clima ao redor do frasco.</p>
+    <div class="grid-var">
+      <article class="var-card var-rosa"><img src="assets/bottle-wine.jpg" alt="Frasco Inspired etiqueta vinho — variação fundo rosa e vinho" /><div class="var-body"><h3>Rosa &amp; Vinho</h3><p>Para os femininos intensos e românticos — etiqueta vinho com o I dourado.</p></div></article>
+      <article class="var-card var-verde"><img src="assets/bottle-green.jpg" alt="Frasco Inspired etiqueta verde com tampa dourada — variação fundo verde" /><div class="var-body"><h3>Verde</h3><p>Para os frescos e marcantes — etiqueta verde, tampa dourada e caixa preta.</p></div></article>
+      <article class="var-card var-preto"><img src="assets/bottle-classic.jpg" alt="Frasco Inspired etiqueta clara ao lado da caixa preta — variação fundo preto e dourado" /><div class="var-body"><h3>Preto &amp; Dourado</h3><p>A apresentação clássica Inspired: caixa preta, logo dourada e líquido âmbar.</p></div></article>
+      <article class="var-card var-azul"><img src="assets/bottle-blue.jpg" alt="Frasco Inspired etiqueta azul com tampa dourada ao lado da caixa preta — variação fundo azul" /><div class="var-body"><h3>Azul &amp; Dourado</h3><p>Para os frescos e sofisticados — etiqueta azul-marinho, tampa dourada e caixa preta com logo dourada.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- Kits e presentes -->
+<section class="block soft" id="kits">
+  <div class="wrap">
+    <div class="sec-head"><h2>Kits &amp; presentes</h2></div>
+    <p class="sec-sub">Os kits oficiais Inspired — perfume de 50ml ou 100ml com a caneca exclusiva ou com o copo térmico exclusivo da marca, os dois com a logomarca dourada e a frase <em>“Café no corpo, perfume na alma.”</em> Escolha o seu abaixo ou monte do seu jeito no montador. Todos os kits em <b>até 4x sem juros</b>, com <b>troca em até 7 dias úteis</b> após o recebimento. <b>Frete grátis</b> em pedidos acima de <b>R$ 299</b>; abaixo disso, o frete é calculado para o seu endereço.</p>
+    <p class="aviso-estoque"><b>Imagens meramente ilustrativas.</b> A <b>tampa</b> e o <b>frasco</b> podem variar conforme o <b>estoque da loja</b>. No <b>Kit Café Premium</b> (perfume + copo térmico), o perfume vai, por enquanto, no <b>frasco tradicional Inspired</b> — o mesmo frasco da linha regular, de vidro transparente com tampa preta e anéis dourados. A ideia de um frasco mais sofisticado, exclusivo para esse kit, continua nos planos: assim que ele estiver disponível, ele passa a acompanhar o kit premium.</p>
+    <div class="grid-kits">
+      <article class="kit-card">
+        <img src="assets/kit-essencial.jpg" alt="Kit Inspired perfume 50ml ao lado da caneca exclusiva com logomarca dourada" />
+        <div class="kit-body">
+          <h3>Kit 50ml + Caneca Exclusiva</h3>
+          <div class="kit-price">R$ 159,90</div>
+          <p style="margin:4px 0 0;font-size:.85rem;color:var(--muted)">em até 4x sem juros · troca em até 7 dias úteis</p>
+          <p style="margin:2px 0 0;font-size:.85rem;color:var(--muted)">Frete calculado no atendimento — pedidos acima de R$ 299 têm frete grátis</p>
+          <ul class="kit-list">
+            <li>Perfume 50ml à sua escolha</li>
+            <li>Caneca exclusiva Inspired — “Café no corpo, perfume na alma.”</li>
+            <li>Sacola premium personalizada</li>
+            <li>Brindes especiais</li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/5511992623051?text=Ol%C3%A1!%20Quero%20o%20Kit%2050ml%20%2B%20caneca%20exclusiva%20(R%24%20159%2C90)%20%E2%80%94%20perfume%2050ml%20%C3%A0%20escolha%20%2B%20caneca%20exclusiva%20Inspired." target="_blank" rel="noopener">Pedir este kit</a>
+        </div>
+      </article>
+      <article class="kit-card">
+        <img src="assets/kit-essencial.jpg" alt="Kit Inspired perfume 100ml ao lado da caneca exclusiva com logomarca dourada" />
+        <div class="kit-body">
+          <h3>Kit 100ml + Caneca Exclusiva</h3>
+          <div class="kit-price">R$ 219,90</div>
+          <p style="margin:4px 0 0;font-size:.85rem;color:var(--muted)">em até 4x sem juros · troca em até 7 dias úteis</p>
+          <p style="margin:2px 0 0;font-size:.85rem;color:var(--muted)">Frete calculado no atendimento — pedidos acima de R$ 299 têm frete grátis</p>
+          <ul class="kit-list">
+            <li>Perfume 100ml à sua escolha</li>
+            <li>Caneca exclusiva Inspired — “Café no corpo, perfume na alma.”</li>
+            <li>Sacola premium personalizada</li>
+            <li>Embalagem premium para presente</li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/5511992623051?text=Ol%C3%A1!%20Quero%20o%20Kit%20100ml%20%2B%20caneca%20exclusiva%20(R%24%20219%2C90)%20%E2%80%94%20perfume%20100ml%20%C3%A0%20escolha%20%2B%20caneca%20exclusiva%20Inspired." target="_blank" rel="noopener">Pedir este kit</a>
+        </div>
+      </article>
+      <article class="kit-card">
+        <img src="assets/kit-premium.jpg" alt="Kit Café Premium Inspired: perfume no frasco tradicional de vidro transparente, tampa preta com anéis dourados e etiqueta creme, ao lado do copo térmico exclusivo preto estilo Stanley com logomarca dourada" />
+        <div class="kit-body">
+          <h3>Kit 50ml + Copo Térmico Exclusivo</h3>
+          <div class="kit-price">R$ 179,90</div>
+          <p style="margin:4px 0 0;font-size:.85rem;color:var(--muted)">em até 4x sem juros · troca em até 7 dias úteis</p>
+          <p style="margin:2px 0 0;font-size:.85rem;color:var(--muted)">Frete calculado no atendimento — pedidos acima de R$ 299 têm frete grátis</p>
+          <ul class="kit-list">
+            <li>Perfume 50ml à sua escolha, no frasco tradicional Inspired</li>
+            <li>Copo térmico exclusivo Inspired, preto com logo dourada — estilo Stanley</li>
+            <li>“Café no corpo, perfume na alma.” gravado no copo</li>
+            <li>Embalagem premium para presente</li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/5511992623051?text=Ol%C3%A1!%20Quero%20o%20Kit%2050ml%20%2B%20copo%20t%C3%A9rmico%20exclusivo%20(R%24%20179%2C90)%20%E2%80%94%20perfume%2050ml%20%C3%A0%20escolha%20%2B%20copo%20t%C3%A9rmico%20exclusivo%20Inspired." target="_blank" rel="noopener">Pedir este kit</a>
+        </div>
+      </article>
+      <article class="kit-card">
+        <img src="assets/kit-premium.jpg" alt="Kit Café Premium Inspired: perfume 100ml no frasco tradicional de vidro transparente, tampa preta com anéis dourados e etiqueta creme, ao lado do copo térmico exclusivo preto estilo Stanley com logomarca dourada" />
+        <div class="kit-body">
+          <h3>Kit 100ml + Copo Térmico Exclusivo</h3>
+          <div class="kit-price">R$ 239,90</div>
+          <p style="margin:4px 0 0;font-size:.85rem;color:var(--muted)">em até 4x sem juros · troca em até 7 dias úteis</p>
+          <p style="margin:2px 0 0;font-size:.85rem;color:var(--muted)">Frete calculado no atendimento — pedidos acima de R$ 299 têm frete grátis</p>
+          <ul class="kit-list">
+            <li>Perfume 100ml à sua escolha, no frasco tradicional Inspired</li>
+            <li>Copo térmico exclusivo Inspired, preto com logo dourada — estilo Stanley</li>
+            <li>“Café no corpo, perfume na alma.” gravado no copo</li>
+            <li>Embalagem premium para presente</li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/5511992623051?text=Ol%C3%A1!%20Quero%20o%20Kit%20100ml%20%2B%20copo%20t%C3%A9rmico%20exclusivo%20(R%24%20239%2C90)%20%E2%80%94%20perfume%20100ml%20%C3%A0%20escolha%20%2B%20copo%20t%C3%A9rmico%20exclusivo%20Inspired." target="_blank" rel="noopener">Pedir este kit</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="comp-grid">
+      <img src="assets/complements.jpg" alt="Complementos Inspired para presente: sacolas preta, rosa e creme com logo dourada, vela aromática, chaveiros, Ferrero Rocher, cartão personalizado, foto Polaroid e canecas Inspired" />
+      <div>
+        <h3 style="font-size:1.5rem;margin:0 0 8px">Complementos que encantam</h3>
+        <p style="color:var(--muted);margin:0 0 14px">Complete o kit e transforme o presente numa memória perfumada. Adicione no montador abaixo — os valores dos complementos são confirmados na conversa do WhatsApp.</p>
+        <ul class="kit-list">
+          <li><b>Vela aromática Inspired</b> — para momentos únicos a dois</li>
+          <li><b>Chaveiro Inspired</b> — coração ou redondo, personalizado</li>
+          <li><b>Ferrero Rocher</b> — caixa com 4, o toque doce do kit</li>
+          <li><b>Cartão personalizado</b> — palavras que ficam</li>
+          <li><b>Foto Polaroid</b> — guarde o momento</li>
+          <li><b>Canecas Inspired</b> — “Nossa promessa”, “Escolhi você”, “Para sempre”, “Você”, “Eu”</li>
+          <li><b>Sacolas premium</b> — preta, rosa ou creme, com laço e logo dourada</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="kit-builder" id="montar-kit">
+      <div class="sec-head"><h3 style="font-size:1.7rem;margin:0">Monte seu kit</h3></div>
+      <p style="color:var(--dark-muted);max-width:70ch">Escolha o perfume, a base do kit (caneca ou copo térmico) e os complementos. No final, o pedido vai pronto para o WhatsApp.</p>
+      <div class="kb-grid">
+        <div>
+          <h3>1 · Escolha o perfume do kit</h3>
+          <select class="kb-select" id="kit-perfume" aria-label="Escolha o perfume do kit"></select>
+          <h3>2 · Escolha a base do kit</h3>
+          <div class="chips" id="kit-bases"></div>
+          <h3>3 · Adicione complementos</h3>
+          <div class="chips" id="kit-comps"></div>
+        </div>
+        <aside class="kb-side">
+          <h3 style="margin-top:0">Seu kit</h3>
+          <div class="pir-row"><b>Perfume</b><span id="kb-perfume-txt">—</span></div>
+          <div class="pir-row"><b>Base</b><span id="kb-base-txt">—</span></div>
+          <div class="pir-row"><b>Complementos</b><span id="kb-comps-txt" class="vazio-txt">Nenhum ainda</span></div>
+          <h3 style="margin-top:18px">Total do kit</h3>
+          <div class="kb-total" id="kb-total">R$ 159,90</div>
+          <p id="kb-frete" style="margin:8px 0 0;font-size:.92rem;font-weight:700;color:#ecd28a"></p>
+          <p class="monte-note" id="kb-note">Complementos têm o valor confirmado no WhatsApp, direto com a Inspired. Imagens meramente ilustrativas: a tampa e o frasco podem variar conforme o estoque da loja, e nos kits com copo térmico o perfume vai no frasco tradicional Inspired.</p>
+          <button type="button" class="btn-exclusivo" id="kb-btn">Pedir meu kit no WhatsApp</button>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Catálogo -->
+<section class="block" id="catalogo" style="padding-top:36px">
+  <div class="wrap">
+    <div class="sec-head"><h2>Catálogo completo</h2></div>
+    <p class="sec-sub">Cada fragrância tem <b>nome próprio Inspired</b> (Inspired + código) — o nome do perfume original aparece só como referência descritiva, em <b>“inspirado em…”</b>. São criações próprias da Inspired, no frasco de 50ml por <b>R$ 120,00 (R$ 2,40/ml)</b>; dois frascos somam <b>100ml por R$ 240,00</b>. A <b>linha premium</b> vem no frasco de 50ml por <b>R$ 150,00 (R$ 3,00/ml)</b>, com <b>selo de 25% OFF levando 2 frascos = 100ml</b> (de R$ 300,00 por R$ 225,00). Parcele em <b>até 4x sem juros</b> e, se precisar, troque em <b>até 7 dias úteis</b> após o recebimento. <b>Frete grátis</b> em pedidos acima de <b>R$ 299</b>; abaixo disso, o frete é calculado para o seu endereço. Busque pela referência (ex.: Sauvage), pelo nome Inspired ou pelo código (ex.: N25) e toque em “Pedir este”. Em cada perfume, “Ver pirâmide olfativa” mostra as notas do perfume original que inspirou a fragrância, conforme as fichas do Fragrantica — a criação Inspired é própria. <b>Imagens meramente ilustrativas</b> — a tampa e o frasco podem variar conforme o estoque da loja.</p>
+    <div class="catalog-tools">
+      <div class="search-big">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" id="busca" placeholder="Buscar pela referência ou código Inspired… ex.: Sauvage, N39" aria-label="Buscar pela referência ou código Inspired" />
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar catálogo">
+        <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-filter="fem" aria-pressed="false">Femininos</button>
+        <button type="button" data-filter="masc" aria-pressed="false">Masculinos</button>
+        <button type="button" data-filter="uni" aria-pressed="false">Compartilháveis</button>
+        <button type="button" data-filter="premium" aria-pressed="false">Premium</button>
+      </div>
+    </div>
+    <p class="count-line" id="countLine"></p>
+    <div class="grid-products" id="catalogGrid"></div>
+    <div class="empty" id="emptyBox"><b>Nenhum perfume encontrado.</b><br />Tente outro nome ou código — ou chama a gente no WhatsApp que ajudamos a escolher.</div>
+  </div>
+</section>
+
+<!-- Monte o seu -->
+<section class="block monte" id="monte">
+  <div class="wrap">
+    <div class="sec-head"><h2 style="color:#f4ecd9">Monte seu <span class="thin serif italic" style="color:#ecd28a">perfume exclusivo</span></h2></div>
+    <p class="sec-sub">Escolha os ingredientes <b>nota por nota</b> e monte a sua própria pirâmide olfativa: as notas já vêm separadas por fase. No final, você recebe o <b>valor médio estimado</b> e pede pelo WhatsApp. Criamos o seu perfume sob encomenda, só pra você.</p>
+    <div class="monte-grid">
+      <div>
+        <h3>1 · Escolha o <em>perfil</em> do seu perfume</h3>
+        <div class="chips" id="monte-familias"></div>
+        <div class="nivel-row"><label>Nível cítrico</label><span class="seg" id="seg-citrico"></span></div>
+        <div class="nivel-row"><label>Nível doce</label><span class="seg" id="seg-doce"></span></div>
+        <h3>2 · Notas de topo <span class="cont" id="cont-topo"></span></h3>
+        <p class="monte-note">São as primeiras que você sente, frescas e vibrantes. Escolha até 3.</p>
+        <div class="chips" id="notas-topo"></div>
+        <h3>3 · Notas de coração <span class="cont" id="cont-coracao"></span></h3>
+        <p class="monte-note">São a alma do perfume, o que fica na pele. Escolha até 3.</p>
+        <div class="chips" id="notas-coracao"></div>
+        <h3>4 · Notas de base <span class="cont" id="cont-base"></span></h3>
+        <p class="monte-note">São o fundo que dá fixação e profundidade. Escolha até 2.</p>
+        <div class="chips" id="notas-base"></div>
+      </div>
+      <aside class="monte-side">
+        <h3>Sua <em>pirâmide olfativa</em></h3>
+        <p class="monte-note" id="resumo-perfil"></p>
+        <div class="pir-row"><b>Topo</b><span id="pir-topo" class="vazio-txt">Nenhuma nota ainda</span></div>
+        <div class="pir-row"><b>Coração</b><span id="pir-coracao" class="vazio-txt">Nenhuma nota ainda</span></div>
+        <div class="pir-row"><b>Base</b><span id="pir-base" class="vazio-txt">Nenhuma nota ainda</span></div>
+        <h3 style="margin-top:20px">Tamanho e <em>preço estimado</em></h3>
+        <div class="tam-row">
+          <button type="button" id="tam-50" aria-pressed="true">50ml</button>
+          <button type="button" id="tam-100" aria-pressed="false">100ml</button>
+        </div>
+        <div class="preco-big" id="preco-big">R$ 180,00</div>
+        <ul class="detalhe" id="detalhe"></ul>
+        <p class="monte-note">Valor médio estimado — fórmula com 20% de essência e álcool de cereais, calculada com os preços médios das essências nas lojas onde a Inspired compra as suas (Toda Essência, Nova Essência, Falvorist, Paris Essência e Império das Essências).</p>
+        <p class="monte-note"><b style="color:#e9e2cf">Prazo:</b> pedimos <b style="color:#e9e2cf">7 dias</b> para desenvolver o seu perfume — tempo de comprar os ingredientes ou a essência e fazer a maceração.</p>
+        <p class="monte-note">Imagens meramente ilustrativas: no perfume exclusivo, a tampa e o frasco também podem variar conforme o estoque da loja.</p>
+        <p class="monte-note"><b style="color:#e9e2cf">Pagamento:</b> 50% antecipado no mínimo (<span id="entrada-txt">R$ 90,00</span>), podendo pagar o valor integral. O restante você acerta na entrega.</p>
+        <p id="monte-aviso"></p>
+        <button type="button" class="btn-exclusivo" id="btn-exclusivo" disabled>Pedir meu perfume exclusivo no WhatsApp</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Quem somos -->
+<section class="block" id="quem-somos">
+  <div class="wrap">
+    <div class="sec-head"><h2>Quem somos</h2></div>
+    <p class="sec-sub" style="max-width:78ch">A <b>Inspired Brasil Fragrâncias</b> cria perfumes inspirados nas fragrâncias mais desejadas do mundo, em versão <b>Eau de Parfum</b>, com boa fixação e apresentação premium — por um preço que cabe no bolso: <b>R$ 120,00 o frasco de 50ml</b>. Cada frasco é preparado aqui, um por um, com a etiqueta Inspired na cor da fragrância escolhida. São <b>107 opções</b>: 50 femininas, 50 masculinas e 7 compartilháveis. Inspiramos confiança e elegância com fragrâncias que traduzem a sua personalidade.</p>
+    <p class="sec-sub" style="max-width:78ch"><b>Nosso studio:</b> desde 2022, criando fragrâncias com identidade, qualidade e propósito. É aqui que cada perfume Inspired é preparado, um por um, antes de seguir na caixa preta e dourada da marca.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">107</div><div class="t">Fragrâncias no catálogo</div></div>
+      <div class="stat"><div class="n">50ml</div><div class="t">Eau de Parfum</div></div>
+      <div class="stat"><div class="n">R$ 120</div><div class="t">Frasco 50ml · premium R$ 150</div></div>
+      <div class="stat"><div class="n">Desde 2022</div><div class="t">Feito no nosso studio</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Como pedir -->
+<section class="block soft" id="como-pedir" style="padding-top:0;background:var(--bg)">
+  <div class="wrap">
+    <div class="sec-head"><h2>Como pedir</h2></div>
+    <p class="sec-sub">O pedido é feito pelo WhatsApp, direto com a Inspired.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Escolha no catálogo</h3><p>Procure pelo nome Inspired e pelo código (Inspired N01, N25, N90…) ou pela referência “inspirado em…” aqui nesta página.</p></div>
+      <div class="step"><div class="num">2</div><h3>Toque em “Pedir este”</h3><p>O botão abre o WhatsApp da loja já com a mensagem pronta, com o nome Inspired, o código e a referência da fragrância.</p></div>
+      <div class="step"><div class="num">3</div><h3>Combine pagamento, frete e troca</h3><p>Na conversa você acerta o pagamento em até <b>4x sem juros</b>, o frete — <b>grátis em pedidos acima de R$ 299</b>; abaixo disso, calculado para o seu endereço — e o prazo de entrega. Se precisar trocar, você tem até <b>7 dias úteis</b> após o recebimento para solicitar. Frasco de 50ml por R$ 120,00 (R$ 2,40/ml) — e a linha premium por R$ 150,00, com 25% OFF ao levar 2 frascos (100ml por R$ 225,00).</p></div>
+    </div>
+    <div style="margin-top:26px;text-align:center">
+      <a class="btn btn-wa" href="https://wa.me/5511992623051?text=Ol%C3%A1!%20Quero%20pedir%20um%20perfume%20Inspired." target="_blank" rel="noopener" style="font-size:1.02rem;padding:15px 28px">Chamar no WhatsApp agora</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#inicio" style="color:#f4ecd9"><img class="logo-img" src="assets/logo-inspired.jpg" alt="Logomarca Inspired dourada sobre fundo preto" /><span class="logo-txt"><span class="l1">INSPIRED<span>.</span></span><br /><span class="l2">BRASIL FRAGRÂNCIAS</span></span></a>
+        <p style="font-size:.92rem;max-width:34ch">Perfumes inspirados em versão Eau de Parfum, feitos um por um no nosso studio desde 2022. Até 4x sem juros · Troca em até 7 dias úteis · Frete grátis acima de R$ 299.</p>
+        <a class="btn btn-wa" href="https://wa.me/5511992623051" target="_blank" rel="noopener" style="padding:10px 18px;font-size:.9rem">WhatsApp da loja</a>
+      </div>
+      <div><h4>Comprar</h4><ul>
+        <li><a href="#mais-procurados">Mais procurados</a></li>
+        <li><a href="#ofertas">Ofertas — linha premium</a></li>
+        <li><a href="#catalogo">Catálogo completo</a></li>
+        <li><a href="#kits">Kits &amp; presentes — monte seu kit</a></li>
+        <li><a href="#monte">Monte seu perfume exclusivo</a></li>
+      </ul></div>
+      <div><h4>Catálogo</h4><ul>
+        <li><a href="#catalogo" data-goto-filter="fem">Femininos (50)</a></li>
+        <li><a href="#catalogo" data-goto-filter="masc">Masculinos (50)</a></li>
+        <li><a href="#catalogo" data-goto-filter="uni">Compartilháveis (7)</a></li>
+        <li><a href="#catalogo" data-goto-filter="premium">Linha premium</a></li>
+      </ul></div>
+      <div><h4>Inspired</h4><ul>
+        <li><a href="#quem-somos">Quem somos</a></li>
+        <li><a href="#avaliacoes">Depoimentos de clientes</a></li>
+        <li><a href="#familias">Famílias olfativas</a></li>
+        <li><a href="#como-pedir">Como pedir</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>Inspired Brasil Fragrâncias — perfumes inspirados, criação própria. Os nomes dos perfumes originais são citados apenas como referência descritiva (“inspirado em…”), sem vínculo com as marcas originais. Imagens meramente ilustrativas: a tampa e o frasco podem variar conforme o estoque da loja.</span>
+      <span>Desde 2022</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5511992623051?text=Ol%C3%A1!%20Quero%20conhecer%20os%20perfumes%20Inspired." target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+</a>
+
+<script>
+var WA = "5511992623051";
+var FEM = [
+["N01","Good Girl"],["N02","Ange ou Démon"],["N03","The One"],["N04","Lady Million"],
+["N05","Chloé Signature"],["N06","Light Blue"],["N07","Idôle"],["N08","Chanel Nº5"],
+["N09","Amor Amor"],["N11","Midnight Fantasy"],["N12","Flower by Kenzo"],["N13","Gabriela Sabatini"],
+["N14","Angel"],["N15","J’Adore"],["N16","Olympéa"],["N17","212 VIP Rosé"],
+["N18","Candy"],["N19","La Vie Est Belle"],["N20","Fantasy"],["N21","Scandal"],
+["N22","Coco Mademoiselle"],["N23","L’Interdit"],["N24","Aura Mugler"],["N53","212 Sexy Woman"],
+["N58","Rouge Royal"],["N59","Hypnôse"],["N60","Miss Dior Chérie"],["N61","Marina de Bourbon"],
+["N62","Amarige"],["N63","Libre"],["N64","La Nuit Trésor"],["N65","Sí"],
+["N71","Code Femme"],["N72","Euphoria"],["N73","My Way"],["N74","212 NYC Feminino"],
+["N77","White Patchouli"],["N78","Eternity"],["N82","Angel Elixir"],["N83","Burberry Her"],
+["N87","Scandal Le Parfum"],["N92","Valaya"],["N93","Poppy & Barley"],["N94","La Belle Jean Paul"],
+["N97","Le Male Feminino"],["N98","Burberry Her Elixir"],["N101","English Pear & Freesia"],
+["N102","Yara Lattafa"],["N103","Yara Elixir Lattafa"],["N107","Delina"]
+];
+var MASC = [
+["N10","Le Male"],["N25","Creed Aventus"],["N26","Stronger With You"],["N27","Ferrari Black"],
+["N28","Acqua di Giò"],["N29","One Million"],["N30","212 Men NYC"],["N31","Explorer"],
+["N32","Invictus"],["N33","Phantom"],["N34","Versace Eros"],["N35","Versace Eros Flame"],
+["N36","Versace Pour Homme"],["N37","Bleu de Chanel"],["N38","Bvlgari Man"],["N39","Sauvage"],
+["N40","Scandal Pour Homme"],["N41","Azzaro Wanted"],["N43","The One for Men"],["N44","Fierce"],
+["N45","Ultra Male"],["N46","212 VIP Men"],["N47","Allure Homme Sport"],["N48","Boss Bottled"],
+["N49","Bad Boy"],["N50","Animale for Men"],["N51","Polo Blue"],["N52","Armani Code"],
+["N54","Fuel For Life"],["N55","Armani Code Absolu"],["N56","212 VIP Black"],["N57","Bvlgari Man in Black"],
+["N66","Fahrenheit"],["N67","Lacoste Blanc"],["N68","D&G Pour Homme"],["N69","Hacivat"],
+["N70","Spicebomb"],["N79","Terre d’Hermès"],["N80","Armani Code Profumo"],["N81","Individuel"],
+["N85","Light Blue Pour Homme"],["N86","Le Male Elixir"],["N88","Ani"],["N89","Layton"],
+["N91","Asad"],["N95","Althaïr"],["N96","CH Men"],["N100","Asad Bourbon"],
+["N104","Allure Homme Edition Blanche"],["N106","Le Male Le Parfum"]
+];
+var UNI = [
+["N42","CK One"],["N75","Tobacco Vanille"],["N76","Neroli Portofino"],["N84","CK Be"],
+["N90","Baccarat Rouge 540"],["N99","Sospiro Vibrato"],["N105","Erba Pura"]
+];
+var PREMIUM = { "N95":true, "N105":true, "N99":true, "N90":true, "N107":true };
+var CATNOME = { fem:"Feminino", masc:"Masculino", uni:"Compartilhável" };
+var PERFUMES = [];
+FEM.forEach(function(p){ PERFUMES.push({codigo:p[0], nome:p[1], cat:"fem"}); });
+MASC.forEach(function(p){ PERFUMES.push({codigo:p[0], nome:p[1], cat:"masc"}); });
+UNI.forEach(function(p){ PERFUMES.push({codigo:p[0], nome:p[1], cat:"uni"}); });
+PERFUMES.forEach(function(p){
+  p.premium = !!PREMIUM[p.codigo];
+  p.preco = p.premium ? "R$ 150,00" : "R$ 120,00";
+});
+var PIRAMIDES = {
+"N01":["Amêndoa, café, bergamota e limão","Tuberosa, jasmim sambac, flor de laranjeira, íris e rosa búlgara","Fava tonka, cacau, baunilha, praliné, sândalo e patchouli"],
+"N02":["Açafrão, tomilho e tangerina","Lírio, ylang-ylang e orquídea","Baunilha, fava tonka, jacarandá brasileiro e musgo de carvalho"],
+"N03":["Pêssego, lichia, tangerina e bergamota","Lírio, jasmim, lírio-do-vale e ameixa","Baunilha, âmbar, almíscar e vetiver"],
+"N04":["Néroli, laranja amarga e framboesa","Jasmim, gardênia e flor de laranjeira","Mel, âmbar e patchouli"],
+"N05":["Peônia, lichia e frésia","Rosa, lírio-do-vale e magnólia","Cedro e âmbar"],
+"N06":["Limão siciliano, maçã, cedro e campânula","Bambu, jasmim e rosa branca","Cedro, almíscar e âmbar"],
+"N07":["Bergamota, pera e pimenta rosa","Jasmim e rosa","Almíscar branco, baunilha e cedro"],
+"N08":["Aldeídos, ylang-ylang, néroli, bergamota e pêssego","Íris, jasmim, rosa e lírio-do-vale","Sândalo, musgo de carvalho, baunilha, patchouli e vetiver"],
+"N09":["Groselha preta, tangerina, laranja, toranja e bergamota","Jasmim, rosa, lírio-do-vale, lírio e damasco","Baunilha, âmbar, fava tonka, almíscar e cedro"],
+"N10":["Lavanda, hortelã, cardamomo, bergamota e artemísia","Canela, flor de laranjeira e cominho","Baunilha, fava tonka, âmbar, sândalo e cedro"],
+"N11":["Cereja ácida, ameixa e framboesa","Orquídea, frésia e íris","Baunilha, almíscar e âmbar"],
+"N12":["Rosa búlgara, espinheiro, groselha preta e tangerina","Violeta de Parma, rosa, opoponax e jasmim","Almíscar branco, baunilha e incenso"],
+"N13":["Tangerina, néroli, flor de laranjeira, bergamota e aldeídos","Jasmim, tuberosa, lírio-do-vale, madressilva e rosa","Sândalo, almíscar, âmbar, baunilha e fava tonka"],
+"N14":["Algodão-doce, coco, bergamota, abacaxi e tangerina","Mel, amora, frutas vermelhas, ameixa e damasco","Patchouli, chocolate, caramelo, baunilha e fava tonka"],
+"N15":["Magnólia, bergamota, tangerina, melão e pêssego","Jasmim, rosa, lírio-do-vale, orquídea e ameixa","Almíscar, baunilha, amora e cedro"],
+"N16":["Tangerina verde, jasmim aquático e flor de gengibre","Sal e baunilha","Âmbar cinzento, cashmeran e sândalo"],
+"N17":["Champanhe rosé e pimenta rosa","Flor de pêssego e rosa","Almíscar branco e notas amadeiradas"],
+"N18":["Caramelo","Notas atalcadas e almíscar","Benjoim e baunilha"],
+"N19":["Groselha preta e pera","Íris, jasmim e flor de laranjeira","Praliné, baunilha, patchouli e fava tonka"],
+"N20":["Kiwi, lichia e marmelo","Cupcake, chocolate branco, orquídea e jasmim","Almíscar e íris"],
+"N21":["Laranja sanguínea e tangerina","Mel, gardênia, flor de laranjeira, jasmim e pêssego","Cera de abelha, caramelo, patchouli e alcaçuz"],
+"N22":["Laranja, tangerina, flor de laranjeira e bergamota","Mimosa, jasmim, rosa turca e ylang-ylang","Fava tonka, patchouli, opoponax, baunilha, vetiver e almíscar branco"],
+"N23":["Pera e bergamota","Flor de laranjeira, jasmim e tuberosa","Vetiver, patchouli e ambroxan"],
+"N24":["Folha de ruibarbo e bergamota","Notas verdes, flor de laranjeira, ylang-ylang e pera","Baunilha bourbon, notas amadeiradas, âmbar, sândalo e cumarina"],
+"N25":["Bergamota, groselha preta, maçã, limão e pimenta rosa","Abacaxi, patchouli e jasmim marroquino","Bétula, almíscar, musgo de carvalho, ambroxan e cedro"],
+"N26":["Cardamomo, pimenta rosa, folha de violeta e tangerina","Sálvia e canela","Castanha, baunilha, fava tonka e âmbar"],
+"N27":["Maçã vermelha, ameixa, lima e bergamota","Canela, jasmim, cardamomo e rosa","Baunilha, âmbar, cedro e almíscar"],
+"N28":["Lima, limão, bergamota, jasmim, laranja, tangerina e néroli","Notas marinhas, calone, alecrim, pêssego, frésia, jacinto, coentro, noz-moscada e rosa","Almíscar branco, cedro, musgo de carvalho, patchouli e âmbar"],
+"N29":["Toranja, hortelã e tangerina sanguínea","Rosa, canela e notas especiadas","Couro, notas amadeiradas, âmbar e patchouli"],
+"N30":["Notas verdes, toranja, especiarias, bergamota, lavanda e petitgrain","Gengibre, gardênia, violeta e sálvia","Almíscar, sândalo, incenso, vetiver, madeira de guaiaco e ládano"],
+"N31":["Bergamota, pimenta rosa e sálvia","Vetiver do Haiti e couro","Ambroxan, patchouli e cacau"],
+"N32":["Toranja, notas marinhas e tangerina","Folha de louro e jasmim","Madeira de guaiaco, musgo de carvalho, patchouli e âmbar cinzento"],
+"N33":["Lavanda e limão","Lavanda, maçã, fumaça e patchouli","Baunilha, lavanda e vetiver"],
+"N34":["Hortelã, maçã verde e limão","Fava tonka, ambroxan e gerânio","Baunilha de Madagascar, vetiver, musgo de carvalho e cedro"],
+"N35":["Tangerina, limão, pimenta preta e alecrim","Pimenta, gerânio e rosa","Baunilha, fava tonka, sândalo, patchouli e musgo de carvalho"],
+"N36":["Néroli, bergamota, limão e laranja amarga","Jacinto, cedro e sálvia","Fava tonka, almíscar e âmbar"],
+"N37":["Toranja, limão, hortelã e pimenta rosa","Gengibre, noz-moscada, jasmim e Iso E Super","Incenso, sândalo, cedro, vetiver, patchouli, ládano e almíscar branco"],
+"N38":["Folha de violeta, lótus, bergamota e pera branca","Vetiver, notas amadeiradas, madeira de cashmere, sândalo, âmbar e cipriol","Mel branco, almíscar, benjoim e fava tonka"],
+"N39":["Bergamota da Calábria e pimenta","Pimenta de Sichuan, lavanda, pimenta rosa, vetiver, patchouli, gerânio e elemi","Ambroxan, cedro e ládano"],
+"N40":["Tangerina e sálvia esclareia","Caramelo e fava tonka","Vetiver"],
+"N41":["Limão, gengibre e cardamomo","Hortelã e cipreste","Vetiver, cedro e fava tonka"],
+"N42":["Bergamota, cardamomo, abacaxi, papaia, tangerina e limão","Jasmim, violeta, rosa, noz-moscada e lírio-do-vale","Âmbar, almíscar, cedro, sândalo e musgo de carvalho"],
+"N43":["Toranja, coentro e manjericão","Gengibre, cardamomo e flor de laranjeira","Âmbar, tabaco e cedro"],
+"N44":["Limão, laranja, cardamomo e abeto","Jasmim e lírio-do-vale","Almíscar, musgo de carvalho, vetiver e sândalo"],
+"N45":["Pera, lavanda, hortelã, bergamota e limão","Canela, sálvia e cominho","Baunilha negra, fava tonka, âmbar e cedro"],
+"N46":["Lima, maracujá, pimenta preta e gengibre","Vodca, gim, hortelã e especiarias","Âmbar e couro"],
+"N47":["Laranja, notas marinhas, aldeídos e tangerina sanguínea","Pimenta, néroli e cedro","Baunilha, fava tonka, almíscar branco, âmbar, vetiver e resina de elemi"],
+"N48":["Maçã, ameixa, limão, bergamota, musgo de carvalho e gerânio","Canela, mogno e cravo","Baunilha, sândalo, vetiver, cedro e oliveira"],
+"N49":["Pimenta preta, bergamota e pimenta branca","Sálvia e cedro","Fava tonka, cacau e amberwood"],
+"N50":["Limão, néroli e frésia","Lavanda, bagas de zimbro e gerânio","Couro, musgo de carvalho e vetiver"],
+"N51":["Melão, pepino e tangerina","Manjericão, sálvia e gerânio","Almíscar, notas amadeiradas e camurça"],
+"N52":["Limão e bergamota","Anis-estrelado, flor de oliveira e madeira de guaiaco","Couro, fava tonka e tabaco"],
+"N53":["Pimenta rosa, tangerina e bergamota","Gardênia, algodão-doce e flores","Baunilha, almíscar, sândalo e caramelo"],
+"N54":["Anis e toranja","Framboesa e lavanda","Notas amadeiradas secas e heliotrópio"],
+"N55":["Tangerina verde e maçã","Noz-moscada, flor de laranjeira e sementes de cenoura","Baunilha, fava tonka, camurça e notas amadeiradas"],
+"N56":["Absinto, anis e funcho","Lavanda","Baunilha negra e almíscar"],
+"N57":["Rum e especiarias","Tuberosa, íris e couro","Fava tonka, benjoim e madeira de guaiaco"],
+"N58":["Morango, groselha preta e lima","Ylang-ylang, jasmim e lírio-do-vale","Musgo de carvalho e opoponax"],
+"N59":["Flor de maracujá","Jasmim e gardênia","Baunilha e vetiver"],
+"N60":["Morango, cereja, abacaxi e tangerina","Pipoca, caramelo, rosa, jasmim e violeta","Patchouli, almíscar e âmbar"],
+"N61":["Cassis, melancia e limão","Maracujá, ylang-ylang e jasmim","Frutas exóticas, baunilha, pêssego e framboesa"],
+"N62":["Flor de laranjeira, pêssego, ameixa, néroli e tangerina","Tuberosa, mimosa, gardênia, ylang-ylang, jasmim e rosa","Sândalo, âmbar, baunilha, almíscar, fava tonka e cedro"],
+"N63":["Lavanda, tangerina, groselha preta e petitgrain","Lavanda, flor de laranjeira e jasmim","Baunilha de Madagascar, almíscar, cedro e âmbar cinzento"],
+"N64":["Pera, tangerina e bergamota","Rosa negra, orquídea de baunilha e morango","Praliné, lichia, baunilha, patchouli, café e incenso"],
+"N65":["Groselha preta","Frésia e rosa de maio","Baunilha, patchouli, âmbar e notas amadeiradas"],
+"N66":["Lavanda, tangerina, bergamota e limão","Noz-moscada, folha de violeta, cedro e sândalo","Couro, vetiver, patchouli, almíscar e âmbar"],
+"N67":["Toranja, cardamomo e alecrim","Ylang-ylang e tuberosa","Camurça, cedro, couro e vetiver"],
+"N68":["Lavanda, limão, bergamota, sálvia, estragão, néroli, tangerina e laranja","Pimenta, canela, coentro, gerânio, violeta, jasmim e rosa","Tabaco, fava tonka, sândalo, almíscar, cedro, âmbar, cumarina e íris"],
+"N69":["Abacaxi, toranja e bergamota","Jasmim, patchouli e cedro","Musgo de carvalho, notas amadeiradas e sândalo"],
+"N70":["Pimenta rosa, elemi, toranja e bergamota","Canela, açafrão e páprica","Tabaco, baunilha e couro"],
+"N71":["Laranja italiana, laranja amarga e jasmim","Flor de laranjeira, jasmim sambac e gengibre","Mel, baunilha e sândalo"],
+"N72":["Romã, caqui e notas verdes","Orquídea negra, lótus e champaca","Mogno, âmbar, violeta negra e chantilly"],
+"N73":["Flor de laranjeira e bergamota","Tuberosa e jasmim","Baunilha, almíscar branco e cedro"],
+"N74":["Flor de laranjeira, flor de cacto, bergamota e tangerina","Lírio, frésia, gardênia, jasmim, camélia branca, lírio-do-vale, rosa e peônia","Almíscar e sândalo"],
+"N75":["Folha de tabaco e especiarias","Baunilha, cacau, fava tonka e flor de tabaco","Frutas secas e notas amadeiradas"],
+"N76":["Bergamota, limão, tangerina, lavanda, murta e alecrim","Flor de laranjeira, jasmim e néroli","Âmbar e almíscar"],
+"N77":["Flores brancas, coentro, peônia e bergamota","Ambrette, rosa e jasmim","Patchouli, notas amadeiradas e incenso"],
+"N78":["Tangerina, frésia e sálvia","Lírio-do-vale, narciso, jasmim e rosa","Sândalo, almíscar, âmbar e patchouli"],
+"N79":["Laranja e toranja","Pimenta, gerânio e sílex","Vetiver, cedro, patchouli e benjoim"],
+"N80":["Tangerina, maçã verde e cardamomo","Flor de laranjeira, lavanda e noz-moscada","Fava tonka, âmbar e couro"],
+"N81":["Alecrim, abacaxi, coentro, canela, lavanda, zimbro, hortelã, bergamota e cardamomo","Flor de laranjeira, violeta, jasmim e gerânio","Sândalo, âmbar, patchouli, almíscar, framboesa, baunilha, chocolate amargo, musgo de carvalho e vetiver"],
+"N82":["Pimenta rosa","Jasmim sambac, ylang-ylang, flor de laranjeira e sândalo","Baunilha bourbon e amberwood"],
+"N83":["Morango, framboesa, amora, cereja ácida, groselha preta, tangerina e limão","Violeta e jasmim","Almíscar, baunilha, cashmeran, âmbar e patchouli"],
+"N84":["Lavanda, bergamota, hortelã, zimbro e tangerina","Magnólia, jasmim, frésia e pêssego","Almíscar, sândalo, cedro, baunilha e âmbar"],
+"N85":["Toranja, bergamota, tangerina siciliana e zimbro","Alecrim, jacarandá brasileiro e pimenta","Almíscar, musgo de carvalho e incenso"],
+"N86":["Lavanda e hortelã","Baunilha e benjoim","Mel, fava tonka e tabaco"],
+"N87":["Jasmim","Caramelo e sal","Baunilha"],
+"N88":["Bergamota, notas verdes, gengibre azul e pimenta rosa","Groselha preta, rosa turca e cardamomo","Baunilha, benjoim, patchouli, cedro, sândalo, almíscar e âmbar cinzento"],
+"N89":["Maçã, lavanda, bergamota e tangerina","Gerânio, violeta e jasmim","Baunilha, cardamomo, sândalo, pimenta, patchouli e madeira de guaiaco"],
+"N90":["Açafrão e jasmim","Amberwood e âmbar cinzento","Resina de abeto e cedro"],
+"N91":["Pimenta preta, tabaco e abacaxi","Patchouli, café e íris","Âmbar, baunilha, benjoim e notas amadeiradas secas"],
+"N92":["Aldeídos, pêssego branco, bergamota e tangerina","Flor de laranjeira e lírio-do-vale","Almíscar, ambroxan e baunilha"],
+"N93":["Groselha preta, figo e folha de violeta","Papoula, trigo e notas atalcadas","Cevada, almíscar branco e farelo"],
+"N94":["Pera e bergamota","Notas florais e couro","Baunilha, vetiver, âmbar e almíscar"],
+"N95":["Canela, flor de laranjeira, cardamomo e bergamota","Baunilha bourbon e elemi","Praliné, almíscar, madeira de guaiaco e fava tonka"],
+"N96":["Grama, bergamota e toranja","Notas amadeiradas, noz-moscada, violeta, açafrão e jasmim","Couro, baunilha, camurça, âmbar, sândalo, musgo de carvalho e vetiver"],
+"N97":null,
+"N98":["Morango e amora","Jasmim","Baunilha, âmbar e sândalo"],
+"N99":["Toranja, bergamota, tangerina, gengibre e alecrim","Magnólia, rosa damascena e madeira loira","Vetiver, patchouli, sândalo, almíscar, âmbar cristal e fava tonka"],
+"N100":["Lavanda, mirabela e pimenta rosa","Cacau, noz-moscada e davana","Baunilha bourbon, âmbar e vetiver"],
+"N101":["Pera e melão","Frésia e rosa","Almíscar, patchouli, ruibarbo e âmbar"],
+"N102":["Orquídea, heliotrópio e tangerina","Acorde gourmand e frutas tropicais","Baunilha, almíscar e sândalo"],
+"N103":["Morango com marshmallow e groselha preta","Jasmim e flor de laranjeira","Baunilha, caramelo, âmbar e almíscar"],
+"N104":["Limão siciliano, bergamota da Calábria e pimenta rosa","Sândalo e gengibre","Baunilha de Madagascar, fava tonka, vetiver do Taiti, cedro, almíscar e âmbar"],
+"N105":["Laranja siciliana, bergamota da Calábria e limão siciliano","Frutas mediterrâneas","Almíscar branco, âmbar e baunilha de Madagascar"],
+"N106":["Cardamomo","Lavanda e íris","Baunilha, notas orientais e amadeiradas"],
+"N107":["Lichia, ruibarbo, bergamota e noz-moscada","Rosa turca, peônia, petalia e baunilha","Cashmeran, cedro, vetiver haitiano e incenso"]
+};
+
+/* ---------- Paleta e frasco ---------- */
+var PAL = {
+  preto:["#14161c","#e3c078","rgba(201,162,75,.30)"], azul:["#123a5f","#8fb8dd","rgba(70,130,190,.35)"],
+  azulceu:["#2e6f8e","#a9d6e8","rgba(90,170,205,.35)"], vinho:["#5e1224","#e3a0a8","rgba(190,70,95,.32)"],
+  rosa:["#8e3b52","#f0c6cf","rgba(225,140,165,.35)"], dourado:["#6e5518","#f0d68d","rgba(230,195,95,.38)"],
+  vermelho:["#7c1d1d","#eda98d","rgba(215,85,60,.32)"], verde:["#1f4d3a","#aed2b6","rgba(80,165,110,.32)"],
+  marrom:["#4a2e1c","#dfba8f","rgba(190,135,80,.34)"], ambar:["#7a4416","#f2cd8f","rgba(225,160,70,.36)"],
+  lavanda:["#453a63","#cdc2e8","rgba(140,120,200,.30)"]
+};
+var PADRAO = { fem:["vinho","rosa","dourado","lavanda","marrom"], masc:["preto","azul","verde","marrom","vermelho"], uni:["ambar","verde","vermelho","azulceu","preto"] };
+function palKey(p, idx){
+  var n = p.nome.toLowerCase();
+  function tem(){ for(var i=0;i<arguments.length;i++){ if(n.indexOf(arguments[i])>-1) return true; } return false; }
+  if(tem("delina")) return "rosa";
+  if(tem("light blue")) return "azulceu";
+  if(tem("baccarat","rouge")) return "vermelho";
+  if(tem("rosé","rose","poppy")) return "rosa";
+  if(tem("black","noir")) return "preto";
+  if(tem("bleu","blue")) return "azul";
+  if(tem("angel")) return "azulceu";
+  if(tem("million")) return "dourado";
+  if(tem("fahrenheit","flame","spicebomb")) return "vermelho";
+  if(tem("tobacco")) return "marrom";
+  if(tem("vanille","bourbon","altha")) return "ambar";
+  if(tem("neroli","erba","terre")) return "verde";
+  if(tem("scandal")) return p.cat==="fem" ? "vinho" : "preto";
+  if(tem("yara")) return "rosa";
+  if(tem("euphoria","hypnôse","nuit")) return "lavanda";
+  var lista = PADRAO[p.cat];
+  return lista[idx % lista.length];
+}
+function paleta(p, idx){ return PAL[palKey(p, idx)]; }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function linhasNome(nome){
+  var palavras = nome.toUpperCase().split(" "), linhas = [], atual = "";
+  palavras.forEach(function(w){
+    if((atual + " " + w).trim().length <= 13){ atual = (atual + " " + w).trim(); }
+    else { if(atual) linhas.push(atual); atual = w; }
+  });
+  if(atual) linhas.push(atual);
+  return linhas.slice(0,3);
+}
+function frasco(p, idx){
+  var k = palKey(p, idx);
+  var fotos = {
+    vinho:["assets/bottle-wine.jpg","40% 50%"], rosa:["assets/bottle-wine.jpg","40% 50%"], vermelho:["assets/bottle-wine.jpg","40% 50%"],
+    verde:["assets/bottle-green.jpg","40% 50%"],
+    preto:["assets/bottle-blue.jpg","40% 50%"], azul:["assets/bottle-blue.jpg","40% 50%"],
+    azulceu:["assets/bottle-cream.jpg","40% 50%"], lavanda:["assets/bottle-cream.jpg","40% 50%"],
+    dourado:["assets/bottle-cream.jpg","40% 50%"], ambar:["assets/bottle-white-box.jpg","60% 50%"], marrom:["assets/bottle-white-box.jpg","60% 50%"]
+  };
+  var f = fotos[k] || ["assets/bottle-cream.jpg","40% 50%"];
+  var src = f[0], pos = f[1];
+  if((k==="dourado"||k==="ambar"||k==="marrom"||k==="lavanda"||k==="azulceu") && idx % 2 === 1){
+    src = src==="assets/bottle-cream.jpg" ? "assets/bottle-white-box.jpg" : "assets/bottle-cream.jpg";
+    pos = src==="assets/bottle-cream.jpg" ? "40% 50%" : "60% 50%";
+  }
+  var etiquetas = {vinho:"vinho", rosa:"vinho", vermelho:"vinho", verde:"verde", preto:"azul escura", azul:"azul", azulceu:"creme", lavanda:"creme", dourado:"creme", ambar:"clara", marrom:"clara"};
+  return '<img class="bottle-photo" src="' + src + '" alt="Frasco Inspired de etiqueta ' + (etiquetas[k] || "clara") + ' com tampa dourada e logomarca Inspired — perfume inspirado em ' + esc(p.nome) + '" loading="lazy" style="object-position:' + pos + '" />' +
+    '<div class="pcard-shade" style="background:linear-gradient(165deg,' + PAL[k][2] + ',transparent 55%)"></div>';
+}
+function waLink(p){
+  var msg = "Olá! Quero pedir o Inspired " + p.codigo + " (inspirado em " + p.nome + ") — frasco 50ml, " + p.preco + "." + (p.premium ? " É da linha premium — tenho interesse na oferta de 2 frascos (100ml) com 25% OFF, por R$ 225,00." : " Se levar 2 frascos, são 100ml por R$ 240,00.");
+  return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+}
+/* Fotos lifestyle em Paris do carrossel de Mais procurados — uma por fragrância */
+var FEATURED_IMG = {
+  "N01":["assets/paris-n01.jpg","Mulher elegante de vestido preto em café de Paris com a Torre Eiffel ao fundo, segurando o frasco Inspired de etiqueta vinho e tampa dourada, com a caixa preta de logo dourada ao lado"],
+  "N39":["assets/paris-n39.jpg","Homem elegante de terno preto em boulevard de Paris, segurando o frasco Inspired de etiqueta verde e tampa dourada, com a caixa preta de logo dourada ao lado"],
+  "N25":["assets/paris-n25.jpg","Homem elegante de terno cinza em ponte sobre o rio Sena, em Paris, segurando o frasco Inspired de etiqueta creme, com a caixa preta de logo dourada ao lado"],
+  "N90":["assets/paris-n90.jpg","Mulher elegante de vestido vermelho em palácio parisiense com lustre de cristal, segurando o frasco Inspired premium de etiqueta vinho e tampa dourada, com a caixa preta de logo dourada ao lado"],
+  "N107":["assets/paris-n107.jpg","Mulher elegante de vestido rosa em jardim de rosas de Paris, segurando o frasco Inspired premium de etiqueta creme e tampa dourada, com a caixa preta de logo dourada ao lado"],
+  "N06":["assets/paris-n06.jpg","Mulher elegante de vestido azul claro às margens do rio Sena, em Paris, com a Torre Eiffel ao fundo, segurando o frasco Inspired de etiqueta creme e tampa dourada, com a caixa preta de logo dourada ao lado"],
+  "N29":["assets/paris-n29.jpg","Homem elegante de smoking em lobby de hotel de luxo em Paris, segurando o frasco Inspired de etiqueta creme e tampa preta com anéis dourados, com a caixa preta de logo dourada ao lado"],
+  "N95":["assets/paris-n95.jpg","Homem elegante de casaco bege em frente a boutique de luxo em Paris ao entardecer, segurando o frasco Inspired premium de etiqueta vinho e tampa dourada, com a caixa preta de logo dourada ao lado"]
+};
+function featuredImg(p){
+  var f = FEATURED_IMG[p.codigo];
+  return '<img class="bottle-photo" src="' + f[0] + '" alt="' + f[1] + '" loading="lazy" />' +
+    '<div class="pcard-shade" style="background:linear-gradient(180deg,transparent 58%,rgba(5,8,14,.26))"></div>';
+}
+function cardHTML(p, idx, uid){
+  var pal = paleta(p, idx);
+  var pir = PIRAMIDES[p.codigo];
+  var pirHTML = pir ?
+    '<div class="piramide" id="' + uid + 'pir-' + p.codigo + '">' +
+      '<p><b>Topo</b>' + esc(pir[0]) + '</p>' +
+      '<p><b>Coração</b>' + esc(pir[1]) + '</p>' +
+      '<p><b>Base</b>' + esc(pir[2]) + '</p>' +
+      '<p style="color:var(--muted)">Notas do perfume original que inspirou esta fragrância (referência: Fragrantica) — a criação Inspired é própria.</p>' +
+    '</div>' :
+    '<div class="piramide" id="' + uid + 'pir-' + p.codigo + '"><p>Notas a confirmar — chama no WhatsApp que a gente te passa a pirâmide completa.</p></div>';
+  return '<article class="pcard">' +
+    '<div class="pcard-media"><div class="halo" style="background:radial-gradient(ellipse at 50% 62%,' + pal[2] + ',transparent 68%),linear-gradient(180deg,#131c2e,#0a0f1a)"></div>' +
+      '<span class="badge-code">' + p.codigo + '</span>' +
+      (p.premium ? '<span class="badge-off">LEVE 2: 25% OFF</span><span class="badge-premium">LINHA PREMIUM</span>' : '') +
+      (uid === "f-" && FEATURED_IMG[p.codigo] ? featuredImg(p) : frasco(p, idx)) +
+    '</div>' +
+    '<div class="pcard-body">' +
+      '<span class="pcard-cat">' + CATNOME[p.cat] + ' · Eau de Parfum</span>' +
+      '<h3 class="pcard-name">Inspired ' + p.codigo + '</h3>' +
+      '<span class="pcard-ref">inspirado em ' + esc(p.nome) + '</span>' +
+      '<div class="pcard-price"><span class="now">' + p.preco + '</span><span class="unit">frasco 50ml</span>' +
+      '<span class="pcard-ml"><b>' + (p.premium ? 'R$ 3,00' : 'R$ 2,40') + '</b> por ml · ou <b>' + (p.premium ? '4x de R$ 37,50' : '4x de R$ 30,00') + ' sem juros</b></span>' +
+      (p.premium
+        ? '<span class="duo">Leve 2 frascos = <b>100ml</b>: <s>R$ 300,00</s> <b>R$ 225,00</b> (R$ 2,25/ml)</span><span class="seal-off">25% OFF LEVANDO 2 FRASCOS</span>'
+        : '<span class="duo">Leve 2 frascos = <b>100ml</b> por R$ 240,00</span>') + '</div>' +
+      '<div class="pcard-actions">' +
+        '<button type="button" class="btn-pir" data-pirbtn="' + uid + 'pir-' + p.codigo + '" aria-expanded="false">Ver pirâmide olfativa ▾</button>' +
+        '<a class="btn-pedir" href="' + waLink(p) + '" target="_blank" rel="noopener">Pedir este no WhatsApp</a>' +
+      '</div>' + pirHTML +
+    '</div></article>';
+}
+function byCode(c){ for(var i=0;i<PERFUMES.length;i++){ if(PERFUMES[i].codigo===c) return PERFUMES[i]; } return null; }
+
+/* ---------- Mais procurados (carrossel) ---------- */
+var FEATURED = ["N01","N39","N25","N90","N107","N06","N29","N95"];
+var featFilter = "todos";
+var featShown = [];
+function renderFeatured(){
+  var grid = document.getElementById("featuredGrid");
+  var html = "";
+  featShown = [];
+  FEATURED.forEach(function(c, i){
+    var p = byCode(c); if(!p) return;
+    if(featFilter==="fem" && p.cat!=="fem") return;
+    if(featFilter==="masc" && p.cat!=="masc") return;
+    if(featFilter==="premium" && !p.premium) return;
+    featShown.push(p);
+    html += cardHTML(p, i, "f-");
+  });
+  grid.innerHTML = html || '<p style="color:var(--muted);flex:1 1 auto">Nenhum destaque nesta categoria — veja o catálogo completo abaixo.</p>';
+  grid.scrollLeft = 0;
+  buildFeatDots();
+  updateFeatNav();
+}
+function featStep(){
+  var track = document.getElementById("featuredGrid");
+  var card = track.querySelector(".pcard");
+  return card ? card.getBoundingClientRect().width + 18 : track.clientWidth;
+}
+function featMaxScroll(){
+  var track = document.getElementById("featuredGrid");
+  return Math.max(0, track.scrollWidth - track.clientWidth);
+}
+function buildFeatDots(){
+  var dots = document.getElementById("featDots");
+  dots.innerHTML = "";
+  featShown.forEach(function(p, i){
+    var d = document.createElement("button");
+    d.type = "button";
+    d.className = "carousel-dot";
+    d.setAttribute("aria-label", "Ir para Inspired " + p.codigo + " (inspirado em " + p.nome + ")");
+    d.addEventListener("click", function(){
+      var track = document.getElementById("featuredGrid");
+      track.scrollTo({ left: Math.min(i * featStep(), featMaxScroll()), behavior: "smooth" });
+    });
+    dots.appendChild(d);
+  });
+}
+function updateFeatNav(){
+  var track = document.getElementById("featuredGrid");
+  if(!track) return;
+  var max = featMaxScroll();
+  var idx = Math.round(track.scrollLeft / featStep());
+  if(idx > featShown.length - 1) idx = featShown.length - 1;
+  if(idx < 0) idx = 0;
+  var dots = document.querySelectorAll("#featDots .carousel-dot");
+  for(var i = 0; i < dots.length; i++){
+    dots[i].classList.toggle("active", i === idx);
+    if(i === idx){ dots[i].setAttribute("aria-current", "true"); } else { dots[i].removeAttribute("aria-current"); }
+  }
+  document.getElementById("featPrev").disabled = track.scrollLeft <= 4;
+  document.getElementById("featNext").disabled = track.scrollLeft >= max - 4;
+  document.getElementById("featNav").style.display = (featShown.length <= 1 || max <= 4) ? "none" : "flex";
+}
+document.getElementById("featPrev").addEventListener("click", function(){
+  var track = document.getElementById("featuredGrid");
+  track.scrollBy({ left: -track.clientWidth, behavior: "smooth" });
+});
+document.getElementById("featNext").addEventListener("click", function(){
+  var track = document.getElementById("featuredGrid");
+  track.scrollBy({ left: track.clientWidth, behavior: "smooth" });
+});
+(function(){
+  var track = document.getElementById("featuredGrid");
+  var ticking = false;
+  track.addEventListener("scroll", function(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){ updateFeatNav(); ticking = false; });
+  }, { passive: true });
+  window.addEventListener("resize", updateFeatNav);
+  window.addEventListener("load", updateFeatNav);
+  /* Arrastar com o mouse no desktop (no celular o deslize é nativo) */
+  var down = false, startX = 0, startL = 0, moved = false;
+  track.addEventListener("dragstart", function(e){ e.preventDefault(); });
+  track.addEventListener("pointerdown", function(e){
+    if(e.pointerType !== "mouse" || e.button !== 0) return;
+    down = true; moved = false; startX = e.clientX; startL = track.scrollLeft;
+  });
+  track.addEventListener("pointermove", function(e){
+    if(!down) return;
+    var dx = e.clientX - startX;
+    if(Math.abs(dx) > 6){ moved = true; track.classList.add("dragging"); }
+    if(moved){ track.scrollLeft = startL - dx; }
+  });
+  function endDrag(){ down = false; track.classList.remove("dragging"); }
+  track.addEventListener("pointerup", endDrag);
+  track.addEventListener("pointercancel", endDrag);
+  track.addEventListener("pointerleave", endDrag);
+  track.addEventListener("click", function(e){
+    if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; }
+  }, true);
+})();
+document.querySelectorAll("[data-feat]").forEach(function(b){
+  b.addEventListener("click", function(){
+    featFilter = b.getAttribute("data-feat");
+    document.querySelectorAll("[data-feat]").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+    renderFeatured();
+  });
+});
+
+/* ---------- Catálogo ---------- */
+var catFilter = "todos";
+function normalizar(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+function renderCatalog(){
+  var q = normalizar(document.getElementById("busca").value.trim());
+  var grid = document.getElementById("catalogGrid");
+  var shown = 0, html = "";
+  PERFUMES.forEach(function(p, idx){
+    if(catFilter==="premium" ? !p.premium : (catFilter!=="todos" && p.cat!==catFilter)) return;
+    if(q){
+      var pir = PIRAMIDES[p.codigo];
+      var hay = normalizar(p.nome + " " + p.codigo + (pir ? " " + pir.join(" ") : ""));
+      if(hay.indexOf(q) === -1) return;
+    }
+    html += cardHTML(p, idx, "c-"); shown++;
+  });
+  grid.innerHTML = html;
+  document.getElementById("emptyBox").classList.toggle("show", shown===0);
+  document.getElementById("countLine").innerHTML = shown===PERFUMES.length
+    ? 'Mostrando <b>todas as 107 fragrâncias</b> do catálogo'
+    : 'Mostrando <b>' + shown + '</b> fragrância' + (shown===1 ? '' : 's');
+}
+document.querySelectorAll("[data-filter]").forEach(function(b){
+  b.addEventListener("click", function(){ setCatFilter(b.getAttribute("data-filter")); });
+});
+function setCatFilter(f){
+  catFilter = f;
+  document.querySelectorAll("[data-filter]").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-filter")===f ? "true" : "false"); });
+  renderCatalog();
+}
+document.getElementById("busca").addEventListener("input", renderCatalog);
+
+/* Pirâmide toggle (delegação) */
+document.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest("[data-pirbtn]") : null;
+  if(!b) return;
+  var box = document.getElementById(b.getAttribute("data-pirbtn"));
+  if(!box) return;
+  var open = box.classList.toggle("open");
+  b.setAttribute("aria-expanded", open ? "true" : "false");
+  b.textContent = open ? "Fechar pirâmide ▴" : "Ver pirâmide olfativa ▾";
+});
+
+/* Links que filtram o catálogo */
+document.querySelectorAll("[data-goto-filter]").forEach(function(a){
+  a.addEventListener("click", function(){ setCatFilter(a.getAttribute("data-goto-filter")); });
+});
+
+/* Busca do topo */
+document.getElementById("headSearch").addEventListener("submit", function(e){
+  e.preventDefault();
+  var v = document.getElementById("headSearchInput").value;
+  document.getElementById("busca").value = v;
+  setCatFilter("todos");
+  document.getElementById("catalogo").scrollIntoView({behavior:"smooth"});
+});
+
+/* ---------- Topbar rotativa ---------- */
+var TOPMSGS = [
+  '<b>Frete grátis</b> em pedidos acima de <b>R$ 299</b> · <b>Até 4x sem juros</b> · <b>Troca em até 7 dias úteis</b>',
+  'Linha Premium: leve <b>2 frascos = 100ml</b> com <b>25% OFF</b> — de R$ 300 por <b>R$ 225</b>',
+  'Frasco 50ml Eau de Parfum por <b>R$ 120,00</b> · Premium <b>R$ 150,00</b>',
+  '<b>Kits a partir de R$ 159,90</b> — 50ml ou 100ml + <b>caneca ou copo térmico exclusivo</b>',
+  '<b>107 fragrâncias</b> inspiradas — pedido direto no <b>WhatsApp</b>'
+];
+var topIdx = 0, topTimer = null;
+function showTop(){
+  document.getElementById("topMsg").innerHTML = TOPMSGS[topIdx];
+}
+function topStep(d){
+  topIdx = (topIdx + d + TOPMSGS.length) % TOPMSGS.length;
+  showTop(); restartTop();
+}
+function restartTop(){ clearInterval(topTimer); topTimer = setInterval(function(){ topIdx = (topIdx+1) % TOPMSGS.length; showTop(); }, 5000); }
+document.getElementById("topPrev").addEventListener("click", function(){ topStep(-1); });
+document.getElementById("topNext").addEventListener("click", function(){ topStep(1); });
+showTop(); restartTop();
+
+/* ---------- Monte seu perfume exclusivo ---------- */
+var NOTAS = {
+  topo: ["Bergamota","Limão siciliano","Lichia","Toranja","Pimenta rosa","Maçã verde","Laranja","Tangerina","Hortelã","Gengibre","Cardamomo","Pera"],
+  coracao: ["Rosa","Jasmim","Peônia","Lavanda","Íris","Ylang-ylang","Flor de laranjeira","Tuberosa","Violeta","Magnólia","Frésia","Lírio-do-vale"],
+  base: ["Baunilha","Almíscar","Âmbar","Sândalo","Cedro","Vetiver","Cashmeran","Fava tonka","Patchouli","Couro","Benjoim","Musgo de carvalho"]
+};
+var LIMITE = { topo:3, coracao:3, base:2 };
+var BUSCA_NOTA = {
+  "Bergamota":["bergamota"],"Limão siciliano":["limao"],"Lichia":["lichia"],"Toranja":["toranja"],
+  "Pimenta rosa":["pimenta rosa"],"Maçã verde":["maca"],"Laranja":["laranja"],"Tangerina":["tangerina"],
+  "Hortelã":["hortela"],"Gengibre":["gengibre"],"Cardamomo":["cardamomo"],"Pera":["pera"],
+  "Rosa":["rosa"],"Jasmim":["jasmim"],"Peônia":["peonia"],"Lavanda":["lavanda"],"Íris":["iris"],
+  "Ylang-ylang":["ylang"],"Flor de laranjeira":["flor de laranjeira"],"Tuberosa":["tuberosa"],
+  "Violeta":["violeta"],"Magnólia":["magnolia"],"Frésia":["fresia"],"Lírio-do-vale":["lirio"],
+  "Baunilha":["baunilha"],"Almíscar":["almiscar"],"Âmbar":["ambar"],"Sândalo":["sandalo"],
+  "Cedro":["cedro"],"Vetiver":["vetiver"],"Cashmeran":["cashmeran"],"Fava tonka":["tonka"],
+  "Patchouli":["patchouli"],"Couro":["couro"],"Benjoim":["benjoim"],"Musgo de carvalho":["musgo de carvalho"]
+};
+var FAMILIAS = ["Cítrico","Doce","Floral","Aquático","Fougère","Amadeirado","Gourmand"];
+var NIVEIS = ["Suave","Médio","Intenso"];
+var PRECOS = {
+  "50": { total:180, det:[["Essência (10ml — 20% da fórmula)","R$ 3,50"],["Álcool de cereais (40ml)","R$ 12,00"],["Frasco, caixa e etiqueta personalizada","R$ 54,50"],["Criação exclusiva e maceração","R$ 110,00"]] },
+  "100": { total:300, det:[["Essência (20ml — 20% da fórmula)","R$ 7,00"],["Álcool de cereais (80ml)","R$ 22,00"],["Frasco, caixa e etiqueta personalizada","R$ 71,00"],["Criação exclusiva e maceração","R$ 200,00"]] }
+};
+var monte = { familia:"", citrico:"Médio", doce:"Médio", tam:"50", sel:{ topo:[], coracao:[], base:[] } };
+function fmtBRL(v){ return "R$ " + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+function montarChips(id, itens, atual, cb){
+  var box = document.getElementById(id); box.innerHTML = "";
+  itens.forEach(function(it){
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = it;
+    b.setAttribute("aria-pressed", it === atual ? "true" : "false");
+    b.addEventListener("click", function(){ cb(it); });
+    box.appendChild(b);
+  });
+}
+function montarSeg(id, atual, cb){
+  var box = document.getElementById(id); box.innerHTML = "";
+  NIVEIS.forEach(function(n){
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = n;
+    b.setAttribute("aria-pressed", n === atual ? "true" : "false");
+    b.addEventListener("click", function(){ cb(n); });
+    box.appendChild(b);
+  });
+}
+function montarNotas(fase){
+  var box = document.getElementById("notas-" + fase); box.innerHTML = "";
+  var cheio = monte.sel[fase].length >= LIMITE[fase];
+  NOTAS[fase].forEach(function(n){
+    var marcada = monte.sel[fase].indexOf(n) > -1;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "nota"; b.textContent = n;
+    b.setAttribute("aria-pressed", marcada ? "true" : "false");
+    if(!marcada && cheio) b.disabled = true;
+    b.addEventListener("click", function(){
+      var i = monte.sel[fase].indexOf(n);
+      if(i > -1){ monte.sel[fase].splice(i, 1); }
+      else if(monte.sel[fase].length < LIMITE[fase]){ monte.sel[fase].push(n); }
+      atualizarMonte();
+    });
+    box.appendChild(b);
+  });
+  document.getElementById("cont-" + fase).textContent = monte.sel[fase].length + " de " + LIMITE[fase] + " escolhidas";
+}
+function maisParecido(){
+  var escolhidas = monte.sel.topo.concat(monte.sel.coracao, monte.sel.base);
+  if(!escolhidas.length) return null;
+  var melhor = null, melhorScore = 0;
+  PERFUMES.forEach(function(p){
+    var pir = PIRAMIDES[p.codigo];
+    if(!pir) return;
+    var texto = normalizar(pir.join(", "));
+    var score = 0;
+    escolhidas.forEach(function(n){
+      var termos = BUSCA_NOTA[n] || [normalizar(n)];
+      for(var i = 0; i < termos.length; i++){
+        if(texto.indexOf(normalizar(termos[i])) > -1){ score++; break; }
+      }
+    });
+    if(score > melhorScore){ melhorScore = score; melhor = p; }
+  });
+  return melhorScore > 0 ? melhor : null;
+}
+function atualizarMonte(){
+  montarChips("monte-familias", FAMILIAS, monte.familia, function(f){ monte.familia = (monte.familia === f ? "" : f); atualizarMonte(); });
+  montarSeg("seg-citrico", monte.citrico, function(n){ monte.citrico = n; atualizarMonte(); });
+  montarSeg("seg-doce", monte.doce, function(n){ monte.doce = n; atualizarMonte(); });
+  ["topo","coracao","base"].forEach(function(fase){
+    montarNotas(fase);
+    var el = document.getElementById("pir-" + fase);
+    if(monte.sel[fase].length){
+      el.textContent = monte.sel[fase].join(" · ");
+      el.classList.remove("vazio-txt");
+    } else {
+      el.textContent = "Nenhuma nota ainda";
+      el.classList.add("vazio-txt");
+    }
+  });
+  var totalNotas = monte.sel.topo.length + monte.sel.coracao.length + monte.sel.base.length;
+  document.getElementById("resumo-perfil").textContent =
+    (monte.familia ? "Família: " + monte.familia + " · " : "") +
+    "Cítrico " + monte.citrico.toLowerCase() + " · Doce " + monte.doce.toLowerCase() +
+    " · " + totalNotas + " de 8 ingredientes";
+  document.getElementById("tam-50").setAttribute("aria-pressed", monte.tam === "50" ? "true" : "false");
+  document.getElementById("tam-100").setAttribute("aria-pressed", monte.tam === "100" ? "true" : "false");
+  var pr = PRECOS[monte.tam];
+  document.getElementById("preco-big").textContent = fmtBRL(pr.total);
+  document.getElementById("entrada-txt").textContent = fmtBRL(pr.total / 2);
+  var detHtml = "";
+  pr.det.forEach(function(l){ detHtml += "<li><span>" + l[0] + "</span><b>" + l[1] + "</b></li>"; });
+  detHtml += "<li><span><b>Total estimado (" + monte.tam + "ml)</b></span><b>" + fmtBRL(pr.total) + "</b></li>";
+  document.getElementById("detalhe").innerHTML = detHtml;
+  var pronto = monte.familia && monte.sel.topo.length && monte.sel.coracao.length && monte.sel.base.length;
+  var btn = document.getElementById("btn-exclusivo");
+  btn.disabled = !pronto;
+  document.getElementById("monte-aviso").textContent = pronto ? "" :
+    "Pra montar seu pedido, escolha a família e pelo menos 1 nota de topo, 1 de coração e 1 de base.";
+}
+document.getElementById("tam-50").addEventListener("click", function(){ monte.tam = "50"; atualizarMonte(); });
+document.getElementById("tam-100").addEventListener("click", function(){ monte.tam = "100"; atualizarMonte(); });
+document.getElementById("btn-exclusivo").addEventListener("click", function(){
+  var pr = PRECOS[monte.tam];
+  var parecido = maisParecido();
+  var linhaParecido = parecido
+    ? "Perfume mais parecido do catálogo: Inspired " + parecido.codigo + " (inspirado em " + parecido.nome + ")"
+    : "Sem correspondência no catálogo — perfume totalmente novo";
+  var msg =
+    "Olá! Quero encomendar meu perfume exclusivo Inspired.\n\n" +
+    "MINHA RECEITA:\n" +
+    "• Família: " + monte.familia + "\n" +
+    "• Nível cítrico: " + monte.citrico + " · Nível doce: " + monte.doce + "\n" +
+    "• Notas de topo: " + monte.sel.topo.join(", ") + "\n" +
+    "• Notas de coração: " + monte.sel.coracao.join(", ") + "\n" +
+    "• Notas de base: " + monte.sel.base.join(", ") + "\n\n" +
+    "Tamanho: " + monte.tam + "ml (20% de essência + álcool de cereais)\n" +
+    "Valor médio estimado: " + fmtBRL(pr.total) + "\n" +
+    "Prazo: 7 dias para desenvolver (maceração)\n" +
+    "Pagamento: 50% antecipado (" + fmtBRL(pr.total / 2) + "), podendo pagar integral.\n\n" +
+    linhaParecido;
+  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank");
+});
+
+/* Famílias -> montador */
+document.querySelectorAll("[data-family]").forEach(function(b){
+  b.addEventListener("click", function(){
+    monte.familia = b.getAttribute("data-family");
+    atualizarMonte();
+    document.getElementById("monte").scrollIntoView({behavior:"smooth"});
+  });
+});
+
+/* ---------- Monte seu kit ---------- */
+var KIT_BASES = [
+  {id:"caneca50", nome:"Kit 50ml + caneca exclusiva", preco:159.90},
+  {id:"caneca100", nome:"Kit 100ml + caneca exclusiva", preco:219.90},
+  {id:"copo50", nome:"Kit 50ml + copo térmico exclusivo", preco:179.90},
+  {id:"copo100", nome:"Kit 100ml + copo térmico exclusivo", preco:239.90},
+  {id:"so-perfume", nome:"Só o perfume 50ml (sem kit)", preco:null}
+];
+var KIT_COMPS = ["Vela aromática Inspired","Chaveiro Inspired (coração ou redondo)","Ferrero Rocher — caixa com 4","Cartão personalizado","Foto Polaroid","Caneca extra Inspired","Copo térmico extra Inspired","Sacola premium personalizada"];
+var kit = { base:"caneca50", comps:[] };
+function kitPerfume(){ var sel=document.getElementById("kit-perfume"); var p=byCode(sel.value); return p; }
+function renderKit(){
+  var sel=document.getElementById("kit-perfume");
+  if(!sel.options.length){
+    PERFUMES.forEach(function(p){ var o=document.createElement("option"); o.value=p.codigo; o.textContent="Inspired "+p.codigo+" · inspirado em "+p.nome+" — "+(p.premium?"Premium ":"")+p.preco; sel.appendChild(o); });
+    sel.value="N25";
+  }
+  var bases=document.getElementById("kit-bases"); bases.innerHTML="";
+  KIT_BASES.forEach(function(b){
+    var btn=document.createElement("button"); btn.type="button"; btn.textContent=b.nome+(b.preco?" — "+fmtBRL(b.preco):"");
+    btn.setAttribute("aria-pressed", kit.base===b.id?"true":"false");
+    btn.addEventListener("click", function(){ kit.base=b.id; renderKit(); });
+    bases.appendChild(btn);
+  });
+  var comps=document.getElementById("kit-comps"); comps.innerHTML="";
+  KIT_COMPS.forEach(function(c){
+    var on=kit.comps.indexOf(c)>-1;
+    var btn=document.createElement("button"); btn.type="button"; btn.textContent=c;
+    btn.setAttribute("aria-pressed", on?"true":"false");
+    btn.addEventListener("click", function(){ var i=kit.comps.indexOf(c); if(i>-1) kit.comps.splice(i,1); else kit.comps.push(c); renderKit(); });
+    comps.appendChild(btn);
+  });
+  var p=kitPerfume(); var base=KIT_BASES.filter(function(b){return b.id===kit.base;})[0];
+  document.getElementById("kb-perfume-txt").textContent = p ? ("Inspired "+p.codigo+" · inspirado em "+p.nome) : "—";
+  document.getElementById("kb-base-txt").textContent = base.nome;
+  var ct=document.getElementById("kb-comps-txt");
+  if(kit.comps.length){ ct.textContent=kit.comps.join(" · "); ct.classList.remove("vazio-txt"); } else { ct.textContent="Nenhum ainda"; ct.classList.add("vazio-txt"); }
+  var total = base.preco!==null ? base.preco : (p ? (p.premium?150:120) : 120);
+  var is50Kit = (base.id==="caneca50" || base.id==="copo50");
+  if(is50Kit && p && p.premium) total += 30;
+  document.getElementById("kb-total").textContent = fmtBRL(total);
+  var kbFrete=document.getElementById("kb-frete");
+  if(total>=299){ kbFrete.textContent="Frete grátis — seu kit atingiu R$ 299"; kbFrete.style.color="#7ee2a0"; }
+  else { kbFrete.textContent="Faltam "+fmtBRL(299-total)+" para o frete grátis (acima de R$ 299)"; kbFrete.style.color="#ecd28a"; }
+  kit._freteGratis = total>=299; kit._faltaFrete = total>=299 ? 0 : (299-total);
+  document.getElementById("kb-note").textContent = (is50Kit && p && p.premium) ? "Inclui acréscimo de R$ 30,00 por ser perfume da linha premium. Complementos: valor confirmado no WhatsApp." : "Complementos têm o valor confirmado no WhatsApp, direto com a Inspired.";
+  kit._total = total; kit._baseNome = base.nome;
+}
+document.getElementById("kit-perfume").addEventListener("change", renderKit);
+document.getElementById("kb-btn").addEventListener("click", function(){
+  var p=kitPerfume();
+  var msg="Olá! Quero montar meu kit Inspired.\n\n"+
+    "• Perfume: "+(p?"Inspired "+p.codigo+" · inspirado em "+p.nome:"")+"\n"+
+    "• Base do kit: "+kit._baseNome+"\n"+
+    "• Complementos: "+(kit.comps.length?kit.comps.join(", "):"nenhum")+"\n\n"+
+    "Total do kit (sem complementos): "+fmtBRL(kit._total||159.90)+"\n"+
+    ((kit._total||0)>=299 ? "Frete: grátis — meu pedido atingiu R$ 299.\n" : "Frete: faltam "+fmtBRL(299-(kit._total||0))+" para o frete grátis (acima de R$ 299) — pode me confirmar o frete para o meu endereço?\n")+
+    "Pode me confirmar os valores dos complementos e a entrega?";
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg), "_blank");
+});
+
+renderFeatured();
+renderCatalog();
+atualizarMonte();
+renderKit();
+</script>
+</body>
+</html>
