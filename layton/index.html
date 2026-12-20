@@ -47,7 +47,7 @@
   main{padding:26px 0 56px}
   .produto{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start;max-width:1020px;margin:0 auto}
   @media(max-width:820px){.produto{grid-template-columns:1fr;gap:20px}}
-  .foto{position:relative;border-radius:18px;overflow:hidden;background:#0a0f1a;box-shadow:var(--shadow);aspect-ratio:4/4.4}
+  .foto{position:relative;border-radius:18px;overflow:hidden;background:#0a0f1a;box-shadow:var(--shadow);aspect-ratio:1170/1015}
   .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .foto .shade{position:absolute;inset:0;pointer-events:none}
   .badge-code{position:absolute;top:14px;left:14px;border:1.5px solid var(--gold-2);color:#ecd28a;background:rgba(10,15,26,.7);font-weight:800;font-size:.8rem;border-radius:8px;padding:5px 10px;z-index:2}
@@ -62,8 +62,12 @@
   .preco .unit{color:var(--muted);font-weight:700}
   .preco-det{color:var(--muted);font-size:.92rem;margin:6px 0 0}
   .preco-det b{color:var(--ink)}
-  .duo{color:var(--gold);font-weight:700;margin:8px 0 0}
-  .duo s{color:var(--muted);font-weight:600}
+  .argumento{color:var(--gold);font-weight:800;font-size:1.02rem;margin:10px 0 0}
+  .duo{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 0;
+    border:1.5px solid var(--gold-2);color:var(--gold);background:var(--bg-soft);
+    text-decoration:none;border-radius:12px;padding:14px 20px;font-weight:800;font-size:1.02rem;text-align:center}
+  .duo:hover{border-color:var(--gold)}
+  .duo svg{flex:none}
   .texto{margin:20px 0 24px;font-size:1.02rem;max-width:52ch}
   .btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;border-radius:12px;padding:17px 28px;font-weight:800;font-size:1.05rem;width:100%}
   .btn-wa:hover{background:var(--wa-dark)}
@@ -114,10 +118,11 @@
         <h1>Layton<span class="insp">Inspirado no importado</span></h1>
         <p class="codigo">Inspired N89 · inspirado em Layton</p>
         <div class="preco"><span class="now">R$ 120,00</span><span class="unit">frasco de 50ml</span></div>
+        <p class="argumento">Eau de Parfum · 20% de essência · O importado custa de 4 a 5x mais</p>
         <p class="preco-det"><b>R$ 2,40</b> por ml · ou <b>4x de R$ 30,00 sem juros</b></p>
-        <p class="duo">Leve 2 frascos = <b>100ml</b> por R$ 240,00</p>
+        <a class="duo" href="https://wa.me/5511992623051?text=Ol%C3%A1%21%20Quero%20pedir%202%20frascos%20do%20Inspired%20N89%20%28inspirado%20em%20Layton%29%2C%2050ml%20cada%2C%20por%20R%24%20199." target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="#1faa55" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg> Leve 2 por R$ 199 · economize R$ 41</a>
         <p class="texto">Eau de Parfum com <b>20% de essência</b>, feito um por um no nosso studio desde 2022 — no frasco Inspired de 50ml, com a etiqueta na cor da fragrância e a caixa preta e dourada da marca, pronta para presentear.</p>
-        <a class="btn-wa" href="https://wa.me/5511992623051?text=Ol%C3%A1%21%20Quero%20pedir%20o%20Inspired%20N89%20%28inspirado%20em%20Layton%29%20%E2%80%94%20frasco%2050ml%2C%20R%24%20120%2C00.%20Se%20levar%202%20frascos%2C%20s%C3%A3o%20100ml%20por%20R%24%20240%2C00." target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg> Pedir este no WhatsApp</a>
+        <a class="btn-wa" href="https://wa.me/5511992623051?text=Ol%C3%A1%21%20Quero%20pedir%20o%20Inspired%20N89%20%28inspirado%20em%20Layton%29%2C%2050ml%2C%20R%24%20120." target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg> Pedir este no WhatsApp</a>
         <div class="condicoes">
           <h2>Pagamento e entrega</h2>
           <ul>
@@ -140,7 +145,7 @@
 </footer>
 <div class="wa-fixo">
   <div class="pf"><b>R$ 120,00</b><span>frasco 50ml</span></div>
-  <a href="https://wa.me/5511992623051?text=Ol%C3%A1%21%20Quero%20pedir%20o%20Inspired%20N89%20%28inspirado%20em%20Layton%29%20%E2%80%94%20frasco%2050ml%2C%20R%24%20120%2C00.%20Se%20levar%202%20frascos%2C%20s%C3%A3o%20100ml%20por%20R%24%20240%2C00." target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg> Pedir no WhatsApp</a>
+  <a href="https://wa.me/5511992623051?text=Ol%C3%A1%21%20Quero%20pedir%20o%20Inspired%20N89%20%28inspirado%20em%20Layton%29%2C%2050ml%2C%20R%24%20120." target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg> Pedir no WhatsApp</a>
 </div>
 </body>
 </html>

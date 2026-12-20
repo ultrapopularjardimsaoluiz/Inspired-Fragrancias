@@ -127,14 +127,17 @@ def foto(p, idx):
 
 
 def wa_link(p):
+    valor = "R$ 150" if p["premium"] else "R$ 120"
+    msg = f"Olá! Quero pedir o Inspired {p['codigo']} (inspirado em {p['nome']}), 50ml, {valor}."
+    return f"https://wa.me/{WA}?text=" + urllib.parse.quote(msg)
+
+
+def wa_link_duo(p):
+    valor = "R$ 225" if p["premium"] else "R$ 199"
     msg = (
-        f"Olá! Quero pedir o Inspired {p['codigo']} (inspirado em {p['nome']}) "
-        f"— frasco 50ml, {p['preco']}."
+        f"Olá! Quero pedir 2 frascos do Inspired {p['codigo']} "
+        f"(inspirado em {p['nome']}), 50ml cada, por {valor}."
     )
-    if p["premium"]:
-        msg += " É da linha premium — tenho interesse na oferta de 2 frascos (100ml) com 25% OFF, por R$ 225,00."
-    else:
-        msg += " Se levar 2 frascos, são 100ml por R$ 240,00."
     return f"https://wa.me/{WA}?text=" + urllib.parse.quote(msg)
 
 
@@ -171,7 +174,7 @@ CSS = """
   main{padding:26px 0 56px}
   .produto{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start;max-width:1020px;margin:0 auto}
   @media(max-width:820px){.produto{grid-template-columns:1fr;gap:20px}}
-  .foto{position:relative;border-radius:18px;overflow:hidden;background:#0a0f1a;box-shadow:var(--shadow);aspect-ratio:4/4.4}
+  .foto{position:relative;border-radius:18px;overflow:hidden;background:#0a0f1a;box-shadow:var(--shadow);aspect-ratio:1170/1015}
   .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .foto .shade{position:absolute;inset:0;pointer-events:none}
   .badge-code{position:absolute;top:14px;left:14px;border:1.5px solid var(--gold-2);color:#ecd28a;background:rgba(10,15,26,.7);font-weight:800;font-size:.8rem;border-radius:8px;padding:5px 10px;z-index:2}
@@ -186,8 +189,12 @@ CSS = """
   .preco .unit{color:var(--muted);font-weight:700}
   .preco-det{color:var(--muted);font-size:.92rem;margin:6px 0 0}
   .preco-det b{color:var(--ink)}
-  .duo{color:var(--gold);font-weight:700;margin:8px 0 0}
-  .duo s{color:var(--muted);font-weight:600}
+  .argumento{color:var(--gold);font-weight:800;font-size:1.02rem;margin:10px 0 0}
+  .duo{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 0;
+    border:1.5px solid var(--gold-2);color:var(--gold);background:var(--bg-soft);
+    text-decoration:none;border-radius:12px;padding:14px 20px;font-weight:800;font-size:1.02rem;text-align:center}
+  .duo:hover{border-color:var(--gold)}
+  .duo svg{flex:none}
   .texto{margin:20px 0 24px;font-size:1.02rem;max-width:52ch}
   .btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;border-radius:12px;padding:17px 28px;font-weight:800;font-size:1.05rem;width:100%}
   .btn-wa:hover{background:var(--wa-dark)}
@@ -222,9 +229,9 @@ def pagina(p, idx):
     por_ml = "R$ 3,00" if p["premium"] else "R$ 2,40"
     parcela = "4x de R$ 37,50" if p["premium"] else "4x de R$ 30,00"
     if p["premium"]:
-        duo = 'Leve 2 frascos = <b>100ml</b>: <s>R$ 300,00</s> <b>R$ 225,00</b> com 25% OFF (R$ 2,25/ml)'
+        duo = "Leve 2 por R$ 225 · economize R$ 75"
     else:
-        duo = "Leve 2 frascos = <b>100ml</b> por R$ 240,00"
+        duo = "Leve 2 por R$ 199 · economize R$ 41"
     titulo = f"{p['nome']} — Inspirado no importado | Inspired {p['codigo']}"
     desc = (
         f"Inspired {p['codigo']}, inspirado em {p['nome']}: Eau de Parfum 50ml por {preco}, "
@@ -232,6 +239,8 @@ def pagina(p, idx):
     )
     url = f"{SITE}/{p['slug']}/"
     wa = wa_link(p)
+    wa_duo = wa_link_duo(p)
+    wa_svg_verde = WA_SVG.replace('fill="#fff"', 'fill="#1faa55"')
     badges = f'<span class="badge-code">{p["codigo"]}</span>'
     if p["premium"]:
         badges += '<span class="badge-off">LEVE 2: 25% OFF</span><span class="badge-premium">LINHA PREMIUM</span>'
@@ -282,8 +291,9 @@ def pagina(p, idx):
         <h1>{nome}<span class="insp">Inspirado no importado</span></h1>
         <p class="codigo">Inspired {p['codigo']} · inspirado em {nome}</p>
         <div class="preco"><span class="now">{preco}</span><span class="unit">frasco de 50ml</span></div>
+        <p class="argumento">Eau de Parfum · 20% de essência · O importado custa de 4 a 5x mais</p>
         <p class="preco-det"><b>{por_ml}</b> por ml · ou <b>{parcela} sem juros</b></p>
-        <p class="duo">{duo}</p>
+        <a class="duo" href="{wa_duo}" target="_blank" rel="noopener">{wa_svg_verde} {duo}</a>
         <p class="texto">Eau de Parfum com <b>20% de essência</b>, feito um por um no nosso studio desde 2022 — no frasco Inspired de 50ml, com a etiqueta na cor da fragrância e a caixa preta e dourada da marca, pronta para presentear.</p>
         <a class="btn-wa" href="{wa}" target="_blank" rel="noopener">{WA_SVG} Pedir este no WhatsApp</a>
         <div class="condicoes">
