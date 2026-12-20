@@ -202,6 +202,8 @@
   @media (prefers-color-scheme: dark){.badge-code{background:rgba(10,15,26,.7);color:#ecd28a}}
   @media(max-width:760px){.badge-off{top:46px}}
   .badge-premium{position:absolute;bottom:12px;left:12px;background:#171106;color:#ecd28a;font-weight:800;font-size:.7rem;letter-spacing:.08em;border-radius:8px;padding:5px 9px;z-index:2}
+  .pcard-link{display:block;text-decoration:none;color:inherit}
+  .pcard-link:hover .pcard-name{color:var(--gold)}
   .pcard-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
   .pcard-cat{font-size:.7rem;font-weight:800;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
   .pcard-name{font-family:"Playfair Display",serif;font-size:1.18rem;font-weight:600;line-height:1.2;margin:0}
@@ -914,9 +916,17 @@ var PERFUMES = [];
 FEM.forEach(function(p){ PERFUMES.push({codigo:p[0], nome:p[1], cat:"fem"}); });
 MASC.forEach(function(p){ PERFUMES.push({codigo:p[0], nome:p[1], cat:"masc"}); });
 UNI.forEach(function(p){ PERFUMES.push({codigo:p[0], nome:p[1], cat:"uni"}); });
+function slugify(nome){
+  return nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+}
+var SLUGS_USADOS = {};
 PERFUMES.forEach(function(p){
   p.premium = !!PREMIUM[p.codigo];
   p.preco = p.premium ? "R$ 150,00" : "R$ 120,00";
+  p.slug = slugify(p.nome);
+  if(SLUGS_USADOS[p.slug]) p.slug = p.slug + "-" + p.codigo.toLowerCase();
+  SLUGS_USADOS[p.slug] = true;
 });
 var PIRAMIDES = {
 "N01":["Amêndoa, café, bergamota e limão","Tuberosa, jasmim sambac, flor de laranjeira, íris e rosa búlgara","Fava tonka, cacau, baunilha, praliné, sândalo e patchouli"],
@@ -1122,15 +1132,16 @@ function cardHTML(p, idx, uid){
     '</div>' :
     '<div class="piramide" id="' + uid + 'pir-' + p.codigo + '"><p>Notas a confirmar — chama no WhatsApp que a gente te passa a pirâmide completa.</p></div>';
   return '<article class="pcard">' +
+    '<a class="pcard-link" href="/' + p.slug + '/" aria-label="Ver a página do Inspired ' + p.codigo + ' (inspirado em ' + esc(p.nome) + ')">' +
     '<div class="pcard-media"><div class="halo" style="background:radial-gradient(ellipse at 50% 62%,' + pal[2] + ',transparent 68%),linear-gradient(180deg,#131c2e,#0a0f1a)"></div>' +
       '<span class="badge-code">' + p.codigo + '</span>' +
       (p.premium ? '<span class="badge-off">LEVE 2: 25% OFF</span><span class="badge-premium">LINHA PREMIUM</span>' : '') +
       (uid === "f-" && FEATURED_IMG[p.codigo] ? featuredImg(p) : frasco(p, idx)) +
-    '</div>' +
+    '</div></a>' +
     '<div class="pcard-body">' +
       '<span class="pcard-cat">' + CATNOME[p.cat] + ' · Eau de Parfum</span>' +
-      '<h3 class="pcard-name">Inspired ' + p.codigo + '</h3>' +
-      '<span class="pcard-ref">inspirado em ' + esc(p.nome) + '</span>' +
+      '<a class="pcard-link" href="/' + p.slug + '/"><h3 class="pcard-name">Inspired ' + p.codigo + '</h3>' +
+      '<span class="pcard-ref">inspirado em ' + esc(p.nome) + '</span></a>' +
       '<div class="pcard-price"><span class="now">' + p.preco + '</span><span class="unit">frasco 50ml</span>' +
       '<span class="pcard-ml"><b>' + (p.premium ? 'R$ 3,00' : 'R$ 2,40') + '</b> por ml · ou <b>' + (p.premium ? '4x de R$ 37,50' : '4x de R$ 30,00') + ' sem juros</b></span>' +
       (p.premium
