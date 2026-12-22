@@ -114,7 +114,8 @@ footer a{color:var(--navy)}
       </div>
     </div>
     <div class="card mod-estoque">
-      <h2>📦 Estoque de perfumes (exemplo)</h2>
+      <h2>📦 Estoque de perfumes — simulação</h2>
+      <p class="nota" style="margin:0 0 6px"><b>Estoque fictício, só pra demonstração.</b> Ajusta a quantidade com + / − ou tocando no número: salva neste aparelho e o status, a lista de falta e os mais vendidos atualizam na hora — é esse controle que o Vini faz na loja real.</p>
       <div id="estoqueLista"></div>
     </div>
     <div class="card mod-estoque">
@@ -185,12 +186,26 @@ footer a{color:var(--navy)}
 
 <script>
 var PRODUTOS=[
- {nome:'Perfume clássico 50 ml',preco:120,estoque:38,giroDia:6,vendidosHoje:2},
- {nome:'Perfume premium 50 ml',preco:150,estoque:12,giroDia:3,vendidosHoje:1},
- {nome:'Kit presente (perfume + caixa)',preco:180,estoque:5,giroDia:2,vendidosHoje:1},
- {nome:'Body splash 200 ml',preco:59.9,estoque:0,giroDia:4,vendidosHoje:0},
- {nome:'Perfume exclusivo sob encomenda',preco:180,estoque:3,giroDia:1,vendidosHoje:0}
+ {cod:'N21',nome:'Scandal',preco:120,estoque:18,giroDia:5,vendidosHoje:4},
+ {cod:'N10',nome:'Le Male',preco:120,estoque:4,giroDia:6,vendidosHoje:5},
+ {cod:'N90',nome:'Baccarat Rouge 540',preco:150,estoque:7,giroDia:2,vendidosHoje:1},
+ {cod:'N01',nome:'Good Girl',preco:120,estoque:22,giroDia:4,vendidosHoje:3},
+ {cod:'N108',nome:'My Self',preco:120,estoque:9,giroDia:3,vendidosHoje:2},
+ {cod:'N29',nome:'One Million',preco:120,estoque:0,giroDia:5,vendidosHoje:3},
+ {cod:'N30',nome:'212 Men NYC',preco:120,estoque:14,giroDia:3,vendidosHoje:1},
+ {cod:'N107',nome:'Delina',preco:150,estoque:3,giroDia:3,vendidosHoje:2},
+ {cod:'N105',nome:'Erba Pura',preco:150,estoque:11,giroDia:2,vendidosHoje:1},
+ {cod:'N95',nome:'Althair',preco:150,estoque:6,giroDia:2,vendidosHoje:0},
+ {cod:'N102',nome:'Yara Lattafa',preco:120,estoque:16,giroDia:4,vendidosHoje:2},
+ {cod:'N20',nome:'Fantasy',preco:120,estoque:2,giroDia:2,vendidosHoje:0},
+ {cod:'KIT',nome:'Kit presente (perfume + caixa)',preco:180,estoque:5,giroDia:2,vendidosHoje:1},
+ {cod:'BS',nome:'Body splash 200 ml',preco:59.9,estoque:0,giroDia:4,vendidosHoje:0}
 ];
+/* quantidades editadas pelo lojista nesta tela (controle manual) */
+try{var estSalvo=JSON.parse(localStorage.getItem('inspiredPainelEstoque')||'null');
+ if(estSalvo){PRODUTOS.forEach(function(p){if(typeof estSalvo[p.cod]==='number'&&estSalvo[p.cod]>=0)p.estoque=estSalvo[p.cod];});}}catch(e){}
+function salvarEstoque(){try{var o={};PRODUTOS.forEach(function(p){o[p.cod]=p.estoque;});localStorage.setItem('inspiredPainelEstoque',JSON.stringify(o));}catch(e){}}
+function nomeProd(p){return p.cod+' · '+p.nome;}
 var VENDEDORES=[
  {nome:'Ana',meta:6000,vendeu:4350},{nome:'Carlos',meta:6000,vendeu:3980},{nome:'Juliana',meta:6000,vendeu:5120}
 ];
@@ -213,14 +228,21 @@ function metasDoMes(mensal,ref){var ano=ref.getFullYear(),mes=ref.getMonth(),dia
  return vals.map(function(c){return c/100;});}
 function statusProd(p){return p.estoque<=0?'zerado':(p.estoque<=6?'baixo':'ok');}
 function renderEstoque(){
- document.getElementById('estoqueLista').innerHTML=PRODUTOS.map(function(p){var s=statusProd(p);
-  return '<div class="prod"><div><b>'+p.nome+'</b><small>'+reais(p.preco)+' · estoque '+p.estoque+' · giro '+p.giroDia+'/dia</small></div><span class="selo '+s+'">'+(s==='ok'?'OK':s==='baixo'?'BAIXO':'ZERADO')+'</span></div>';}).join('');
- var falta=PRODUTOS.filter(function(p){return statusProd(p)!=='ok';});
- document.getElementById('faltaLista').innerHTML=falta.length?falta.map(function(p){var urg=p.estoque<p.giroDia;
-  return '<div class="prod"><div><b>'+p.nome+'</b><small>estoque '+p.estoque+' · giro '+p.giroDia+'/dia</small></div><span class="selo '+(urg?'zerado':'baixo')+'">'+(urg?'PEDIR HOJE':'REPÔR')+'</span></div>';}).join(''):'<p class="nota">Nada em falta 🎉</p>';
- var top=PRODUTOS.filter(function(p){return p.vendidosHoje>0;}).sort(function(a,b){return b.vendidosHoje-a.vendidosHoje;});
+ document.getElementById('estoqueLista').innerHTML=PRODUTOS.map(function(p,i){var st=statusProd(p);
+  return '<div class="prod"><div><b>'+nomeProd(p)+'</b><small>'+reais(p.preco)+' · giro '+p.giroDia+'/dia · vendidos hoje '+p.vendidosHoje+'</small></div>'+
+  '<div style="display:flex;align-items:center;gap:5px;flex-shrink:0"><button class="btn claro" data-menos="'+i+'" style="padding:6px 11px" aria-label="Diminuir estoque">−</button>'+
+  '<input data-qtd="'+i+'" type="number" inputmode="numeric" min="0" value="'+p.estoque+'" style="width:52px;padding:7px 4px;text-align:center;border:1.5px solid #ddd5ba;border-radius:9px;font-size:.95rem" aria-label="Quantidade em estoque">'+
+  '<button class="btn claro" data-mais="'+i+'" style="padding:6px 11px" aria-label="Aumentar estoque">+</button>'+
+  '<span class="selo '+st+'">'+(st==='ok'?'OK':st==='baixo'?'BAIXO':'ZERADO')+'</span></div></div>';}).join('');
+ document.querySelectorAll('[data-menos]').forEach(function(b){b.addEventListener('click',function(){var p=PRODUTOS[Number(b.dataset.menos)];if(p.estoque>0)p.estoque--;salvarEstoque();renderEstoque();});});
+ document.querySelectorAll('[data-mais]').forEach(function(b){b.addEventListener('click',function(){PRODUTOS[Number(b.dataset.mais)].estoque++;salvarEstoque();renderEstoque();});});
+ document.querySelectorAll('[data-qtd]').forEach(function(inp){inp.addEventListener('change',function(){var v=Math.max(0,Math.floor(Number(inp.value)||0));PRODUTOS[Number(inp.dataset.qtd)].estoque=v;salvarEstoque();renderEstoque();});});
+ var falta=PRODUTOS.filter(function(p){return p.estoque<p.giroDia;}).sort(function(a,b){return (a.estoque-a.giroDia)-(b.estoque-b.giroDia);});
+ document.getElementById('faltaLista').innerHTML=falta.length?falta.map(function(p){
+  return '<div class="prod"><div><b>'+nomeProd(p)+'</b><small>estoque '+p.estoque+' · giro '+p.giroDia+'/dia</small></div><span class="selo zerado">PEDIR HOJE</span></div>';}).join(''):'<p class="nota">Nada em falta 🎉</p>';
+ var top=PRODUTOS.filter(function(p){return p.vendidosHoje>0;}).sort(function(a,b){return b.vendidosHoje-a.vendidosHoje;}).slice(0,5);
  document.getElementById('maisVendidos').innerHTML=top.length?top.map(function(p){var mx=top[0].vendidosHoje;
-  return '<div class="barra-linha"><div class="cab"><b>'+p.nome+'</b><span>'+p.vendidosHoje+' un · '+reais(p.vendidosHoje*p.preco)+'</span></div><div class="trilho"><div class="preench" style="width:'+Math.max(4,Math.round(p.vendidosHoje/mx*100))+'%"></div></div></div>';}).join(''):'<p class="nota">Ainda sem vendas hoje.</p>';
+  return '<div class="barra-linha"><div class="cab"><b>'+nomeProd(p)+'</b><span>'+p.vendidosHoje+' un · '+reais(p.vendidosHoje*p.preco)+'</span></div><div class="trilho"><div class="preench" style="width:'+Math.max(4,Math.round(p.vendidosHoje/mx*100))+'%"></div></div></div>';}).join(''):'<p class="nota">Ainda sem vendas hoje. O Vini está atendendo.</p>';
 }
 function renderVendedores(){
  document.getElementById('vendedoresLista').innerHTML=VENDEDORES.map(function(v){var pct=Math.min(100,Math.round(v.vendeu/v.meta*100));
