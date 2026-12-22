@@ -511,7 +511,7 @@ renderLojasPagI();renderLembreteInspired();
    demonstração honesta: NENHUM Pix é gerado. Preenchida = Pix
    real na conta central dele; a confirmação por polling marca
    a loja EM DIA sozinha. */
-var PAG_API_URL='';
+var PAG_API_URL='https://meufuncionario-virtual-pagamentos.vercel.app';
 var PRODUTO_PLANO_I={'Básico':'basico','Profissional':'profissional','Premium':'premium','Profissional + Agente Pessoal':'premium'};
 var pagPollI=null;
 function pagAvisoI(txt){var m=document.getElementById('pagAvisoI');if(m){m.textContent=txt;m.style.display=txt?'block':'none';}}
