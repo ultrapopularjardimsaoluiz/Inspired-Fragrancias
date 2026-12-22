@@ -26,10 +26,26 @@ h2{font-size:1rem;color:var(--navy);margin-bottom:10px}
 .btn{background:var(--navy);color:#f4ecd9;border:none;border-radius:10px;padding:10px 16px;font-size:.9rem;cursor:pointer;font-weight:700}
 .btn.gold{background:var(--gold);color:#231a00}
 .btn.claro{background:#e9e4d4;color:var(--navy)}
-.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-.numeros .n{background:#fbf9f3;border:1px solid #eee6cf;border-radius:12px;padding:10px 4px}
-.numeros .n b{display:block;font-size:1.05rem;color:var(--navy)}
-.numeros .n span{font-size:.7rem;color:var(--mut)}
+/* ===== resumo do topo: só o essencial ===== */
+.resumo{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#f4ecd9;border-radius:16px;padding:18px 16px;box-shadow:0 4px 16px rgba(10,17,32,.18);margin-bottom:14px}
+.resumo .rotulo{font-size:.72rem;letter-spacing:.14em;color:var(--gold2);font-weight:800;text-transform:uppercase}
+.resumo .grande{font-size:2rem;font-weight:800;line-height:1.1;margin:2px 0 2px}
+.resumo .mini{font-size:.8rem;color:#cfc9b8}
+.resumo .meta-rotulo{margin-top:14px;font-size:.85rem;color:#f4ecd9}
+.resumo .meta-rotulo b{color:var(--gold2)}
+.resumo .trilho{background:rgba(255,255,255,.18)}
+.resumo .falta-txt{font-size:.85rem;font-weight:700;margin-top:6px}
+.resumo .badge-falta{display:inline-block;margin-top:12px;font-size:.8rem;font-weight:800;padding:6px 12px;border-radius:999px;background:#fbe3e1;color:var(--bad)}
+.resumo .badge-falta.ok{background:#e2f4e9;color:var(--ok)}
+.resumo.batida{outline:2px solid var(--ok)}
+/* ===== acordeão: seções fechadas, um toque abre ===== */
+.acc{background:var(--card);border-radius:14px;box-shadow:0 2px 10px rgba(10,17,32,.08);margin-bottom:12px;overflow:hidden}
+.acc-head{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:none;padding:16px;font-size:1rem;font-weight:800;color:var(--navy);cursor:pointer;text-align:left;min-height:52px}
+.acc-head .chev{color:var(--gold);font-size:1.05rem;transition:transform .2s;flex-shrink:0;margin-left:10px}
+.acc.aberta .acc-head .chev{transform:rotate(180deg)}
+.acc-body{padding:0 16px 16px}
+.acc-body .card{box-shadow:none;padding:0;margin-bottom:14px;border-radius:0}
+.acc-body .card:last-child{margin-bottom:0}
 .prod{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f0ebdb}
 .prod:last-child{border-bottom:none}
 .prod small{display:block;color:var(--mut)}
@@ -44,7 +60,7 @@ label.campo input{width:100%;margin-top:5px;padding:11px;border:1.5px solid #ddd
 .meta-hoje{font-size:1.35rem;font-weight:800;color:var(--navy)}
 .meta-falta{font-weight:700;margin-top:6px}
 .nota{font-size:.8rem;color:var(--mut);margin-top:6px}
-#cardMeta.batida{border:2px solid var(--ok);background:#f0faf3}
+#cardMeta.batida .meta-hoje{color:var(--ok)}
 .btn-detalhes{background:none;border:none;color:var(--navy);font-weight:700;cursor:pointer;padding:8px 0;font-size:.9rem}
 .dia-linha{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #eee;font-size:.88rem}
 #calendarioMes{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:.7rem;margin-top:8px}
@@ -86,99 +102,132 @@ footer a{color:var(--navy)}
   <!-- VENDEDOR -->
   <section id="telaVendedor" class="hidden">
     <div class="topo"><span class="quem">🛍️ Ana — Vendedora</span><button class="btn claro" data-sair>Sair</button></div>
-    <div class="card">
-      <h2>Minha meta do mês</h2>
-      <p class="meta-hoje">R$ 6.000</p>
-      <div class="barra-linha"><div class="cab"><span>Já vendi <b>R$ 4.350</b></span><span>72%</span></div>
-      <div class="trilho"><div class="preench" style="width:72%"></div></div></div>
-      <p class="meta-falta">Faltam R$ 1.650 pra bater minha meta</p>
-      <p class="nota">Hoje: 3 vendas · R$ 390 · ticket médio R$ 130</p>
+    <div class="resumo">
+      <div class="rotulo">Minha meta do mês</div>
+      <div class="grande">R$ 6.000</div>
+      <div class="trilho"><div class="preench" style="width:72%"></div></div>
+      <p class="falta-txt">Já vendi R$ 4.350 · 72% — faltam R$ 1.650</p>
+      <p class="mini" style="margin-top:6px">Hoje: 3 vendas · R$ 390 · ticket médio R$ 130</p>
     </div>
-    <div class="card"><h2>Minhas vendas de hoje</h2>
-      <div class="prod"><div><b>Perfume clássico 50 ml</b><small>10h12</small></div><b>R$ 120</b></div>
-      <div class="prod"><div><b>Perfume premium 50 ml</b><small>11h47</small></div><b>R$ 150</b></div>
-      <div class="prod"><div><b>Perfume clássico 50 ml</b><small>14h05</small></div><b>R$ 120</b></div>
-      <p class="nota">O vendedor vê só o dele — nada de estoque, colegas ou configurações.</p>
+    <div class="acc">
+      <button class="acc-head" aria-expanded="false">🧾 Minhas vendas de hoje <span class="chev">▾</span></button>
+      <div class="acc-body hidden">
+        <div class="prod"><div><b>Perfume clássico 50 ml</b><small>10h12</small></div><b>R$ 120</b></div>
+        <div class="prod"><div><b>Perfume premium 50 ml</b><small>11h47</small></div><b>R$ 150</b></div>
+        <div class="prod"><div><b>Perfume clássico 50 ml</b><small>14h05</small></div><b>R$ 120</b></div>
+        <p class="nota">O vendedor vê só o dele — nada de estoque, colegas ou configurações.</p>
+      </div>
     </div>
   </section>
 
   <!-- LOJISTA -->
   <section id="telaLojista" class="hidden">
     <div class="topo"><span class="quem">🏪 Luis — Lojista · Inspired</span><button class="btn claro" data-sair>Sair</button></div>
-    <div class="card mod-numeros">
-      <h2>📊 Números de hoje</h2>
-      <div class="numeros">
-        <div class="n"><b>9</b><span>atendidos</span></div>
-        <div class="n"><b>4</b><span>vendas</span></div>
-        <div class="n"><b>R$ 540</b><span>vendido</span></div>
+
+    <!-- RESUMO: só o essencial, sempre visível -->
+    <div class="resumo" id="resumoLojista">
+      <div class="rotulo">Vendeu hoje</div>
+      <div class="grande" id="resumoVendeu">R$ 540,00</div>
+      <p class="mini mod-numeros">9 atendidos · 4 vendas</p>
+      <p class="meta-rotulo" id="resumoMetaHoje">Meta de hoje: —</p>
+      <div class="trilho"><div class="preench" id="resumoBarra" style="width:0%"></div></div>
+      <p class="falta-txt" id="resumoFalta"></p>
+      <span class="badge-falta" id="resumoBadgeFalta">🚨 conferindo estoque…</span>
+    </div>
+
+    <!-- SEÇÕES EM BOTÕES: fechadas, abre uma por vez -->
+    <div class="acc mod-estoque">
+      <button class="acc-head" aria-expanded="false">📦 Estoque e falta <span class="chev">▾</span></button>
+      <div class="acc-body hidden">
+        <div class="card">
+          <h2>Estoque de perfumes — simulação</h2>
+          <p class="nota" style="margin:0 0 6px"><b>Estoque fictício, só pra demonstração.</b> Ajusta a quantidade com + / − ou tocando no número: salva neste aparelho e o status, a lista de falta e os mais vendidos atualizam na hora — é esse controle que o Vini faz na loja real.</p>
+          <div id="estoqueLista"></div>
+        </div>
+        <div class="card">
+          <h2>🚨 Falta — pedir hoje</h2>
+          <div id="faltaLista"></div>
+          <p class="nota">Na loja real, o estoque entra pelo sistema da loja (ex.: Linx) ou atualizado na mão aqui no painel.</p>
+        </div>
       </div>
     </div>
-    <div class="card mod-estoque">
-      <h2>📦 Estoque de perfumes — simulação</h2>
-      <p class="nota" style="margin:0 0 6px"><b>Estoque fictício, só pra demonstração.</b> Ajusta a quantidade com + / − ou tocando no número: salva neste aparelho e o status, a lista de falta e os mais vendidos atualizam na hora — é esse controle que o Vini faz na loja real.</p>
-      <div id="estoqueLista"></div>
-    </div>
-    <div class="card mod-estoque">
-      <h2>🚨 Falta — pedir hoje</h2>
-      <div id="faltaLista"></div>
-      <p class="nota">Na loja real, o estoque entra pelo sistema da loja (ex.: Linx) ou atualizado na mão aqui no painel.</p>
-    </div>
-    <div class="card mod-vendidos">
-      <h2>🏆 Mais vendidos hoje</h2>
-      <div id="maisVendidos"></div>
-    </div>
-    <div class="card mod-metas" id="cardMeta">
-      <h2>🎯 Meta da loja</h2>
-      <label class="campo">Meta do mês (R$) — só digitar ela, o resto o painel calcula
-        <input id="metaMensal" type="text" inputmode="numeric" autocomplete="off" placeholder="R$ 200.000"></label>
-      <p class="meta-hoje" id="metaHojeTexto">Meta de hoje: —</p>
-      <div id="metasProgresso"></div>
-      <p class="meta-falta" id="metaFalta"></p>
-      <p class="nota" id="metaMesResumo"></p>
-      <button class="btn-detalhes" id="btnDetalhesMeta" aria-expanded="false">Como foi calculado? ▾</button>
-      <div id="detalhesMeta" class="hidden">
-        <p class="nota">Começo de mês (salário, dias 1–5) e sábado valem mais, vale (15–20) ajuda um pouco e fim de mês vale menos. A meta do mês é repartida entre os dias com esses pesos.</p>
-        <div id="proximosDias"></div>
-        <p class="nota"><b>A soma de todos os dias fecha exatamente na sua meta do mês.</b></p>
-        <p class="nota" id="ritmoMes"></p>
-        <h3 style="font-size:.9rem;color:var(--navy);margin-top:12px">Calendário do mês — meta por dia</h3>
-        <div id="calendarioMes"></div>
+
+    <div class="acc mod-vendidos">
+      <button class="acc-head" aria-expanded="false">🏆 Mais vendidos <span class="chev">▾</span></button>
+      <div class="acc-body hidden">
+        <div id="maisVendidos"></div>
       </div>
     </div>
-    <div class="card mod-metas">
-      <h2>👥 Meta por vendedor</h2>
-      <div id="vendedoresLista"></div>
+
+    <div class="acc mod-metas">
+      <button class="acc-head" aria-expanded="false">🎯 Calendário e metas <span class="chev">▾</span></button>
+      <div class="acc-body hidden">
+        <div class="card" id="cardMeta">
+          <h2>Meta da loja</h2>
+          <label class="campo">Meta do mês (R$) — só digitar ela, o resto o painel calcula
+            <input id="metaMensal" type="text" inputmode="numeric" autocomplete="off" placeholder="R$ 200.000"></label>
+          <p class="meta-hoje" id="metaHojeTexto">Meta de hoje: —</p>
+          <div id="metasProgresso"></div>
+          <p class="meta-falta" id="metaFalta"></p>
+          <p class="nota" id="metaMesResumo"></p>
+          <button class="btn-detalhes" id="btnDetalhesMeta" aria-expanded="false">Como foi calculado? ▾</button>
+          <div id="detalhesMeta" class="hidden">
+            <p class="nota">Começo de mês (salário, dias 1–5) e sábado valem mais, vale (15–20) ajuda um pouco e fim de mês vale menos. A meta do mês é repartida entre os dias com esses pesos.</p>
+            <div id="proximosDias"></div>
+            <p class="nota"><b>A soma de todos os dias fecha exatamente na sua meta do mês.</b></p>
+            <p class="nota" id="ritmoMes"></p>
+            <h3 style="font-size:.9rem;color:var(--navy);margin-top:12px">Calendário do mês — meta por dia</h3>
+            <div id="calendarioMes"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc mod-metas">
+      <button class="acc-head" aria-expanded="false">👥 Vendedores <span class="chev">▾</span></button>
+      <div class="acc-body hidden">
+        <div id="vendedoresLista"></div>
+      </div>
     </div>
   </section>
 
   <!-- ADMIN -->
   <section id="telaAdmin" class="hidden">
     <div class="topo"><span class="quem">🛠️ Administrador</span><button class="btn claro" data-sair>Sair</button></div>
-    <div class="card">
-      <h2>⚖️ Pesos da meta diária</h2>
-      <p class="nota" style="margin:0 0 8px">Multiplicadores do cálculo. O lojista não vê esta tela.</p>
-      <div class="peso-grid">
-        <label>Salário (dias 1–5)<input id="pesoSalario" type="number" step="0.01" min="0"></label>
-        <label>Dias normais (6–14)<input id="pesoNormal" type="number" step="0.01" min="0"></label>
-        <label>Vale (dias 15–20)<input id="pesoVale" type="number" step="0.01" min="0"></label>
-        <label>Fim de mês (21+)<input id="pesoFim" type="number" step="0.01" min="0"></label>
-        <label>Sábado<input id="pesoSabado" type="number" step="0.01" min="0"></label>
-        <label>Domingo<input id="pesoDomingo" type="number" step="0.01" min="0"></label>
+
+    <div class="acc">
+      <button class="acc-head" aria-expanded="false">⚖️ Pesos da meta diária <span class="chev">▾</span></button>
+      <div class="acc-body hidden">
+        <p class="nota" style="margin:0 0 8px">Multiplicadores do cálculo. O lojista não vê esta tela.</p>
+        <div class="peso-grid">
+          <label>Salário (dias 1–5)<input id="pesoSalario" type="number" step="0.01" min="0"></label>
+          <label>Dias normais (6–14)<input id="pesoNormal" type="number" step="0.01" min="0"></label>
+          <label>Vale (dias 15–20)<input id="pesoVale" type="number" step="0.01" min="0"></label>
+          <label>Fim de mês (21+)<input id="pesoFim" type="number" step="0.01" min="0"></label>
+          <label>Sábado<input id="pesoSabado" type="number" step="0.01" min="0"></label>
+          <label>Domingo<input id="pesoDomingo" type="number" step="0.01" min="0"></label>
+        </div>
+        <p class="nota">Mudou aqui, a meta de hoje e o calendário do lojista recalculam na hora.</p>
       </div>
-      <p class="nota">Mudou aqui, a meta de hoje e o calendário do lojista recalculam na hora.</p>
     </div>
-    <div class="card">
-      <h2>🧩 Módulos do painel do lojista</h2>
-      <label class="switch">Números do dia <input type="checkbox" id="modNumeros"></label>
-      <label class="switch">Estoque e falta <input type="checkbox" id="modEstoque"></label>
-      <label class="switch">Mais vendidos <input type="checkbox" id="modVendidos"></label>
-      <label class="switch">Metas e vendedores <input type="checkbox" id="modMetas"></label>
+
+    <div class="acc">
+      <button class="acc-head" aria-expanded="false">🧩 Módulos do painel do lojista <span class="chev">▾</span></button>
+      <div class="acc-body hidden">
+        <label class="switch">Números do dia <input type="checkbox" id="modNumeros"></label>
+        <label class="switch">Estoque e falta <input type="checkbox" id="modEstoque"></label>
+        <label class="switch">Mais vendidos <input type="checkbox" id="modVendidos"></label>
+        <label class="switch">Metas e vendedores <input type="checkbox" id="modMetas"></label>
+      </div>
     </div>
-    <div class="card">
-      <h2>📱 WhatsApp da loja</h2>
-      <label class="campo">Número (DDI+DDD+número, só dígitos)
-        <input id="whatsLoja" type="text" inputmode="numeric" autocomplete="off"></label>
-      <p class="nota">Usado nos botões de pedido e contato da loja. Editável — quando o número exclusivo da loja chegar, é só trocar aqui.</p>
+
+    <div class="acc">
+      <button class="acc-head" aria-expanded="false">📱 WhatsApp da loja <span class="chev">▾</span></button>
+      <div class="acc-body hidden">
+        <label class="campo">Número (DDI+DDD+número, só dígitos)
+          <input id="whatsLoja" type="text" inputmode="numeric" autocomplete="off"></label>
+        <p class="nota">Usado nos botões de pedido e contato da loja. Editável — quando o número exclusivo da loja chegar, é só trocar aqui.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -240,6 +289,9 @@ function renderEstoque(){
  var falta=PRODUTOS.filter(function(p){return p.estoque<p.giroDia;}).sort(function(a,b){return (a.estoque-a.giroDia)-(b.estoque-b.giroDia);});
  document.getElementById('faltaLista').innerHTML=falta.length?falta.map(function(p){
   return '<div class="prod"><div><b>'+nomeProd(p)+'</b><small>estoque '+p.estoque+' · giro '+p.giroDia+'/dia</small></div><span class="selo zerado">PEDIR HOJE</span></div>';}).join(''):'<p class="nota">Nada em falta 🎉</p>';
+ var badge=document.getElementById('resumoBadgeFalta');
+ if(badge){if(falta.length){badge.textContent='🚨 '+falta.length+(falta.length===1?' item pra pedir hoje':' itens pra pedir hoje');badge.classList.remove('ok');}
+  else{badge.textContent='✅ Estoque sob controle';badge.classList.add('ok');}}
  var top=PRODUTOS.filter(function(p){return p.vendidosHoje>0;}).sort(function(a,b){return b.vendidosHoje-a.vendidosHoje;}).slice(0,5);
  document.getElementById('maisVendidos').innerHTML=top.length?top.map(function(p){var mx=top[0].vendidosHoje;
   return '<div class="barra-linha"><div class="cab"><b>'+nomeProd(p)+'</b><span>'+p.vendidosHoje+' un · '+reais(p.vendidosHoje*p.preco)+'</span></div><div class="trilho"><div class="preench" style="width:'+Math.max(4,Math.round(p.vendidosHoje/mx*100))+'%"></div></div></div>';}).join(''):'<p class="nota">Ainda sem vendas hoje. O Vini está atendendo.</p>';
@@ -258,6 +310,13 @@ function renderMetas(){
  document.getElementById('metasProgresso').innerHTML=cfg.metaMensal?'<div class="barra-linha"><div class="cab"><span>Já vendeu <b>'+reais(vendidoHoje)+'</b> de '+reais(metaHoje)+'</span><span>'+pct+'%</span></div><div class="trilho"><div class="preench" style="width:'+pct+'%"></div></div></div>':'';
  document.getElementById('metaFalta').textContent=!cfg.metaMensal?'Digita a meta do mês que o painel calcula a de hoje.':batida?'Passou '+reais(vendidoHoje-metaHoje)+' da meta 🎉':'Faltam '+reais(Math.max(0,metaHoje-vendidoHoje))+' pra bater a meta de hoje';
  document.getElementById('metaMesResumo').textContent=cfg.metaMensal?'Meta do mês: '+mascara(cfg.metaMensal)+' · faltam '+faltam+(faltam===1?' dia':' dias'):'';
+ /* resumo do topo acompanha o mesmo cálculo */
+ var rM=document.getElementById('resumoMetaHoje'),rB=document.getElementById('resumoBarra'),rF=document.getElementById('resumoFalta'),rV=document.getElementById('resumoVendeu');
+ if(rV)rV.textContent=reais(vendidoHoje);
+ if(rM)rM.innerHTML=!cfg.metaMensal?'Meta de hoje: —':batida?'🎉 <b>Meta de hoje batida!</b>':'Meta de hoje: <b>'+reais(metaHoje)+'</b>';
+ if(rB)rB.style.width=pct+'%';
+ if(rF)rF.textContent=!cfg.metaMensal?'Digita a meta do mês na seção Calendário e metas.':batida?'Passou '+reais(vendidoHoje-metaHoje)+' da meta de hoje 🎉':'Já vendeu '+reais(vendidoHoje)+' de '+reais(metaHoje)+' · faltam '+reais(Math.max(0,metaHoje-vendidoHoje));
+ document.getElementById('resumoLojista').classList.toggle('batida',batida);
  var nomes=['dom','seg','ter','qua','qui','sex','sáb'],linhas='';
  for(var k=0;k<7;k++){var dt=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()+k);
   linhas+='<div class="dia-linha"><span>'+(k===0?'Hoje':nomes[dt.getDay()]+' '+dt.getDate()+'/'+(dt.getMonth()+1))+'</span><span>'+reais(metasDoMes(cfg.metaMensal,dt)[dt.getDate()-1])+'</span></div>';}
@@ -277,6 +336,17 @@ function aplicarModulos(){
  [['numeros','mod-numeros'],['estoque','mod-estoque'],['vendidos','mod-vendidos'],['metas','mod-metas']].forEach(function(par){
   document.querySelectorAll('.'+par[1]).forEach(function(el){el.classList.toggle('hidden',!cfg.modulos[par[0]]);});});
 }
+/* acordeão: abre um por vez dentro da mesma tela */
+document.querySelectorAll('.acc-head').forEach(function(head){
+ head.addEventListener('click',function(){
+  var acc=head.parentElement,body=acc.querySelector('.acc-body'),vaiAbrir=body.classList.contains('hidden');
+  var tela=acc.closest('section');
+  if(tela)tela.querySelectorAll('.acc').forEach(function(outro){
+   outro.classList.remove('aberta');outro.querySelector('.acc-body').classList.add('hidden');
+   outro.querySelector('.acc-head').setAttribute('aria-expanded','false');});
+  if(vaiAbrir){acc.classList.add('aberta');body.classList.remove('hidden');head.setAttribute('aria-expanded','true');}
+ });
+});
 function mostrar(perfil){
  ['telaEntrada','telaVendedor','telaLojista','telaAdmin'].forEach(function(id){document.getElementById(id).classList.add('hidden');});
  if(!perfil){document.getElementById('telaEntrada').classList.remove('hidden');return;}
