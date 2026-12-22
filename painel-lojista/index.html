@@ -81,6 +81,33 @@ label.campo input{width:100%;margin-top:5px;padding:11px;border:1.5px solid #ddd
 .ritmo-btn.sel{border-color:var(--gold);background:#fdf6dd;box-shadow:0 0 0 1px var(--gold)}
 footer{text-align:center;color:var(--mut);font-size:.78rem;padding:0 16px 26px}
 footer a{color:var(--navy)}
+
+/* ===== Vini flutuante (demonstração) ===== */
+body{padding-bottom:110px}
+.vini-flut{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:80;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:none;cursor:pointer;padding:0;font:inherit}
+.vini-flut video{width:84px;height:84px;object-fit:cover;border-radius:50%;border:3px solid #d4af37;box-shadow:0 10px 26px rgba(10,31,61,.4);background:#0a1f3d;pointer-events:none}
+.vini-flut .vini-selo{background:#0a1f3d;color:#f2d57e;font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px;box-shadow:0 6px 16px rgba(10,31,61,.35);white-space:nowrap;pointer-events:none}
+.vini-flut .vini-selo i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ecc71;margin-right:5px;animation:viniPisca 1.6s infinite}
+@keyframes viniPisca{0%,100%{opacity:1}50%{opacity:.25}}
+.vini-flut.mini video{width:52px;height:52px}
+.vini-flut.mini .vini-selo{display:none}
+.vini-chat{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;width:min(360px,calc(100vw - 24px));background:#fff;border:2px solid #d4af37;border-radius:18px;box-shadow:0 18px 44px rgba(10,31,61,.35);overflow:hidden;display:flex;flex-direction:column}
+.vini-chat[hidden]{display:none}
+.vini-chat .vc-top{background:#0a1f3d;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.vini-chat .vc-top img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #d4af37}
+.vini-chat .vc-top b{color:#f2d57e}
+.vini-chat .vc-top small{display:block;color:#cfd8ea;font-size:.72rem}
+.vini-chat .vc-fecha{margin-left:auto;background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer;padding:4px 8px}
+.vini-chat .vc-corpo{padding:12px;display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;background:#faf7ec}
+.vini-chat .vc-msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:.9rem;line-height:1.35}
+.vini-chat .vc-msg.vini{background:#fff;border:1.5px solid #e4d9ae;border-bottom-left-radius:4px;align-self:flex-start}
+.vini-chat .vc-msg.eu{background:#0a1f3d;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.vini-chat .vc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0;background:#faf7ec}
+.vini-chat .vc-chips button{background:#fff;border:1.5px solid #d4af37;color:#0a1f3d;border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:700;cursor:pointer}
+.vini-chat form{display:flex;gap:7px;padding:10px 12px;border-top:1px solid #eee3bd;background:#fff}
+.vini-chat form input{flex:1;padding:10px;border:1.5px solid #ddd5ba;border-radius:11px;font:inherit;font-size:.92rem;min-width:0}
+.vini-chat form button{background:#0a1f3d;color:#f2d57e;border:none;border-radius:11px;padding:10px 15px;font-weight:800;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.vini-flut .vini-selo i{animation:none}}
 </style>
 </head>
 <body>
@@ -512,6 +539,64 @@ renderLojasPagI();
 renderAlertaInspired();
 var ultimo=null;try{ultimo=localStorage.getItem('inspiredPainelPerfil');}catch(e){}
 if(ultimo==='vendedor'||ultimo==='lojista'||ultimo==='admin')mostrar(ultimo);
+</script>
+
+<!-- Vini flutuante: aguardando mensagem (demonstração) -->
+<button class="vini-flut" id="viniFlut" type="button" aria-label="Abrir o Vini">
+  <video autoplay muted loop playsinline poster="vini-acenando.webp" aria-hidden="true"><source src="vini-acenando.mp4" type="video/mp4"></video>
+  <span class="vini-selo"><i></i>Vini · aguardando mensagem</span>
+</button>
+<div class="vini-chat" id="viniChat" hidden role="dialog" aria-label="Conversa com o Vini">
+  <div class="vc-top"><img src="vini-acenando.webp" alt="Vini"><div><b>Vini</b><small>Assistente da loja · demonstração</small></div><button class="vc-fecha" id="viniFechar" type="button" aria-label="Fechar">×</button></div>
+  <div class="vc-corpo" id="viniCorpo"></div>
+  <div class="vc-chips">
+    <button type="button" data-perg="O que tá em falta hoje?">📦 O que tá em falta hoje?</button>
+    <button type="button" data-perg="Qual minha meta de hoje?">🎯 Qual minha meta de hoje?</button>
+    <button type="button" data-perg="O que mais vendeu hoje?">🏆 O que mais vendeu hoje?</button>
+  </div>
+  <form id="viniForm"><input id="viniInput" type="text" autocomplete="off" placeholder="Pergunta pro Vini…"><button type="submit">Enviar</button></form>
+</div>
+<script>
+/* ===== Vini flutuante: mini-chat demonstração com os dados desta tela ===== */
+(function(){
+ var flut=document.getElementById('viniFlut'),chat=document.getElementById('viniChat'),
+     corpo=document.getElementById('viniCorpo'),form=document.getElementById('viniForm'),
+     input=document.getElementById('viniInput'),abriu=false;
+ function bolha(texto,quem){var d=document.createElement('div');d.className='vc-msg '+quem;d.textContent=texto;corpo.appendChild(d);corpo.scrollTop=corpo.scrollHeight;}
+ function faltaHoje(){return PRODUTOS.filter(function(p){return p.estoque<p.giroDia;}).sort(function(a,b){return (a.estoque-a.giroDia)-(b.estoque-b.giroDia);});}
+ function responder(q){
+  var t=q.toLowerCase();
+  if(/falta|pedir|acab|estoque|zerad/.test(t)){
+   var f=faltaHoje();
+   if(!f.length)return 'Tá tudo sob controle \uD83C\uDF89 Nenhum perfume abaixo do giro do dia.';
+   return 'Pra pedir hoje são '+f.length+': '+f.map(function(p){return nomeProd(p)+' (estoque '+p.estoque+', giro '+p.giroDia+'/dia)';}).join(' · ')+'.';
+  }
+  if(/meta/.test(t)){
+   if(!cfg.metaMensal)return 'Você ainda não colocou a meta do mês. Coloca na seção Calendário e metas que eu divido por dia.';
+   var hoje=new Date(),mh=metasDoMes(cfg.metaMensal,hoje)[hoje.getDate()-1];
+   return 'Sua meta de hoje é '+reais(mh)+'. Já vendeu '+reais(vendidoHoje)+' — '+(vendidoHoje>=mh?'meta batida, parabéns!':'faltam '+reais(mh-vendidoHoje)+' pra bater.')+' A meta do mês é '+mascara(cfg.metaMensal)+'.';
+  }
+  if(/vendeu|vendendo|mais vend|top/.test(t)){
+   var top=PRODUTOS.filter(function(p){return p.vendidosHoje>0;}).sort(function(a,b){return b.vendidosHoje-a.vendidosHoje;}).slice(0,3);
+   if(!top.length)return 'Ainda não saiu venda hoje. Tô atendendo e de olho.';
+   return 'Hoje já vendeu '+reais(vendidoHoje)+'. Os campeões: '+top.map(function(p){return nomeProd(p)+' ('+p.vendidosHoje+' un)';}).join(' · ')+'.';
+  }
+  if(/^(oi|olá|ola|bom dia|boa tarde|boa noite)/.test(t))return 'Oi! Tô por aqui aguardando mensagem e cuidando da loja. Pergunta de estoque ou da meta que eu respondo na hora.';
+  if(/obrigad|valeu/.test(t))return 'Por nada! Precisando, é só chamar.';
+  return 'Essa eu não sei responder ainda — vou chamar o lojista pra te ajudar, tá? Não vou inventar nada.';
+ }
+ function enviar(txt){var q=(txt||'').trim();if(!q)return;bolha(q,'eu');input.value='';setTimeout(function(){bolha(responder(q),'vini');},450);}
+ document.querySelectorAll('[data-perg]').forEach(function(b){b.addEventListener('click',function(){enviar(b.getAttribute('data-perg'));});});
+ form.addEventListener('submit',function(e){e.preventDefault();enviar(input.value);});
+ function abrir(){chat.hidden=false;flut.style.display='none';if(!abriu){abriu=true;bolha('Oi, Luis! Sou o Vini. Tô aguardando mensagem e de olho na loja. Pergunta o que tá em falta ou qual sua meta de hoje.','vini');}}
+ function fechar(){chat.hidden=true;flut.style.display='flex';}
+ flut.addEventListener('click',abrir);
+ document.getElementById('viniFechar').addEventListener('click',fechar);
+ document.addEventListener('focusin',function(e){if(e.target!==input)flut.classList.add('mini');});
+ input.addEventListener('focus',function(){flut.classList.add('mini');});
+ document.addEventListener('focusout',function(){setTimeout(function(){if(!chat.hidden||!document.activeElement||document.activeElement===document.body)flut.classList.remove('mini');},150);});
+ window.addEventListener('resize',function(){if(window.innerHeight<520)flut.classList.add('mini');else if(chat.hidden&&document.activeElement===document.body)flut.classList.remove('mini');});
+})();
 </script>
 </body>
 </html>
