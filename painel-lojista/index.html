@@ -112,6 +112,9 @@ body{padding-bottom:110px}
 .vini-chat form{display:flex;gap:7px;padding:10px 12px;border-top:1px solid #eee3bd;background:#fff}
 .vini-chat form input{flex:1;padding:10px;border:1.5px solid #ddd5ba;border-radius:11px;font:inherit;font-size:.92rem;min-width:0}
 .vini-chat form button{background:#0a1f3d;color:#f2d57e;border:none;border-radius:11px;padding:10px 15px;font-weight:800;cursor:pointer}
+.vini-chat form button#viniMic{background:#f4ecd2;font-size:1.05rem;padding:10px 12px;line-height:1}
+.vini-chat form button#viniMic.ouvindo{background:#c0392b;animation:micPulso 1s ease-in-out infinite}
+@keyframes micPulso{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 @media (prefers-reduced-motion:reduce){.vini-flut .vini-selo i{animation:none}}
 </style>
 </head>
@@ -607,7 +610,7 @@ if(ultimo==='vendedor'||ultimo==='lojista'||ultimo==='admin')mostrar(ultimo);
     <button type="button" data-perg="Qual minha meta de hoje?">🎯 Qual minha meta de hoje?</button>
     <button type="button" data-perg="O que mais vendeu hoje?">🏆 O que mais vendeu hoje?</button>
   </div>
-  <form id="viniForm"><input id="viniInput" type="text" autocomplete="off" placeholder="Pergunta pro Vini…"><button type="submit">Enviar</button></form>
+  <form id="viniForm"><input id="viniInput" type="text" autocomplete="off" placeholder="Pergunta pro Vini…"><button type="button" id="viniMic" aria-label="Falar a pergunta" title="Falar a pergunta">🎙️</button><button type="submit">Enviar</button></form>
 </div>
 <script>
 /* ===== Vini flutuante: mini-chat do lojista ligado à IA real =====
@@ -673,6 +676,32 @@ if(ultimo==='vendedor'||ultimo==='lojista'||ultimo==='admin')mostrar(ultimo);
  }
  document.querySelectorAll('[data-perg]').forEach(function(b){b.addEventListener('click',function(){enviar(b.getAttribute('data-perg'));});});
  form.addEventListener('submit',function(e){e.preventDefault();enviar(input.value);});
+ // Microfone: transcreve a voz (Web Speech API do navegador, pt-BR, grátis)
+ var micBtn=document.getElementById('viniMic'),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(micBtn){
+  if(!SR){micBtn.style.display='none';}
+  else{
+   var rec=null,ouvindo=false,phOrig=input.getAttribute('placeholder')||'';
+   function pararMic(){ouvindo=false;micBtn.classList.remove('ouvindo');input.setAttribute('placeholder',phOrig);}
+   micBtn.addEventListener('click',function(){
+    if(ouvindo){if(rec){try{rec.stop();}catch(e){}}return;}
+    rec=new SR();rec.lang='pt-BR';rec.interimResults=true;rec.maxAlternatives=1;
+    ouvindo=true;micBtn.classList.add('ouvindo');
+    input.setAttribute('placeholder','Ouvindo... fala sua pergunta 🎙️');input.focus();
+    rec.onresult=function(ev){
+     var parcial='',final='';
+     for(var i=ev.resultIndex;i<ev.results.length;i++){
+      if(ev.results[i].isFinal)final+=ev.results[i][0].transcript;else parcial+=ev.results[i][0].transcript;
+     }
+     if(final){var txt=final.trim();pararMic();input.value='';if(txt)enviar(txt);}
+     else if(parcial){input.value=parcial;}
+    };
+    rec.onerror=function(ev){pararMic();if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){input.setAttribute('placeholder','Permite o microfone pra falar 🎙️');setTimeout(function(){input.setAttribute('placeholder',phOrig);},3000);}};
+    rec.onend=function(){pararMic();};
+    try{rec.start();}catch(e){pararMic();}
+   });
+  }
+ }
  function abrir(){chat.hidden=false;flut.style.display='none';if(!abriu){abriu=true;bolha('Oi, Luis! Sou o Vini. Tô aguardando mensagem e de olho na loja. Pergunta o que tá em falta ou qual sua meta de hoje.','vini');}}
  function fechar(){chat.hidden=true;flut.style.display='flex';}
  flut.addEventListener('click',abrir);
