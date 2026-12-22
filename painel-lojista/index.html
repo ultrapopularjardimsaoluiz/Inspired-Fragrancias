@@ -557,16 +557,38 @@ if(ultimo==='vendedor'||ultimo==='lojista'||ultimo==='admin')mostrar(ultimo);
   <form id="viniForm"><input id="viniInput" type="text" autocomplete="off" placeholder="Pergunta pro Vini…"><button type="submit">Enviar</button></form>
 </div>
 <script>
-/* ===== Vini flutuante: mini-chat demonstração com os dados desta tela ===== */
+/* ===== Vini flutuante: mini-chat do lojista ligado à IA real =====
+   IA CENTRAL (mesmo endpoint pra todos os lojistas):
+   cada painel monta o `contextoLoja` com os dados DA SUA loja
+   (estoque, falta, meta, vendas) e manda junto com a pergunta.
+   Lojista novo no futuro = mesmo endpoint, muda só o contextoLoja.
+   Se a IA falhar ou bater o limite, cai pro banco local (responder). */
 (function(){
+ var VINI_API_URL='https://meu-funcionario-virtual-api-vini.vercel.app';
  var flut=document.getElementById('viniFlut'),chat=document.getElementById('viniChat'),
      corpo=document.getElementById('viniCorpo'),form=document.getElementById('viniForm'),
-     input=document.getElementById('viniInput'),abriu=false;
- function bolha(texto,quem){var d=document.createElement('div');d.className='vc-msg '+quem;d.textContent=texto;corpo.appendChild(d);corpo.scrollTop=corpo.scrollHeight;}
+     input=document.getElementById('viniInput'),abriu=false,historico=[];
+ function bolha(texto,quem){var d=document.createElement('div');d.className='vc-msg '+quem;d.textContent=texto;corpo.appendChild(d);corpo.scrollTop=corpo.scrollHeight;
+  historico.push({role:quem==='eu'?'user':'assistant',content:texto});if(historico.length>16)historico=historico.slice(-16);return d;}
  function faltaHoje(){return PRODUTOS.filter(function(p){return p.estoque<p.giroDia;}).sort(function(a,b){return (a.estoque-a.giroDia)-(b.estoque-b.giroDia);});}
+ function montarContextoLoja(){
+  var hoje=new Date(),mh=cfg.metaMensal?metasDoMes(cfg.metaMensal,hoje)[hoje.getDate()-1]:0;
+  var f=faltaHoje();
+  var top=PRODUTOS.filter(function(p){return p.vendidosHoje>0;}).sort(function(a,b){return b.vendidosHoje-a.vendidosHoje;}).slice(0,5);
+  var ticket=0,unid=PRODUTOS.reduce(function(a,p){return a+p.vendidosHoje;},0);
+  if(unid>0)ticket=vendidoHoje/unid;
+  var linhas=['Loja: Inspired Fragrâncias (perfumes, demonstração). Data de hoje: '+hoje.toLocaleDateString('pt-BR')+'.',
+   'Vendido hoje: '+reais(vendidoHoje)+' · ticket médio: '+(unid?reais(ticket):'—')+'.',
+   cfg.metaMensal?('Meta do mês: '+mascara(cfg.metaMensal)+' · meta de hoje: '+reais(mh)+' · faltam '+reais(Math.max(0,mh-vendidoHoje))+' pra bater a meta de hoje.'):'Meta do mês ainda não definida no painel.',
+   'ESTOQUE (código · nome · preço · estoque · giro/dia · vendidos hoje):'];
+  PRODUTOS.forEach(function(p){linhas.push(nomeProd(p)+' · '+reais(p.preco)+' · estoque '+p.estoque+' · giro '+p.giroDia+'/dia · vendidos '+p.vendidosHoje);});
+  linhas.push(f.length?('LISTA DE FALTA — PEDIR HOJE (estoque abaixo do giro do dia): '+f.map(function(p){return nomeProd(p)+' (estoque '+p.estoque+', giro '+p.giroDia+'/dia)';}).join(' · ')+'.'):'Lista de falta: vazia, nada pra pedir hoje.');
+  linhas.push(top.length?('Mais vendidos hoje: '+top.map(function(p){return nomeProd(p)+' ('+p.vendidosHoje+' un)';}).join(' · ')+'.'):'Mais vendidos hoje: ainda sem vendas.');
+  return linhas.join('\n').slice(0,4000);
+ }
  function responder(q){
   var t=q.toLowerCase();
-  if(/falta|pedir|acab|estoque|zerad/.test(t)){
+  if(/falta|pedir|pedido|repor|reposi|acab|estoque|zerad/.test(t)){
    var f=faltaHoje();
    if(!f.length)return 'Tá tudo sob controle \uD83C\uDF89 Nenhum perfume abaixo do giro do dia.';
    return 'Pra pedir hoje são '+f.length+': '+f.map(function(p){return nomeProd(p)+' (estoque '+p.estoque+', giro '+p.giroDia+'/dia)';}).join(' · ')+'.';
@@ -585,7 +607,17 @@ if(ultimo==='vendedor'||ultimo==='lojista'||ultimo==='admin')mostrar(ultimo);
   if(/obrigad|valeu/.test(t))return 'Por nada! Precisando, é só chamar.';
   return 'Essa eu não sei responder ainda — vou chamar o lojista pra te ajudar, tá? Não vou inventar nada.';
  }
- function enviar(txt){var q=(txt||'').trim();if(!q)return;bolha(q,'eu');input.value='';setTimeout(function(){bolha(responder(q),'vini');},450);}
+ function ehLocal(q){var t=q.toLowerCase();return /^(oi|olá|ola|bom dia|boa tarde|boa noite|obrigad|valeu)/.test(t);}
+ function enviar(txt){
+  var q=(txt||'').trim();if(!q)return;bolha(q,'eu');input.value='';
+  if(ehLocal(q)){setTimeout(function(){bolha(responder(q),'vini');},350);return;}
+  var digitando=bolha('Digitando…','vini');historico.pop();
+  fetch(VINI_API_URL+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({pergunta:q,loja:'Inspired Fragrâncias',contextoLoja:montarContextoLoja(),historico:historico.slice(-9,-1)})})
+  .then(function(r){if(!r.ok)throw new Error('ia');return r.json();})
+  .then(function(j){digitando.remove();bolha(j.resposta||responder(q),'vini');})
+  .catch(function(){digitando.remove();bolha(responder(q),'vini');});
+ }
  document.querySelectorAll('[data-perg]').forEach(function(b){b.addEventListener('click',function(){enviar(b.getAttribute('data-perg'));});});
  form.addEventListener('submit',function(e){e.preventDefault();enviar(input.value);});
  function abrir(){chat.hidden=false;flut.style.display='none';if(!abriu){abriu=true;bolha('Oi, Luis! Sou o Vini. Tô aguardando mensagem e de olho na loja. Pergunta o que tá em falta ou qual sua meta de hoje.','vini');}}
