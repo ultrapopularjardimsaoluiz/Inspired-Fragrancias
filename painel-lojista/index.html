@@ -222,6 +222,20 @@ footer a{color:var(--navy)}
     </div>
 
     <div class="acc">
+      <button class="acc-head" aria-expanded="false">🔋 Alerta de recarga (crédito do Vini) <span class="chev">▾</span></button>
+      <div class="acc-body hidden">
+        <div id="alertaRecargaInspired"></div>
+        <div id="formRecargaInspired" class="hidden" style="margin-top:8px">
+          <label class="campo">Valor da recarga (R$) — demonstração, não cobra nada
+            <input id="valorRecargaInspired" type="number" inputmode="decimal" min="1" placeholder="Ex.: 200"></label>
+          <button class="btn" id="btnSimularRecargaInspired" type="button">Simular recarga</button>
+          <p class="nota">Na versão real, este botão leva pra recarga oficial. Aqui é só demonstração.</p>
+        </div>
+        <p class="nota">Crédito de Meta + IA fica centralizado na conta do administrador — o lojista não vê este card.</p>
+      </div>
+    </div>
+
+    <div class="acc">
       <button class="acc-head" aria-expanded="false">📱 WhatsApp da loja <span class="chev">▾</span></button>
       <div class="acc-body hidden">
         <label class="campo">Número (DDI+DDD+número, só dígitos)
@@ -367,6 +381,27 @@ Object.keys(campos).forEach(function(id){var el=document.getElementById(id);el.v
 var wEl=document.getElementById('whatsLoja');wEl.value=cfg.whats;
 wEl.addEventListener('input',function(){cfg.whats=wEl.value.replace(/\D/g,'');salvar();});
 var inpM=document.getElementById('metaMensal');if(cfg.metaMensal)inpM.value=mascara(cfg.metaMensal);
+/* alerta de recarga — saldo central simulado (demonstração) */
+var saldoInspired=86.40;
+try{var sIv=Number(localStorage.getItem('inspiredSaldoCentral'));if(sIv>0)saldoInspired=sIv;}catch(e){}
+var CONSUMO_DIA_INSPIRED=18;
+function renderAlertaInspired(){
+  var dias=saldoInspired/CONSUMO_DIA_INSPIRED, alerta=saldoInspired<150||dias<7;
+  var box=document.getElementById('alertaRecargaInspired'); if(!box)return;
+  box.style.cssText='border-radius:12px;padding:12px;border:2px solid '+(alerta?'#e05252':'#2e9e5b')+';background:'+(alerta?'#fdecec':'#e8f7ee');
+  box.innerHTML='<b>'+(alerta?'🚨 ALERTA DE RECARGA':'✅ Saldo sob controle')+'</b>'+
+   '<p class="nota" style="margin:6px 0">Saldo central (Meta + IA): <b>'+reais(saldoInspired)+'</b> · consumo projetado '+reais(CONSUMO_DIA_INSPIRED)+'/dia · cobre <b>'+dias.toFixed(1).replace('.',',')+' dias</b></p>'+
+   (alerta?'<p class="nota" style="margin:6px 0">Dispara com folga (saldo &lt; R$ 150 ou cobertura &lt; 7 dias): <b>24h+ pra se organizar</b> antes de faltar. Nunca operar no limite.</p><button class="btn" id="btnRecarregarInspired" type="button" style="background:#e05252;color:#fff;width:100%">🔋 Recarregar agora</button>'
+    :'<p class="nota" style="margin:6px 0">Margem boa. O alerta volta se o saldo cair abaixo de R$ 150 ou a cobertura ficar menor que 7 dias.</p>');
+  var bI=document.getElementById('btnRecarregarInspired');
+  if(bI)bI.addEventListener('click',function(){document.getElementById('formRecargaInspired').classList.remove('hidden');});
+}
+document.getElementById('btnSimularRecargaInspired').addEventListener('click',function(){
+  var v=Number(document.getElementById('valorRecargaInspired').value)||0; if(v<=0)return;
+  saldoInspired+=v; try{localStorage.setItem('inspiredSaldoCentral',String(saldoInspired));}catch(e){}
+  document.getElementById('formRecargaInspired').classList.add('hidden'); renderAlertaInspired();
+});
+renderAlertaInspired();
 var ultimo=null;try{ultimo=localStorage.getItem('inspiredPainelPerfil');}catch(e){}
 if(ultimo==='vendedor'||ultimo==='lojista'||ultimo==='admin')mostrar(ultimo);
 </script>
