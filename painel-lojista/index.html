@@ -327,7 +327,7 @@ var VENDEDORES=[
  {nome:'Ana',meta:6000,vendeu:4350},{nome:'Carlos',meta:6000,vendeu:3980},{nome:'Juliana',meta:6000,vendeu:5120}
 ];
 var cfg={ritmo:'padrao',pesos:{salario:1.20,normal:1.00,vale:1.10,fim:0.95,sabado:1.15,domingo:1.05},
- modulos:{numeros:true,estoque:true,vendidos:true,metas:true},whats:'5511992623051',metaMensal:20000};
+ modulos:{numeros:true,estoque:true,vendidos:true,metas:true},whats:'5511977328070',metaMensal:20000};
 try{var c=JSON.parse(localStorage.getItem('inspiredPainelCfg')||'null');if(c){if(c.ritmo)cfg.ritmo=c.ritmo;if(c.pesos)cfg.pesos=c.pesos;if(c.modulos)cfg.modulos=c.modulos;if(c.whats)cfg.whats=c.whats;if(c.metaMensal>0)cfg.metaMensal=c.metaMensal;}}catch(e){}
 function salvar(){try{localStorage.setItem('inspiredPainelCfg',JSON.stringify(cfg));}catch(e){}}
 function reais(v){return 'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
@@ -568,7 +568,7 @@ function pagarMensalidadeI(l){
 function renderLembreteInspired(){
  var box=document.getElementById('lembreteMensalidade'); if(!box)return;
  var l=LOJAS_PAG_I[0],st=lojasStI[l.id]||{pausada:false};
- var whats='https://wa.me/5511992623051?text='+encodeURIComponent(st.pausada
+ var whats='https://wa.me/5511977328070?text='+encodeURIComponent(st.pausada
    ? 'Oi Luis, é da loja '+l.nome+'. Minha mensalidade venceu e quero regularizar pra reativar o Vini.'
    : 'Oi Luis, é da loja '+l.nome+'. Quero falar sobre minha mensalidade do Vini.');
  if(st.pausada){box.style.border='2px solid #c0392b';box.style.background='#fdecec';

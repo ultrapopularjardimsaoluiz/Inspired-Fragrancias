@@ -27,7 +27,7 @@ import urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://inspiredfragrancias.com.br"
-WA = "5511992623051"
+WA = "5511977328070"
 MARKER = "<!-- pagina-gerada: gerar-paginas.py -->"
 
 CATNOME = {"fem": "Feminino", "masc": "Masculino", "uni": "Compartilhável"}
@@ -302,7 +302,7 @@ def pagina(p, idx):
             <li><b>Até 4x sem juros</b> <span>— parcele seu pedido; confirme o valor de cada parcela no WhatsApp, antes de fechar.</span></li>
             <li><b>Frete grátis acima de R$ 299</b> <span>— pedidos de R$ 299 ou mais não pagam frete; abaixo disso, o frete é calculado para o seu endereço no atendimento.</span></li>
             <li><b>Troca em até 7 dias úteis</b> <span>— após o recebimento, combine os detalhes no WhatsApp.</span></li>
-            <li><b>Pedido pelo WhatsApp</b> <span>— direto com a Inspired, no (11) 99262-3051; na conversa você acerta pagamento, frete e prazo de entrega.</span></li>
+            <li><b>Pedido pelo WhatsApp</b> <span>— direto com a Inspired, no (11) 97732-8070; na conversa você acerta pagamento, frete e prazo de entrega.</span></li>
           </ul>
         </div>
         <p class="nota">Imagem meramente ilustrativa — a tampa e o frasco podem variar conforme o estoque da loja; a fragrância, o volume de 50ml e a apresentação na caixa preta e dourada Inspired são mantidos. O nome do perfume original é citado apenas como referência descritiva (“inspirado em…”), sem vínculo com a marca original.</p>
@@ -313,7 +313,7 @@ def pagina(p, idx):
 <footer>
   <div class="wrap">
     <p style="margin:0 0 8px"><a href="/">Inspired Brasil Fragrâncias</a> — perfumes inspirados em versão Eau de Parfum, feitos um por um no nosso studio desde 2022.</p>
-    <p style="margin:0"><a href="/#catalogo">Catálogo completo</a> · <a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp (11) 99262-3051</a></p>
+    <p style="margin:0"><a href="/#catalogo">Catálogo completo</a> · <a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp (11) 97732-8070</a></p>
   </div>
 </footer>
 <div class="wa-fixo">
