@@ -135,6 +135,9 @@ footer a{color:var(--navy)}
       <span class="badge-falta" id="resumoBadgeFalta">🚨 conferindo estoque…</span>
     </div>
 
+    <!-- LEMBRETE DE MENSALIDADE (cai no painel do lojista) -->
+    <div class="card" id="lembreteMensalidade" style="border:2px solid #b98a1c;background:#fffaf0;margin-top:14px"></div>
+
     <!-- SEÇÕES EM BOTÕES: fechadas, abre uma por vez -->
     <div class="acc mod-estoque">
       <button class="acc-head" aria-expanded="false">📦 Estoque e falta <span class="chev">▾</span></button>
@@ -232,6 +235,15 @@ footer a{color:var(--navy)}
           <p class="nota">Na versão real, este botão leva pra recarga oficial. Aqui é só demonstração.</p>
         </div>
         <p class="nota">Crédito de Meta + IA fica centralizado na conta do administrador — o lojista não vê este card.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" aria-expanded="false">💳 Lojistas e pagamentos <span class="chev">▾</span></button>
+      <div class="acc-body hidden">
+        <p class="nota" style="margin:0 0 8px"><b>Demonstração.</b> Mensalidade via <b>Mercado Pago (Pix)</b>, igual à SINA: nome + e-mail + CPF, confirmação automática. O lembrete cai no painel do lojista antes do vencimento; tolerância curta; atrasou além dela, pausa aqui. <b>Excluir de vez é decisão só do administrador</b>, caso a caso. O lojista não vê esta tela.</p>
+        <div id="listaLojasPag"></div>
+        <p class="nota">Pausar para o Vini daquela loja na hora (demonstração). Pagou, é só reativar.</p>
       </div>
     </div>
 
@@ -365,7 +377,7 @@ function mostrar(perfil){
  ['telaEntrada','telaVendedor','telaLojista','telaAdmin'].forEach(function(id){document.getElementById(id).classList.add('hidden');});
  if(!perfil){document.getElementById('telaEntrada').classList.remove('hidden');return;}
  document.getElementById('tela'+perfil.charAt(0).toUpperCase()+perfil.slice(1)).classList.remove('hidden');
- if(perfil==='lojista'){aplicarModulos();renderEstoque();renderVendedores();renderMetas();}
+ if(perfil==='lojista'){aplicarModulos();renderEstoque();renderVendedores();renderMetas();renderLembreteInspired();}
  window.scrollTo(0,0);
 }
 document.querySelectorAll('.perfil-btn').forEach(function(b){b.addEventListener('click',function(){mostrar(b.dataset.perfil);try{localStorage.setItem('inspiredPainelPerfil',b.dataset.perfil);}catch(e){}});});
@@ -400,6 +412,66 @@ document.getElementById('btnSimularRecargaInspired').addEventListener('click',fu
   var v=Number(document.getElementById('valorRecargaInspired').value)||0; if(v<=0)return;
   saldoInspired+=v; try{localStorage.setItem('inspiredSaldoCentral',String(saldoInspired));}catch(e){}
   document.getElementById('formRecargaInspired').classList.add('hidden'); renderAlertaInspired();
+/* ===== lojas e pagamentos (demonstração) =====
+   Mensalidade via Mercado Pago (Pix), mesmo fluxo da SINA.
+   Nenhuma cobrança real é gerada aqui. */
+var PAG_KEY_I='inspiredLojasPag';
+var LOJAS_PAG_I=[
+ {id:'inspired',nome:'Inspired Fragrâncias (loja de teste)',plano:'Profissional',valor:149,vencDia:28,situacao:'emdia'},
+ {id:'cliA',nome:'Loja cliente A — Pet shop',plano:'Profissional',valor:149,vencDia:5,situacao:'emdia'},
+ {id:'cliB',nome:'Loja cliente B — Salão',plano:'Básico',valor:97,vencDia:25,situacao:'emdia'},
+ {id:'cliC',nome:'Loja cliente C — Drogaria',plano:'Básico',valor:97,vencDia:16,situacao:'atrasada'}
+];
+var lojasStI={};
+LOJAS_PAG_I.forEach(function(l){lojasStI[l.id]={pausada:false};});
+try{var lpI=JSON.parse(localStorage.getItem(PAG_KEY_I)||'null');if(lpI)Object.keys(lpI).forEach(function(k){if(lojasStI[k])lojasStI[k]=lpI[k];});}catch(e){}
+function salvarLojasI(){try{localStorage.setItem(PAG_KEY_I,JSON.stringify(lojasStI));}catch(e){}}
+function vencTextoI(l){var hoje=new Date(),v=new Date(hoje.getFullYear(),hoje.getMonth(),l.vencDia);
+ if(hoje.getDate()>l.vencDia)v=new Date(hoje.getFullYear(),hoje.getMonth()+1,l.vencDia);
+ return v.toLocaleDateString('pt-BR');}
+function renderLojasPagI(){
+ var el=document.getElementById('listaLojasPag'); if(!el)return;
+ el.innerHTML=LOJAS_PAG_I.map(function(l){
+  var st=lojasStI[l.id]||{pausada:false};
+  var selo=st.pausada?'<span class="selo zerado">PAUSADA</span>':(l.situacao==='atrasada'?'<span class="selo zerado">ATRASADA</span>':'<span class="selo ok">EM DIA</span>');
+  var btn=st.pausada
+   ? '<button class="btn" data-reativar="'+l.id+'" type="button" style="background:#1d9e57;color:#fff;padding:8px 12px">▶ Reativar</button>'
+   : '<button class="btn" data-pausar="'+l.id+'" type="button" style="background:#c0392b;color:#fff;padding:8px 12px">⏸ Pausar por falta de pagamento</button>';
+  return '<div class="prod"><div><b>'+l.nome+'</b><small style="display:block;color:var(--mut)">Plano '+l.plano+' · '+reais(l.valor)+'/mês · vence '+vencTextoI(l)+'</small></div>'+
+   '<span style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">'+selo+btn+'</span></div>';
+ }).join('');
+ el.querySelectorAll('[data-pausar]').forEach(function(b){b.addEventListener('click',function(){
+   var id=b.getAttribute('data-pausar'),l=LOJAS_PAG_I.filter(function(x){return x.id===id;})[0];
+   if(!confirm('Pausar o Vini da loja "'+l.nome+'" por falta de pagamento? (demonstração — dá pra reativar depois)'))return;
+   lojasStI[id].pausada=true;salvarLojasI();renderLojasPagI();renderLembreteInspired();
+ });});
+ el.querySelectorAll('[data-reativar]').forEach(function(b){b.addEventListener('click',function(){
+   lojasStI[b.getAttribute('data-reativar')].pausada=false;salvarLojasI();renderLojasPagI();renderLembreteInspired();
+ });});
+}
+/* lembrete que cai no painel do lojista */
+var PIX_DEMO_I='DEMONSTRACAO-PIX-MERCADO-PAGO-SEM-VALOR-REAL';
+function renderLembreteInspired(){
+ var box=document.getElementById('lembreteMensalidade'); if(!box)return;
+ var l=LOJAS_PAG_I[0],st=lojasStI[l.id]||{pausada:false};
+ var whats='https://wa.me/5511992623051?text='+encodeURIComponent(st.pausada
+   ? 'Oi Luis, é da loja '+l.nome+'. Minha mensalidade venceu e quero regularizar pra reativar o Vini.'
+   : 'Oi Luis, é da loja '+l.nome+'. Quero falar sobre minha mensalidade do Vini.');
+ if(st.pausada){box.style.border='2px solid #c0392b';box.style.background='#fdecec';
+  box.innerHTML='<h2 style="margin-top:0">⏸ Atendimento pausado</h2><p class="nota" style="margin:0">Sua mensalidade está em aberto e o Vini pausou os atendimentos da sua loja. Regulariza pelo Pix que reativa na hora.</p>';
+ }else{box.style.border='2px solid #b98a1c';box.style.background='#fffaf0';
+  box.innerHTML='<h2 style="margin-top:0">💳 Lembrete da sua mensalidade</h2><p class="nota" style="margin:0">Vence <b>'+vencTextoI(l)+'</b> — pague <b>'+reais(l.valor)+'</b> (Plano '+l.plano+') via <b>Mercado Pago Pix</b>: nome, e-mail e CPF, confirmação automática.</p>';
+ }
+ box.innerHTML+='<button class="btn" id="btnPixLojI" type="button" style="background:#009ee3;color:#fff;width:100%;margin-top:10px">💠 Pagar via Mercado Pago Pix (demonstração)</button>'+
+ '<p class="nota" id="pixCopiadoI" style="display:none;color:#0b7a45;font-weight:800">✅ Código Pix copiado (demonstração — nenhuma cobrança real foi gerada)</p>'+
+ '<a class="btn" target="_blank" rel="noopener" href="'+whats+'" style="display:block;text-align:center;background:#25d366;color:#fff;text-decoration:none;margin-top:8px">💬 Falar com o Luis</a>';
+ var bp=document.getElementById('btnPixLojI');
+ if(bp)bp.addEventListener('click',function(){
+  function ok(){var m=document.getElementById('pixCopiadoI');if(m){m.style.display='block';setTimeout(function(){m.style.display='none';},3000);}}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(PIX_DEMO_I).then(ok).catch(ok);else ok();
+ });
+}
+renderLojasPagI();
 });
 renderAlertaInspired();
 var ultimo=null;try{ultimo=localStorage.getItem('inspiredPainelPerfil');}catch(e){}
