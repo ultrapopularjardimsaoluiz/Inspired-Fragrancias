@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área do Lojista — Inspired Fragrâncias</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--navy:#0a1120;--navy2:#111c33;--gold:#c9a227;--gold2:#ecd28a;--bg:#f6f3ec;--card:#fff;--txt:#1c2333;--mut:#6b7280;--ok:#0b7a45;--bad:#b3261e;--warn:#b97d0a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+header{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#f4ecd9;padding:18px 16px 22px;text-align:center}
+header .marca{color:var(--gold2);letter-spacing:.22em;font-weight:800;font-size:1.15rem}
+header p{color:#cfc9b8;font-size:.85rem;margin-top:4px}
+.demo{background:#fff3cd;color:#664d03;text-align:center;font-size:.8rem;padding:8px 12px;font-weight:600}
+main{max-width:560px;margin:0 auto;padding:16px 12px 40px}
+.card{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(10,17,32,.08);margin-bottom:14px}
+h2{font-size:1rem;color:var(--navy);margin-bottom:10px}
+.perfis{display:grid;gap:10px}
+.perfil-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid #e5e0d0;border-radius:14px;padding:16px;font-size:1rem;cursor:pointer}
+.perfil-btn b{color:var(--navy)} .perfil-btn small{display:block;color:var(--mut);font-weight:400}
+.perfil-btn .ic{font-size:1.6rem}
+.hidden{display:none!important}
+.topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.topo .quem{font-weight:800;color:var(--navy)}
+.btn{background:var(--navy);color:#f4ecd9;border:none;border-radius:10px;padding:10px 16px;font-size:.9rem;cursor:pointer;font-weight:700}
+.btn.gold{background:var(--gold);color:#231a00}
+.btn.claro{background:#e9e4d4;color:var(--navy)}
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.numeros .n{background:#fbf9f3;border:1px solid #eee6cf;border-radius:12px;padding:10px 4px}
+.numeros .n b{display:block;font-size:1.05rem;color:var(--navy)}
+.numeros .n span{font-size:.7rem;color:var(--mut)}
+.prod{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f0ebdb}
+.prod:last-child{border-bottom:none}
+.prod small{display:block;color:var(--mut)}
+.selo{font-size:.68rem;font-weight:800;padding:3px 9px;border-radius:999px}
+.selo.ok{background:#e2f4e9;color:var(--ok)} .selo.baixo{background:#fdf0d3;color:var(--warn)} .selo.zerado{background:#fbe3e1;color:var(--bad)}
+.barra-linha{margin:10px 0}
+.barra-linha .cab{display:flex;justify-content:space-between;font-size:.85rem}
+.trilho{background:#eee9da;border-radius:99px;height:10px;margin-top:5px;overflow:hidden}
+.preench{background:linear-gradient(90deg,var(--gold),var(--gold2));height:100%;border-radius:99px}
+label.campo{display:block;font-size:.85rem;font-weight:700;color:var(--navy);margin:10px 0}
+label.campo input{width:100%;margin-top:5px;padding:11px;border:1.5px solid #ddd5ba;border-radius:10px;font-size:1rem}
+.meta-hoje{font-size:1.35rem;font-weight:800;color:var(--navy)}
+.meta-falta{font-weight:700;margin-top:6px}
+.nota{font-size:.8rem;color:var(--mut);margin-top:6px}
+#cardMeta.batida{border:2px solid var(--ok);background:#f0faf3}
+.btn-detalhes{background:none;border:none;color:var(--navy);font-weight:700;cursor:pointer;padding:8px 0;font-size:.9rem}
+.dia-linha{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #eee;font-size:.88rem}
+#calendarioMes{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:.7rem;margin-top:8px}
+#calendarioMes .cab{text-align:center;font-weight:800;color:var(--navy)}
+#calendarioMes .dia{text-align:center;padding:5px 1px;border-radius:8px;background:#f4efe0}
+#calendarioMes .dia.hoje{background:var(--navy);color:#fff;font-weight:800}
+#calendarioMes .dia .v{font-size:.6rem}
+.vend{padding:9px 0;border-bottom:1px solid #f0ebdb}
+.vend:last-child{border:none}
+.switch{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f0ebdb;font-size:.92rem}
+.switch input{width:20px;height:20px;accent-color:var(--gold)}
+.peso-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.peso-grid label{font-size:.78rem;font-weight:700;color:var(--navy)}
+.peso-grid input{width:100%;padding:9px;border:1.5px solid #ddd5ba;border-radius:9px;margin-top:3px;font-size:.95rem}
+footer{text-align:center;color:var(--mut);font-size:.78rem;padding:0 16px 26px}
+footer a{color:var(--navy)}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">INSPIRED</div>
+  <p>Área do lojista · Painel de vendas</p>
+</header>
+<div class="demo">🔐 Demonstração — escolha um perfil pra entrar, sem senha. O login com senha entra na versão real.</div>
+
+<main>
+  <!-- ENTRADA -->
+  <section id="telaEntrada">
+    <div class="card">
+      <h2>Entrar como:</h2>
+      <div class="perfis">
+        <button class="perfil-btn" data-perfil="vendedor"><span class="ic">🛍️</span><span><b>Vendedor</b><small>Vê só a meta e as vendas dele</small></span></button>
+        <button class="perfil-btn" data-perfil="lojista"><span class="ic">🏪</span><span><b>Lojista (dono)</b><small>Loja toda: estoque, metas e equipe</small></span></button>
+        <button class="perfil-btn" data-perfil="admin"><span class="ic">🛠️</span><span><b>Administrador</b><small>Configura o que cada perfil vê</small></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENDEDOR -->
+  <section id="telaVendedor" class="hidden">
+    <div class="topo"><span class="quem">🛍️ Ana — Vendedora</span><button class="btn claro" data-sair>Sair</button></div>
+    <div class="card">
+      <h2>Minha meta do mês</h2>
+      <p class="meta-hoje">R$ 6.000</p>
+      <div class="barra-linha"><div class="cab"><span>Já vendi <b>R$ 4.350</b></span><span>72%</span></div>
+      <div class="trilho"><div class="preench" style="width:72%"></div></div></div>
+      <p class="meta-falta">Faltam R$ 1.650 pra bater minha meta</p>
+      <p class="nota">Hoje: 3 vendas · R$ 390 · ticket médio R$ 130</p>
+    </div>
+    <div class="card"><h2>Minhas vendas de hoje</h2>
+      <div class="prod"><div><b>Perfume clássico 50 ml</b><small>10h12</small></div><b>R$ 120</b></div>
+      <div class="prod"><div><b>Perfume premium 50 ml</b><small>11h47</small></div><b>R$ 150</b></div>
+      <div class="prod"><div><b>Perfume clássico 50 ml</b><small>14h05</small></div><b>R$ 120</b></div>
+      <p class="nota">O vendedor vê só o dele — nada de estoque, colegas ou configurações.</p>
+    </div>
+  </section>
+
+  <!-- LOJISTA -->
+  <section id="telaLojista" class="hidden">
+    <div class="topo"><span class="quem">🏪 Luis — Lojista · Inspired</span><button class="btn claro" data-sair>Sair</button></div>
+    <div class="card mod-numeros">
+      <h2>📊 Números de hoje</h2>
+      <div class="numeros">
+        <div class="n"><b>9</b><span>atendidos</span></div>
+        <div class="n"><b>4</b><span>vendas</span></div>
+        <div class="n"><b>R$ 540</b><span>vendido</span></div>
+      </div>
+    </div>
+    <div class="card mod-estoque">
+      <h2>📦 Estoque de perfumes (exemplo)</h2>
+      <div id="estoqueLista"></div>
+    </div>
+    <div class="card mod-estoque">
+      <h2>🚨 Falta — pedir hoje</h2>
+      <div id="faltaLista"></div>
+      <p class="nota">Na loja real, o estoque entra pelo sistema da loja (ex.: Linx) ou atualizado na mão aqui no painel.</p>
+    </div>
+    <div class="card mod-vendidos">
+      <h2>🏆 Mais vendidos hoje</h2>
+      <div id="maisVendidos"></div>
+    </div>
+    <div class="card mod-metas" id="cardMeta">
+      <h2>🎯 Meta da loja</h2>
+      <label class="campo">Meta do mês (R$) — só digitar ela, o resto o painel calcula
+        <input id="metaMensal" type="text" inputmode="numeric" autocomplete="off" placeholder="R$ 200.000"></label>
+      <p class="meta-hoje" id="metaHojeTexto">Meta de hoje: —</p>
+      <div id="metasProgresso"></div>
+      <p class="meta-falta" id="metaFalta"></p>
+      <p class="nota" id="metaMesResumo"></p>
+      <button class="btn-detalhes" id="btnDetalhesMeta" aria-expanded="false">Como foi calculado? ▾</button>
+      <div id="detalhesMeta" class="hidden">
+        <p class="nota">Começo de mês (salário, dias 1–5) e sábado valem mais, vale (15–20) ajuda um pouco e fim de mês vale menos. A meta do mês é repartida entre os dias com esses pesos.</p>
+        <div id="proximosDias"></div>
+        <p class="nota"><b>A soma de todos os dias fecha exatamente na sua meta do mês.</b></p>
+        <p class="nota" id="ritmoMes"></p>
+        <h3 style="font-size:.9rem;color:var(--navy);margin-top:12px">Calendário do mês — meta por dia</h3>
+        <div id="calendarioMes"></div>
+      </div>
+    </div>
+    <div class="card mod-metas">
+      <h2>👥 Meta por vendedor</h2>
+      <div id="vendedoresLista"></div>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="telaAdmin" class="hidden">
+    <div class="topo"><span class="quem">🛠️ Administrador</span><button class="btn claro" data-sair>Sair</button></div>
+    <div class="card">
+      <h2>⚖️ Pesos da meta diária</h2>
+      <p class="nota" style="margin:0 0 8px">Multiplicadores do cálculo. O lojista não vê esta tela.</p>
+      <div class="peso-grid">
+        <label>Salário (dias 1–5)<input id="pesoSalario" type="number" step="0.01" min="0"></label>
+        <label>Dias normais (6–14)<input id="pesoNormal" type="number" step="0.01" min="0"></label>
+        <label>Vale (dias 15–20)<input id="pesoVale" type="number" step="0.01" min="0"></label>
+        <label>Fim de mês (21+)<input id="pesoFim" type="number" step="0.01" min="0"></label>
+        <label>Sábado<input id="pesoSabado" type="number" step="0.01" min="0"></label>
+        <label>Domingo<input id="pesoDomingo" type="number" step="0.01" min="0"></label>
+      </div>
+      <p class="nota">Mudou aqui, a meta de hoje e o calendário do lojista recalculam na hora.</p>
+    </div>
+    <div class="card">
+      <h2>🧩 Módulos do painel do lojista</h2>
+      <label class="switch">Números do dia <input type="checkbox" id="modNumeros"></label>
+      <label class="switch">Estoque e falta <input type="checkbox" id="modEstoque"></label>
+      <label class="switch">Mais vendidos <input type="checkbox" id="modVendidos"></label>
+      <label class="switch">Metas e vendedores <input type="checkbox" id="modMetas"></label>
+    </div>
+    <div class="card">
+      <h2>📱 WhatsApp da loja</h2>
+      <label class="campo">Número (DDI+DDD+número, só dígitos)
+        <input id="whatsLoja" type="text" inputmode="numeric" autocomplete="off"></label>
+      <p class="nota">Usado nos botões de pedido e contato da loja. Editável — quando o número exclusivo da loja chegar, é só trocar aqui.</p>
+    </div>
+  </section>
+</main>
+<footer>Painel de demonstração da Inspired Fragrâncias · <a href="../">voltar à loja</a></footer>
+
+<script>
+var PRODUTOS=[
+ {nome:'Perfume clássico 50 ml',preco:120,estoque:38,giroDia:6,vendidosHoje:2},
+ {nome:'Perfume premium 50 ml',preco:150,estoque:12,giroDia:3,vendidosHoje:1},
+ {nome:'Kit presente (perfume + caixa)',preco:180,estoque:5,giroDia:2,vendidosHoje:1},
+ {nome:'Body splash 200 ml',preco:59.9,estoque:0,giroDia:4,vendidosHoje:0},
+ {nome:'Perfume exclusivo sob encomenda',preco:180,estoque:3,giroDia:1,vendidosHoje:0}
+];
+var VENDEDORES=[
+ {nome:'Ana',meta:6000,vendeu:4350},{nome:'Carlos',meta:6000,vendeu:3980},{nome:'Juliana',meta:6000,vendeu:5120}
+];
+var cfg={pesos:{salario:1.20,normal:1.00,vale:1.10,fim:0.95,sabado:1.15,domingo:1.05},
+ modulos:{numeros:true,estoque:true,vendidos:true,metas:true},whats:'5511992623051',metaMensal:20000};
+try{var c=JSON.parse(localStorage.getItem('inspiredPainelCfg')||'null');if(c){if(c.pesos)cfg.pesos=c.pesos;if(c.modulos)cfg.modulos=c.modulos;if(c.whats)cfg.whats=c.whats;if(c.metaMensal>0)cfg.metaMensal=c.metaMensal;}}catch(e){}
+function salvar(){try{localStorage.setItem('inspiredPainelCfg',JSON.stringify(cfg));}catch(e){}}
+function reais(v){return 'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function mascara(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR');}
+function parseDin(s){var d=String(s||'').replace(/\D/g,'');return d?Number(d):0;}
+function pesoDia(data){var d=data.getDate(),s=data.getDay(),p;
+ if(d<=5)p=cfg.pesos.salario;else if(d<=14)p=cfg.pesos.normal;else if(d<=20)p=cfg.pesos.vale;else p=cfg.pesos.fim;
+ if(s===6)p*=cfg.pesos.sabado;if(s===0)p*=cfg.pesos.domingo;return p;}
+function metasDoMes(mensal,ref){var ano=ref.getFullYear(),mes=ref.getMonth(),dias=new Date(ano,mes+1,0).getDate(),pesos=[],soma=0,i;
+ for(i=1;i<=dias;i++){var w=pesoDia(new Date(ano,mes,i));pesos.push(w);soma+=w;}
+ var total=Math.round(mensal*100),vals=new Array(dias).fill(0),frac=[];
+ for(i=0;i<dias;i++){var ex=total*pesos[i]/soma;vals[i]=Math.floor(ex);frac.push([ex-vals[i],i]);}
+ var dist=vals.reduce(function(a,b){return a+b;},0);frac.sort(function(a,b){return b[0]-a[0];});
+ for(i=0;dist<total&&frac.length;i=(i+1)%frac.length){vals[frac[i][1]]++;dist++;}
+ return vals.map(function(c){return c/100;});}
+function statusProd(p){return p.estoque<=0?'zerado':(p.estoque<=6?'baixo':'ok');}
+function renderEstoque(){
+ document.getElementById('estoqueLista').innerHTML=PRODUTOS.map(function(p){var s=statusProd(p);
+  return '<div class="prod"><div><b>'+p.nome+'</b><small>'+reais(p.preco)+' · estoque '+p.estoque+' · giro '+p.giroDia+'/dia</small></div><span class="selo '+s+'">'+(s==='ok'?'OK':s==='baixo'?'BAIXO':'ZERADO')+'</span></div>';}).join('');
+ var falta=PRODUTOS.filter(function(p){return statusProd(p)!=='ok';});
+ document.getElementById('faltaLista').innerHTML=falta.length?falta.map(function(p){var urg=p.estoque<p.giroDia;
+  return '<div class="prod"><div><b>'+p.nome+'</b><small>estoque '+p.estoque+' · giro '+p.giroDia+'/dia</small></div><span class="selo '+(urg?'zerado':'baixo')+'">'+(urg?'PEDIR HOJE':'REPÔR')+'</span></div>';}).join(''):'<p class="nota">Nada em falta 🎉</p>';
+ var top=PRODUTOS.filter(function(p){return p.vendidosHoje>0;}).sort(function(a,b){return b.vendidosHoje-a.vendidosHoje;});
+ document.getElementById('maisVendidos').innerHTML=top.length?top.map(function(p){var mx=top[0].vendidosHoje;
+  return '<div class="barra-linha"><div class="cab"><b>'+p.nome+'</b><span>'+p.vendidosHoje+' un · '+reais(p.vendidosHoje*p.preco)+'</span></div><div class="trilho"><div class="preench" style="width:'+Math.max(4,Math.round(p.vendidosHoje/mx*100))+'%"></div></div></div>';}).join(''):'<p class="nota">Ainda sem vendas hoje.</p>';
+}
+function renderVendedores(){
+ document.getElementById('vendedoresLista').innerHTML=VENDEDORES.map(function(v){var pct=Math.min(100,Math.round(v.vendeu/v.meta*100));
+  return '<div class="vend"><div class="cab" style="display:flex;justify-content:space-between"><b>'+v.nome+'</b><span>'+reais(v.vendeu)+' de '+reais(v.meta)+' · '+pct+'%</span></div><div class="trilho"><div class="preench" style="width:'+pct+'%"></div></div><p class="nota">Faltam '+reais(v.meta-v.vendeu)+'</p></div>';}).join('');
+}
+var vendidoHoje=540;
+function renderMetas(){
+ var hoje=new Date(),metaHoje=metasDoMes(cfg.metaMensal,hoje)[hoje.getDate()-1];
+ var diasMes=new Date(hoje.getFullYear(),hoje.getMonth()+1,0).getDate(),faltam=diasMes-hoje.getDate();
+ var batida=metaHoje>0&&vendidoHoje>=metaHoje,pct=metaHoje>0?Math.min(100,Math.round(vendidoHoje/metaHoje*100)):0;
+ document.getElementById('cardMeta').classList.toggle('batida',batida);
+ document.getElementById('metaHojeTexto').textContent=!cfg.metaMensal?'Meta de hoje: —':batida?'🎉 Meta de hoje batida!':'Meta de hoje: '+reais(metaHoje);
+ document.getElementById('metasProgresso').innerHTML=cfg.metaMensal?'<div class="barra-linha"><div class="cab"><span>Já vendeu <b>'+reais(vendidoHoje)+'</b> de '+reais(metaHoje)+'</span><span>'+pct+'%</span></div><div class="trilho"><div class="preench" style="width:'+pct+'%"></div></div></div>':'';
+ document.getElementById('metaFalta').textContent=!cfg.metaMensal?'Digita a meta do mês que o painel calcula a de hoje.':batida?'Passou '+reais(vendidoHoje-metaHoje)+' da meta 🎉':'Faltam '+reais(Math.max(0,metaHoje-vendidoHoje))+' pra bater a meta de hoje';
+ document.getElementById('metaMesResumo').textContent=cfg.metaMensal?'Meta do mês: '+mascara(cfg.metaMensal)+' · faltam '+faltam+(faltam===1?' dia':' dias'):'';
+ var nomes=['dom','seg','ter','qua','qui','sex','sáb'],linhas='';
+ for(var k=0;k<7;k++){var dt=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()+k);
+  linhas+='<div class="dia-linha"><span>'+(k===0?'Hoje':nomes[dt.getDay()]+' '+dt.getDate()+'/'+(dt.getMonth()+1))+'</span><span>'+reais(metasDoMes(cfg.metaMensal,dt)[dt.getDate()-1])+'</span></div>';}
+ document.getElementById('proximosDias').innerHTML=linhas;
+ var vals=metasDoMes(cfg.metaMensal,hoje),cal='',ds=['D','S','T','Q','Q','S','S'];
+ ds.forEach(function(x){cal+='<div class="cab">'+x+'</div>';});
+ var prim=new Date(hoje.getFullYear(),hoje.getMonth(),1).getDay(),vz;
+ for(vz=0;vz<prim;vz++)cal+='<div></div>';
+ vals.forEach(function(v,dd){cal+='<div class="dia'+(dd+1===hoje.getDate()?' hoje':'')+'"><div>'+(dd+1)+'</div><div class="v">'+(v?'R$ '+Math.round(v).toLocaleString('pt-BR'):'—')+'</div></div>';});
+ document.getElementById('calendarioMes').innerHTML=cal;
+ var esperado=vals.slice(0,hoje.getDate()-1).reduce(function(a,b){return a+b;},0),feitoMes=12480+vendidoHoje,rt='';
+ if(cfg.metaMensal&&esperado>0){var diff=Math.round((feitoMes-esperado)/esperado*100),restantes=diasMes-hoje.getDate()+1,porDia=Math.max(0,(cfg.metaMensal-feitoMes)/restantes);
+  rt=diff>=0?'Você está '+diff+'% à frente do ritmo do mês. Pra fechar a meta, precisa vender '+reais(porDia)+' por dia até o fim do mês.':'Você está '+Math.abs(diff)+'% atrás do ritmo do mês. Pra recuperar, precisa vender '+reais(porDia)+' por dia até o fim do mês.';}
+ document.getElementById('ritmoMes').textContent=rt;
+}
+function aplicarModulos(){
+ [['numeros','mod-numeros'],['estoque','mod-estoque'],['vendidos','mod-vendidos'],['metas','mod-metas']].forEach(function(par){
+  document.querySelectorAll('.'+par[1]).forEach(function(el){el.classList.toggle('hidden',!cfg.modulos[par[0]]);});});
+}
+function mostrar(perfil){
+ ['telaEntrada','telaVendedor','telaLojista','telaAdmin'].forEach(function(id){document.getElementById(id).classList.add('hidden');});
+ if(!perfil){document.getElementById('telaEntrada').classList.remove('hidden');return;}
+ document.getElementById('tela'+perfil.charAt(0).toUpperCase()+perfil.slice(1)).classList.remove('hidden');
+ if(perfil==='lojista'){aplicarModulos();renderEstoque();renderVendedores();renderMetas();}
+ window.scrollTo(0,0);
+}
+document.querySelectorAll('.perfil-btn').forEach(function(b){b.addEventListener('click',function(){mostrar(b.dataset.perfil);try{localStorage.setItem('inspiredPainelPerfil',b.dataset.perfil);}catch(e){}});});
+document.querySelectorAll('[data-sair]').forEach(function(b){b.addEventListener('click',function(){mostrar(null);try{localStorage.removeItem('inspiredPainelPerfil');}catch(e){}});});
+document.getElementById('metaMensal').addEventListener('input',function(){cfg.metaMensal=parseDin(this.value);this.value=cfg.metaMensal?mascara(cfg.metaMensal):'';salvar();renderMetas();});
+document.getElementById('btnDetalhesMeta').addEventListener('click',function(){var d=document.getElementById('detalhesMeta'),ab=d.classList.toggle('hidden');this.textContent=ab?'Como foi calculado? ▾':'Como foi calculado? ▴';this.setAttribute('aria-expanded',String(!ab));});
+/* admin */
+var campos={pesoSalario:'salario',pesoNormal:'normal',pesoVale:'vale',pesoFim:'fim',pesoSabado:'sabado',pesoDomingo:'domingo'};
+Object.keys(campos).forEach(function(id){var el=document.getElementById(id);el.value=cfg.pesos[campos[id]];
+ el.addEventListener('input',function(){var v=Number(el.value);if(v>=0){cfg.pesos[campos[id]]=v;salvar();}});});
+[['modNumeros','numeros'],['modEstoque','estoque'],['modVendidos','vendidos'],['modMetas','metas']].forEach(function(par){var el=document.getElementById(par[0]);el.checked=cfg.modulos[par[1]];
+ el.addEventListener('change',function(){cfg.modulos[par[1]]=el.checked;salvar();});});
+var wEl=document.getElementById('whatsLoja');wEl.value=cfg.whats;
+wEl.addEventListener('input',function(){cfg.whats=wEl.value.replace(/\D/g,'');salvar();});
+var inpM=document.getElementById('metaMensal');if(cfg.metaMensal)inpM.value=mascara(cfg.metaMensal);
+var ultimo=null;try{ultimo=localStorage.getItem('inspiredPainelPerfil');}catch(e){}
+if(ultimo==='vendedor'||ultimo==='lojista'||ultimo==='admin')mostrar(ultimo);
+</script>
+</body>
+</html>
