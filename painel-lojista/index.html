@@ -21,6 +21,10 @@ h2{font-size:1rem;color:var(--navy);margin-bottom:10px}
 .perfil-btn b{color:var(--navy)} .perfil-btn small{display:block;color:var(--mut);font-weight:400}
 .perfil-btn .ic{font-size:1.6rem}
 .hidden{display:none!important}
+.troca{position:sticky;top:0;z-index:40;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:rgba(246,243,236,.97);padding:8px 0;margin-bottom:10px}
+.troca button{padding:10px 4px;border-radius:11px;border:2px solid var(--gold);background:#fff;color:var(--navy);font-weight:800;font-size:.82rem;cursor:pointer;font-family:inherit;line-height:1.25}
+.troca button small{display:block;font-weight:600;color:var(--mut);font-size:.66rem;margin-top:1px}
+.troca button.ativo{background:var(--navy);color:#f4ecd9}.troca button.ativo small{color:var(--gold2)}
 .topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .topo .quem{font-weight:800;color:var(--navy)}
 .btn{background:var(--navy);color:#f4ecd9;border:none;border-radius:10px;padding:10px 16px;font-size:.9rem;cursor:pointer;font-weight:700}
@@ -118,6 +122,13 @@ body{padding-bottom:110px}
 <div class="demo">🔐 Demonstração — escolha um perfil pra entrar, sem senha. O login com senha entra na versão real.</div>
 
 <main>
+  <!-- TROCA RÁPIDA DE PERFIL: fixa no topo depois de entrar -->
+  <nav class="troca hidden" id="trocaPerfis" aria-label="Trocar de perfil">
+    <button data-troca="vendedor">🛍️ Vendedor<small>só o dele</small></button>
+    <button data-troca="lojista">🏪 Lojista (dono)<small>loja toda</small></button>
+    <button data-troca="admin">🛠️ Administrador<small>configura</small></button>
+  </nav>
+
   <!-- ENTRADA -->
   <section id="telaEntrada">
     <div class="card">
@@ -401,12 +412,16 @@ document.querySelectorAll('.acc-head').forEach(function(head){
 });
 function mostrar(perfil){
  ['telaEntrada','telaVendedor','telaLojista','telaAdmin'].forEach(function(id){document.getElementById(id).classList.add('hidden');});
+ var troca=document.getElementById('trocaPerfis');
+ troca.classList.toggle('hidden',!perfil);
+ troca.querySelectorAll('[data-troca]').forEach(function(b){b.classList.toggle('ativo',b.dataset.troca===perfil);});
  if(!perfil){document.getElementById('telaEntrada').classList.remove('hidden');return;}
  document.getElementById('tela'+perfil.charAt(0).toUpperCase()+perfil.slice(1)).classList.remove('hidden');
  if(perfil==='lojista'){aplicarModulos();renderEstoque();renderVendedores();renderMetas();renderLembreteInspired();}
  window.scrollTo(0,0);
 }
 document.querySelectorAll('.perfil-btn').forEach(function(b){b.addEventListener('click',function(){mostrar(b.dataset.perfil);try{localStorage.setItem('inspiredPainelPerfil',b.dataset.perfil);}catch(e){}});});
+document.querySelectorAll('[data-troca]').forEach(function(b){b.addEventListener('click',function(){mostrar(b.dataset.troca);try{localStorage.setItem('inspiredPainelPerfil',b.dataset.troca);}catch(e){}});});
 document.querySelectorAll('[data-sair]').forEach(function(b){b.addEventListener('click',function(){mostrar(null);try{localStorage.removeItem('inspiredPainelPerfil');}catch(e){}});});
 document.getElementById('metaMensal').addEventListener('input',function(){cfg.metaMensal=parseDin(this.value);this.value=cfg.metaMensal?mascara(cfg.metaMensal):'';salvar();renderMetas();});
 document.getElementById('btnDetalhesMeta').addEventListener('click',function(){var d=document.getElementById('detalhesMeta'),ab=d.classList.toggle('hidden');this.textContent=ab?'Como foi calculado? ▾':'Como foi calculado? ▴';this.setAttribute('aria-expanded',String(!ab));});
