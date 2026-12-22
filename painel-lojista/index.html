@@ -267,7 +267,7 @@ body{padding-bottom:110px}
     <div class="acc">
       <button class="acc-head" aria-expanded="false">💳 Lojistas e pagamentos <span class="chev">▾</span></button>
       <div class="acc-body hidden">
-        <p class="nota" style="margin:0 0 8px"><b>Demonstração.</b> Mensalidade via <b>Mercado Pago (Pix)</b>, igual à SINA: nome + e-mail + CPF (ou <b>CNPJ, se for empresa</b>), confirmação automática. O lembrete cai no painel do lojista antes do vencimento; tolerância curta; atrasou além dela, pausa aqui. <b>Excluir de vez é decisão só do administrador</b>, caso a caso. O lojista não vê esta tela.</p>
+        <p class="nota" style="margin:0 0 8px"><b>Demonstração.</b> Mensalidade via <b>Mercado Pago (Pix)</b>, igual à SINA: nome + e-mail + CPF (ou <b>CNPJ, se for empresa</b>), confirmação automática na <b>conta central Mercado Pago do Luis</b> — todas as lojas pagam pra ela. O lembrete cai no painel do lojista antes do vencimento; tolerância curta; atrasou além dela, pausa aqui. <b>Excluir de vez é decisão só do administrador</b>, caso a caso. O lojista não vê esta tela.</p>
         <div id="listaLojasPag"></div>
         <p class="nota">Pausar para o Vini daquela loja na hora (demonstração). Pagou, é só reativar.</p>
       </div>
@@ -505,7 +505,46 @@ renderLojasPagI();renderLembreteInspired();
  });});
 }
 /* lembrete que cai no painel do lojista */
-var PIX_DEMO_I='DEMONSTRACAO-PIX-MERCADO-PAGO-SEM-VALOR-REAL';
+/* ===== cobrança central (Mercado Pago do Luis) =====
+   PAG_API_URL fica vazia até o Luis fazer o deploy da pasta
+   api-pagamentos (repo MFV) e colar o endereço aqui. Vazia =
+   demonstração honesta: NENHUM Pix é gerado. Preenchida = Pix
+   real na conta central dele; a confirmação por polling marca
+   a loja EM DIA sozinha. */
+var PAG_API_URL='';
+var PRODUTO_PLANO_I={'Básico':'basico','Profissional':'profissional','Premium':'premium','Profissional + Agente Pessoal':'premium'};
+var pagPollI=null;
+function pagAvisoI(txt){var m=document.getElementById('pagAvisoI');if(m){m.textContent=txt;m.style.display=txt?'block':'none';}}
+function pagarMensalidadeI(l){
+  if(pagPollI){clearInterval(pagPollI);pagPollI=null;}
+  if(!PAG_API_URL){pagAvisoI('💳 Cobrança real será ativada na conta central do Luis — por enquanto demonstração, nenhum Pix foi gerado.');return;}
+  var tipo=(document.getElementById('tipoPagadorI')||{}).value||'pf';
+  var nome=(document.getElementById('cadNomeI')||{}).value||'';
+  var email=(document.getElementById('cadEmailI')||{}).value||'';
+  var doc=(document.getElementById('cadDocI')||{}).value||'';
+  if(!nome.trim()||!email.trim()||!doc.trim()){pagAvisoI('Preenche nome, e-mail e '+(tipo==='pj'?'CNPJ da empresa':'CPF')+' aqui embaixo pra gerar o Pix.');return;}
+  pagAvisoI('Gerando o Pix…');
+  var area=document.getElementById('pagPixAreaI');
+  fetch(PAG_API_URL+'/api/pix/criar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({produto:PRODUTO_PLANO_I[l.plano]||'profissional',idLoja:l.id,nome:nome,email:email,tipo:tipo,documento:doc})})
+  .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.erro||'Erro ao gerar o Pix.');return j;});})
+  .then(function(j){
+    pagAvisoI('');
+    if(area)area.innerHTML=(j.qr_code_base64?'<img alt="QR Code Pix" style="width:200px;height:200px;display:block;margin:8px auto" src="data:image/png;base64,'+j.qr_code_base64+'">':'')+
+    (j.qr_code?'<label class="campo">Pix copia e cola<input id="pagCopiaColaI" readonly value="'+String(j.qr_code).replace(/"/g,'&quot;')+'"></label><button class="btn" id="btnCopiarPixI" type="button" style="background:#009ee3;color:#fff;width:100%">Copiar código Pix</button>':'')+
+    '<p class="nota" id="pagStatusI" style="text-align:center;font-weight:800">⏳ Aguardando pagamento… conferindo automaticamente.</p>';
+    var bc=document.getElementById('btnCopiarPixI');
+    if(bc)bc.addEventListener('click',function(){var i=document.getElementById('pagCopiaColaI');if(i){i.select();if(navigator.clipboard)navigator.clipboard.writeText(i.value);bc.textContent='✅ Copiado';}});
+    var tent=0;
+    pagPollI=setInterval(function(){
+      tent++;if(tent>60){clearInterval(pagPollI);pagPollI=null;var s=document.getElementById('pagStatusI');if(s)s.textContent='O Pix expirou. Toca em Pagar de novo pra gerar outro.';return;}
+      fetch(PAG_API_URL+'/api/pix/status?id='+encodeURIComponent(j.id)).then(function(r){return r.json();}).then(function(st){
+        if(st.status==='approved'){clearInterval(pagPollI);pagPollI=null;l.situacao='emdia';if(lojasStI[l.id])lojasStI[l.id].pausada=false;salvarLojasI();renderLojasPagI();var s2=document.getElementById('pagStatusI');if(s2)s2.textContent='✅ Pagamento confirmado na conta central — sua loja está EM DIA!';}
+        else if(st.status==='rejected'||st.status==='cancelled'||st.status==='expired'){clearInterval(pagPollI);pagPollI=null;var s3=document.getElementById('pagStatusI');if(s3)s3.textContent='Esse Pix não foi pago. Toca em Pagar de novo pra gerar outro.';}
+      }).catch(function(){});
+    },5000);
+  })
+  .catch(function(e){pagAvisoI('⚠️ '+((e&&e.message)||'Não consegui gerar o Pix agora. Tenta de novo em alguns minutos — nenhum valor foi cobrado.'));});
+}
 function renderLembreteInspired(){
  var box=document.getElementById('lembreteMensalidade'); if(!box)return;
  var l=LOJAS_PAG_I[0],st=lojasStI[l.id]||{pausada:false};
@@ -517,8 +556,8 @@ function renderLembreteInspired(){
  }else{box.style.border='2px solid #b98a1c';box.style.background='#fffaf0';
   box.innerHTML='<h2 style="margin-top:0">💳 Lembrete da sua mensalidade</h2><p class="nota" style="margin:0">Vence <b>'+vencTextoI(l)+'</b> — pague <b>'+reais(l.valor)+'</b> (Plano '+l.plano+') via <b>Mercado Pago Pix</b>: nome, e-mail e CPF (ou CNPJ da empresa), confirmação automática.</p>';
  }
- box.innerHTML+='<button class="btn" id="btnPixLojI" type="button" style="background:#009ee3;color:#fff;width:100%;margin-top:10px">💠 Pagar via Mercado Pago Pix (demonstração)</button>'+
- '<p class="nota" id="pixCopiadoI" style="display:none;color:#0b7a45;font-weight:800">✅ Código Pix copiado (demonstração — nenhuma cobrança real foi gerada)</p>'+
+ box.innerHTML+='<button class="btn" id="btnPixLojI" type="button" style="background:#009ee3;color:#fff;width:100%;margin-top:10px">💠 Pagar via Mercado Pago Pix</button>'+
+ '<p class="nota" id="pagAvisoI" style="display:none;color:#0b7a45;font-weight:800"></p><div id="pagPixAreaI"></div>'+
  '<a class="btn" target="_blank" rel="noopener" href="'+whats+'" style="display:block;text-align:center;background:#25d366;color:#fff;text-decoration:none;margin-top:8px">💬 Falar com o Luis</a>';
  box.innerHTML+='<div style="margin-top:12px;border-top:1px dashed #d8c690;padding-top:10px">'+
  '<p class="nota" style="margin:0 0 6px"><b>Dados da cobrança (demonstração)</b> — é assim que o lojista paga no Mercado Pago:</p>'+
@@ -529,10 +568,7 @@ function renderLembreteInspired(){
  '<p class="nota" id="cadSalvoI" style="display:none;color:#0b7a45;font-weight:800">✅ Dados salvos neste aparelho (demonstração)</p></div>';
  ligarCadastroI();
  var bp=document.getElementById('btnPixLojI');
- if(bp)bp.addEventListener('click',function(){
-  function ok(){var m=document.getElementById('pixCopiadoI');if(m){m.style.display='block';setTimeout(function(){m.style.display='none';},3000);}}
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(PIX_DEMO_I).then(ok).catch(ok);else ok();
- });
+ if(bp)bp.addEventListener('click',function(){pagarMensalidadeI(l);});
 }
 renderLojasPagI();
 });
