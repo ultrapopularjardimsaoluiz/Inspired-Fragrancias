@@ -241,7 +241,7 @@ footer a{color:var(--navy)}
     <div class="acc">
       <button class="acc-head" aria-expanded="false">💳 Lojistas e pagamentos <span class="chev">▾</span></button>
       <div class="acc-body hidden">
-        <p class="nota" style="margin:0 0 8px"><b>Demonstração.</b> Mensalidade via <b>Mercado Pago (Pix)</b>, igual à SINA: nome + e-mail + CPF, confirmação automática. O lembrete cai no painel do lojista antes do vencimento; tolerância curta; atrasou além dela, pausa aqui. <b>Excluir de vez é decisão só do administrador</b>, caso a caso. O lojista não vê esta tela.</p>
+        <p class="nota" style="margin:0 0 8px"><b>Demonstração.</b> Mensalidade via <b>Mercado Pago (Pix)</b>, igual à SINA: nome + e-mail + CPF (ou <b>CNPJ, se for empresa</b>), confirmação automática. O lembrete cai no painel do lojista antes do vencimento; tolerância curta; atrasou além dela, pausa aqui. <b>Excluir de vez é decisão só do administrador</b>, caso a caso. O lojista não vê esta tela.</p>
         <div id="listaLojasPag"></div>
         <p class="nota">Pausar para o Vini daquela loja na hora (demonstração). Pagou, é só reativar.</p>
       </div>
@@ -443,7 +443,25 @@ function renderLojasPagI(){
  el.querySelectorAll('[data-pausar]').forEach(function(b){b.addEventListener('click',function(){
    var id=b.getAttribute('data-pausar'),l=LOJAS_PAG_I.filter(function(x){return x.id===id;})[0];
    if(!confirm('Pausar o Vini da loja "'+l.nome+'" por falta de pagamento? (demonstração — dá pra reativar depois)'))return;
-   lojasStI[id].pausada=true;salvarLojasI();renderLojasPagI();renderLembreteInspired();
+   lojasStI[id].pausada=true;salvarLojasI();function ligarCadastroI(){
+ var t=document.getElementById('tipoPagadorI'); if(!t)return;
+ var dados={tipo:'pf',nome:'',email:'',doc:''};
+ try{var d0=JSON.parse(localStorage.getItem('inspiredCadastroCobranca')||'null');if(d0)dados=d0;}catch(e){}
+ t.value=dados.tipo||'pf';
+ document.getElementById('cadNomeI').value=dados.nome||'';
+ document.getElementById('cadEmailI').value=dados.email||'';
+ document.getElementById('cadDocI').value=dados.doc||'';
+ function rotulo(){document.getElementById('rotuloDocI').textContent=t.value==='pj'?'CNPJ da empresa':'CPF';}
+ function salvarCad(){
+  dados={tipo:t.value,nome:document.getElementById('cadNomeI').value,email:document.getElementById('cadEmailI').value,doc:document.getElementById('cadDocI').value};
+  try{localStorage.setItem('inspiredCadastroCobranca',JSON.stringify(dados));}catch(e){}
+  var m=document.getElementById('cadSalvoI');if(m){m.style.display='block';setTimeout(function(){m.style.display='none';},1800);}
+ }
+ rotulo();
+ t.addEventListener('change',function(){rotulo();salvarCad();});
+ ['cadNomeI','cadEmailI','cadDocI'].forEach(function(id){document.getElementById(id).addEventListener('change',salvarCad);});
+}
+renderLojasPagI();renderLembreteInspired();
  });});
  el.querySelectorAll('[data-reativar]').forEach(function(b){b.addEventListener('click',function(){
    lojasStI[b.getAttribute('data-reativar')].pausada=false;salvarLojasI();renderLojasPagI();renderLembreteInspired();
@@ -460,11 +478,19 @@ function renderLembreteInspired(){
  if(st.pausada){box.style.border='2px solid #c0392b';box.style.background='#fdecec';
   box.innerHTML='<h2 style="margin-top:0">⏸ Atendimento pausado</h2><p class="nota" style="margin:0">Sua mensalidade está em aberto e o Vini pausou os atendimentos da sua loja. Regulariza pelo Pix que reativa na hora.</p>';
  }else{box.style.border='2px solid #b98a1c';box.style.background='#fffaf0';
-  box.innerHTML='<h2 style="margin-top:0">💳 Lembrete da sua mensalidade</h2><p class="nota" style="margin:0">Vence <b>'+vencTextoI(l)+'</b> — pague <b>'+reais(l.valor)+'</b> (Plano '+l.plano+') via <b>Mercado Pago Pix</b>: nome, e-mail e CPF, confirmação automática.</p>';
+  box.innerHTML='<h2 style="margin-top:0">💳 Lembrete da sua mensalidade</h2><p class="nota" style="margin:0">Vence <b>'+vencTextoI(l)+'</b> — pague <b>'+reais(l.valor)+'</b> (Plano '+l.plano+') via <b>Mercado Pago Pix</b>: nome, e-mail e CPF (ou CNPJ da empresa), confirmação automática.</p>';
  }
  box.innerHTML+='<button class="btn" id="btnPixLojI" type="button" style="background:#009ee3;color:#fff;width:100%;margin-top:10px">💠 Pagar via Mercado Pago Pix (demonstração)</button>'+
  '<p class="nota" id="pixCopiadoI" style="display:none;color:#0b7a45;font-weight:800">✅ Código Pix copiado (demonstração — nenhuma cobrança real foi gerada)</p>'+
  '<a class="btn" target="_blank" rel="noopener" href="'+whats+'" style="display:block;text-align:center;background:#25d366;color:#fff;text-decoration:none;margin-top:8px">💬 Falar com o Luis</a>';
+ box.innerHTML+='<div style="margin-top:12px;border-top:1px dashed #d8c690;padding-top:10px">'+
+ '<p class="nota" style="margin:0 0 6px"><b>Dados da cobrança (demonstração)</b> — é assim que o lojista paga no Mercado Pago:</p>'+
+ '<label class="campo">Quem paga?<select id="tipoPagadorI" style="width:100%;margin-top:5px;padding:10px;border:1.5px solid #ddd5ba;border-radius:10px;font:inherit"><option value="pf">Pessoa física (CPF)</option><option value="pj">Empresa (CNPJ)</option></select></label>'+
+ '<label class="campo">Nome / razão social<input id="cadNomeI" type="text" autocomplete="off" placeholder="Nome de quem paga"></label>'+
+ '<label class="campo">E-mail<input id="cadEmailI" type="email" autocomplete="off" placeholder="email@exemplo.com"></label>'+
+ '<label class="campo"><span id="rotuloDocI">CPF</span><input id="cadDocI" type="text" inputmode="numeric" autocomplete="off" placeholder="Só demonstração — não digite documento real aqui"></label>'+
+ '<p class="nota" id="cadSalvoI" style="display:none;color:#0b7a45;font-weight:800">✅ Dados salvos neste aparelho (demonstração)</p></div>';
+ ligarCadastroI();
  var bp=document.getElementById('btnPixLojI');
  if(bp)bp.addEventListener('click',function(){
   function ok(){var m=document.getElementById('pixCopiadoI');if(m){m.style.display='block';setTimeout(function(){m.style.display='none';},3000);}}
