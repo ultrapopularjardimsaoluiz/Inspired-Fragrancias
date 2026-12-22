@@ -75,6 +75,10 @@ label.campo input{width:100%;margin-top:5px;padding:11px;border:1.5px solid #ddd
 .peso-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .peso-grid label{font-size:.78rem;font-weight:700;color:var(--navy)}
 .peso-grid input{width:100%;padding:9px;border:1.5px solid #ddd5ba;border-radius:9px;margin-top:3px;font-size:.95rem}
+.ritmo-btn{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border:1.5px solid #ddd5ba;border-radius:12px;background:#fff;font:inherit;cursor:pointer;color:var(--txt)}
+.ritmo-btn b{color:var(--navy);display:block;font-size:.95rem}
+.ritmo-btn small{color:var(--mut);font-weight:600}
+.ritmo-btn.sel{border-color:var(--gold);background:#fdf6dd;box-shadow:0 0 0 1px var(--gold)}
 footer{text-align:center;color:var(--mut);font-size:.78rem;padding:0 16px 26px}
 footer a{color:var(--navy)}
 </style>
@@ -175,7 +179,7 @@ footer a{color:var(--navy)}
           <p class="nota" id="metaMesResumo"></p>
           <button class="btn-detalhes" id="btnDetalhesMeta" aria-expanded="false">Como foi calculado? ▾</button>
           <div id="detalhesMeta" class="hidden">
-            <p class="nota">Começo de mês (salário, dias 1–5) e sábado valem mais, vale (15–20) ajuda um pouco e fim de mês vale menos. A meta do mês é repartida entre os dias com esses pesos.</p>
+            <p class="nota">A meta do mês é sua, você que define — não precisa de histórico, começa do zero. O Vini só reparte ela pelos dias do mês: no começo, quando o pagamento tá rodando, a meta do dia é um pouco maior; na segunda quinzena, ela cai um pouco.</p>
             <div id="proximosDias"></div>
             <p class="nota"><b>A soma de todos os dias fecha exatamente na sua meta do mês.</b></p>
             <p class="nota" id="ritmoMes"></p>
@@ -199,18 +203,13 @@ footer a{color:var(--navy)}
     <div class="topo"><span class="quem">🛠️ Administrador</span><button class="btn claro" data-sair>Sair</button></div>
 
     <div class="acc">
-      <button class="acc-head" aria-expanded="false">⚖️ Pesos da meta diária <span class="chev">▾</span></button>
+      <button class="acc-head" aria-expanded="false">📈 Ritmo das vendas do mês <span class="chev">▾</span></button>
       <div class="acc-body hidden">
-        <p class="nota" style="margin:0 0 8px">Multiplicadores do cálculo. O lojista não vê esta tela.</p>
-        <div class="peso-grid">
-          <label>Salário (dias 1–5)<input id="pesoSalario" type="number" step="0.01" min="0"></label>
-          <label>Dias normais (6–14)<input id="pesoNormal" type="number" step="0.01" min="0"></label>
-          <label>Vale (dias 15–20)<input id="pesoVale" type="number" step="0.01" min="0"></label>
-          <label>Fim de mês (21+)<input id="pesoFim" type="number" step="0.01" min="0"></label>
-          <label>Sábado<input id="pesoSabado" type="number" step="0.01" min="0"></label>
-          <label>Domingo<input id="pesoDomingo" type="number" step="0.01" min="0"></label>
-        </div>
-        <p class="nota">Mudou aqui, a meta de hoje e o calendário do lojista recalculam na hora.</p>
+        <p class="nota" style="margin:0 0 8px">A meta do mês quem define é o lojista — não precisa de histórico nenhum, começa do zero. O Vini só reparte essa meta pelos dias do mês: no começo, com o pagamento rodando, vende mais; na segunda quinzena, cai um pouco. O lojista não vê esta tela.</p>
+<button type="button" class="ritmo-btn" data-ritmo="padrao"><b>Padrão</b><small>Começo forte, fim fraco</small></button>
+<button type="button" class="ritmo-btn" data-ritmo="igual"><b>Mês igual todo dia</b><small>A mesma meta em todos os dias</small></button>
+<button type="button" class="ritmo-btn" data-ritmo="forte"><b>Começo MUITO forte</b><small>Os primeiros dias puxam bem mais a meta</small></button>
+<p class="nota">Mudou aqui, a meta de hoje e o calendário do lojista recalculam na hora.</p>
       </div>
     </div>
 
@@ -284,9 +283,9 @@ function nomeProd(p){return p.cod+' · '+p.nome;}
 var VENDEDORES=[
  {nome:'Ana',meta:6000,vendeu:4350},{nome:'Carlos',meta:6000,vendeu:3980},{nome:'Juliana',meta:6000,vendeu:5120}
 ];
-var cfg={pesos:{salario:1.20,normal:1.00,vale:1.10,fim:0.95,sabado:1.15,domingo:1.05},
+var cfg={ritmo:'padrao',pesos:{salario:1.20,normal:1.00,vale:1.10,fim:0.95,sabado:1.15,domingo:1.05},
  modulos:{numeros:true,estoque:true,vendidos:true,metas:true},whats:'5511992623051',metaMensal:20000};
-try{var c=JSON.parse(localStorage.getItem('inspiredPainelCfg')||'null');if(c){if(c.pesos)cfg.pesos=c.pesos;if(c.modulos)cfg.modulos=c.modulos;if(c.whats)cfg.whats=c.whats;if(c.metaMensal>0)cfg.metaMensal=c.metaMensal;}}catch(e){}
+try{var c=JSON.parse(localStorage.getItem('inspiredPainelCfg')||'null');if(c){if(c.ritmo)cfg.ritmo=c.ritmo;if(c.pesos)cfg.pesos=c.pesos;if(c.modulos)cfg.modulos=c.modulos;if(c.whats)cfg.whats=c.whats;if(c.metaMensal>0)cfg.metaMensal=c.metaMensal;}}catch(e){}
 function salvar(){try{localStorage.setItem('inspiredPainelCfg',JSON.stringify(cfg));}catch(e){}}
 function reais(v){return 'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function mascara(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR');}
@@ -385,9 +384,20 @@ document.querySelectorAll('[data-sair]').forEach(function(b){b.addEventListener(
 document.getElementById('metaMensal').addEventListener('input',function(){cfg.metaMensal=parseDin(this.value);this.value=cfg.metaMensal?mascara(cfg.metaMensal):'';salvar();renderMetas();});
 document.getElementById('btnDetalhesMeta').addEventListener('click',function(){var d=document.getElementById('detalhesMeta'),ab=d.classList.toggle('hidden');this.textContent=ab?'Como foi calculado? ▾':'Como foi calculado? ▴';this.setAttribute('aria-expanded',String(!ab));});
 /* admin */
-var campos={pesoSalario:'salario',pesoNormal:'normal',pesoVale:'vale',pesoFim:'fim',pesoSabado:'sabado',pesoDomingo:'domingo'};
-Object.keys(campos).forEach(function(id){var el=document.getElementById(id);el.value=cfg.pesos[campos[id]];
- el.addEventListener('input',function(){var v=Number(el.value);if(v>=0){cfg.pesos[campos[id]]=v;salvar();}});});
+var RITMOS={padrao:{salario:1.20,normal:1.00,vale:1.10,fim:0.95,sabado:1.15,domingo:1.05},igual:{salario:1.00,normal:1.00,vale:1.00,fim:1.00,sabado:1.00,domingo:1.00},forte:{salario:1.35,normal:1.00,vale:1.10,fim:0.90,sabado:1.20,domingo:1.05}};
+function ritmoAtual(){
+ if(cfg.ritmo&&RITMOS[cfg.ritmo])return cfg.ritmo;
+ for(var k in RITMOS){var r=RITMOS[k],ok=true;for(var c in r){if(Number(cfg.pesos[c])!==r[c]){ok=false;break;}}if(ok)return k;}
+ return 'padrao';
+}
+function marcarRitmo(){var at=ritmoAtual();document.querySelectorAll('.ritmo-btn').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-ritmo')===at);});}
+document.querySelectorAll('.ritmo-btn').forEach(function(b){
+ b.addEventListener('click',function(){
+  var k=b.getAttribute('data-ritmo');cfg.ritmo=k;cfg.pesos=JSON.parse(JSON.stringify(RITMOS[k]));salvar();marcarRitmo();
+  if(typeof renderMetas==='function')renderMetas();
+ });
+});
+marcarRitmo();
 [['modNumeros','numeros'],['modEstoque','estoque'],['modVendidos','vendidos'],['modMetas','metas']].forEach(function(par){var el=document.getElementById(par[0]);el.checked=cfg.modulos[par[1]];
  el.addEventListener('change',function(){cfg.modulos[par[1]]=el.checked;salvar();});});
 var wEl=document.getElementById('whatsLoja');wEl.value=cfg.whats;
