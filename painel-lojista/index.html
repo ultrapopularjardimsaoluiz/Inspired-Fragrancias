@@ -118,6 +118,48 @@ body{padding-bottom:110px}
 .vini-chat form button#viniMic.ouvindo{background:#c0392b;animation:micPulso 1s ease-in-out infinite}
 @keyframes micPulso{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 @media (prefers-reduced-motion:reduce){.vini-flut .vini-selo i{animation:none}}
+
+/* ===== botões glossy 3D (navy/dourado, padrão visual da marca) ===== */
+.g3d{border-radius:999px!important;transition:transform .08s ease,box-shadow .08s ease,filter .15s ease}
+.g3d-n{background:linear-gradient(180deg,#3b5382 0%,#1b2c50 45%,#0a1120 100%)!important;color:#f4ecd9!important;border:1px solid #05080f!important;text-shadow:0 1px 2px rgba(0,0,0,.5);box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -3px 6px rgba(0,0,0,.45),0 6px 0 #04060c,0 14px 26px rgba(10,17,32,.35)}
+.g3d-n:hover{filter:brightness(1.08)}
+.g3d-n:active{transform:translateY(5px);box-shadow:inset 0 2px 3px rgba(255,255,255,.25),0 1px 0 #04060c,0 6px 14px rgba(10,17,32,.3)}
+.g3d-g{background:linear-gradient(180deg,#f3dfa0 0%,#dcbb55 45%,#c9a227 60%,#a8841c 100%)!important;color:#231a00!important;border:1px solid #a8841c!important;text-shadow:0 1px 1px rgba(255,255,255,.5);box-shadow:inset 0 2px 3px rgba(255,255,255,.7),inset 0 -3px 6px rgba(120,90,0,.35),0 6px 0 #7a5f10,0 14px 26px rgba(201,162,39,.35)}
+.g3d-g:hover{filter:brightness(1.05)}
+.g3d-g:active{transform:translateY(5px);box-shadow:inset 0 2px 3px rgba(255,255,255,.55),0 1px 0 #7a5f10,0 6px 14px rgba(201,162,39,.3)}
+.g3d-c{background:linear-gradient(180deg,#ffffff 0%,#f1ead2 100%)!important;color:var(--navy)!important;border:2px solid var(--gold)!important;box-shadow:inset 0 2px 3px rgba(255,255,255,.9),0 4px 0 #d8c690,0 10px 20px rgba(10,17,32,.14)}
+.g3d-c:active{transform:translateY(3px);box-shadow:inset 0 2px 3px rgba(255,255,255,.9),0 1px 0 #d8c690,0 5px 12px rgba(10,17,32,.12)}
+/* seletor de perfis e entrada no mesmo relevo */
+.troca button{border-radius:999px;box-shadow:inset 0 2px 3px rgba(255,255,255,.9),0 4px 0 #d8c690,0 8px 16px rgba(10,17,32,.12);transition:transform .08s ease,box-shadow .08s ease}
+.troca button:active{transform:translateY(3px);box-shadow:inset 0 2px 3px rgba(255,255,255,.9),0 1px 0 #d8c690}
+.troca button.ativo{background:linear-gradient(180deg,#3b5382 0%,#1b2c50 45%,#0a1120 100%);box-shadow:inset 0 2px 3px rgba(255,255,255,.3),0 5px 0 #04060c,0 10px 20px rgba(10,17,32,.3)}
+.troca a.home{border-radius:999px;background:linear-gradient(180deg,#3b5382 0%,#1b2c50 45%,#0a1120 100%);box-shadow:inset 0 2px 3px rgba(255,255,255,.3),0 5px 0 #04060c,0 10px 20px rgba(10,17,32,.28)}
+.perfil-btn{box-shadow:inset 0 2px 3px rgba(255,255,255,.9),0 5px 0 #e5e0d0,0 12px 22px rgba(10,17,32,.10);transition:transform .08s ease,box-shadow .08s ease}
+.perfil-btn:active{transform:translateY(4px);box-shadow:inset 0 2px 3px rgba(255,255,255,.9),0 1px 0 #e5e0d0,0 6px 14px rgba(10,17,32,.10)}
+.acc-head{background:linear-gradient(180deg,#ffffff 0%,#faf5e6 100%);box-shadow:inset 0 2px 3px rgba(255,255,255,.95),inset 0 -2px 4px rgba(201,162,39,.12)}
+.ritmo-btn{border-radius:18px;box-shadow:inset 0 2px 3px rgba(255,255,255,.9),0 4px 0 #e5e0d0,0 8px 16px rgba(10,17,32,.08);transition:transform .08s ease,box-shadow .08s ease}
+.ritmo-btn:active{transform:translateY(3px);box-shadow:inset 0 2px 3px rgba(255,255,255,.9),0 1px 0 #e5e0d0}
+#btnPixLojI,#btnCopiarPixI,[data-pausar],[data-reativar]{border-radius:999px!important;box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -3px 6px rgba(0,0,0,.18),0 5px 0 rgba(35,26,0,.35),0 10px 20px rgba(10,17,32,.18)}
+.vini-chat form button{border-radius:999px;box-shadow:inset 0 2px 3px rgba(255,255,255,.25),0 4px 0 #04060c,0 8px 16px rgba(10,17,32,.25)}
+.vini-chat .vc-chips button{box-shadow:0 3px 0 #d8c690,0 6px 12px rgba(10,17,32,.10)}
+.vini-chat .vc-chips button:active{transform:translateY(2px);box-shadow:0 1px 0 #d8c690}
+
+/* ===== quadro de pedidos (modelo das grandes plataformas de delivery) ===== */
+.ped-board{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+.ped-col{flex:0 0 232px;scroll-snap-align:start;background:#faf6ea;border:2px solid #eee3bd;border-radius:16px;padding:10px}
+.ped-col h3{font-size:.92rem;color:var(--navy);display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.ped-col h3 .qtd{background:var(--navy);color:#f4ecd9;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:900}
+.ped-card{background:#fff;border-radius:14px;padding:11px;margin-bottom:9px;box-shadow:0 5px 14px rgba(10,17,32,.10);border:2px solid #f0ebdb}
+.ped-card:last-child{margin-bottom:2px}
+.ped-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ped-num{font-weight:900;color:var(--navy)}
+.ped-tempo{font-size:.7rem;font-weight:800;color:var(--warn);background:#fdf0d3;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.ped-cli{font-weight:800;margin-top:4px;color:var(--txt)}
+.ped-itens{color:var(--mut);font-size:.86rem;line-height:1.45;margin:3px 0 5px}
+.ped-val{font-weight:900;color:var(--navy);font-size:1.02rem}
+.ped-btn{width:100%;margin-top:9px;padding:12px 10px;font-size:.92rem;font-weight:800;cursor:pointer;font-family:inherit}
+.ped-ok{text-align:center;font-weight:900;color:var(--ok);background:#e2f4e9;border-radius:999px;padding:8px;margin-top:9px;font-size:.88rem}
+.ped-vazio{color:var(--mut);font-size:.84rem;font-weight:600;text-align:center;padding:11px 4px}
 </style>
 </head>
 <body>
@@ -150,7 +192,7 @@ body{padding-bottom:110px}
 
   <!-- VENDEDOR -->
   <section id="telaVendedor" class="hidden">
-    <div class="topo"><span class="quem">🛍️ Ana — Vendedora</span><button class="btn claro" data-sair>Sair</button></div>
+    <div class="topo"><span class="quem">🛍️ Ana — Vendedora</span><button class="btn g3d g3d-c" data-sair>Sair</button></div>
     <div class="resumo">
       <div class="rotulo">Minha meta do mês</div>
       <div class="grande">R$ 6.000</div>
@@ -171,7 +213,7 @@ body{padding-bottom:110px}
 
   <!-- LOJISTA -->
   <section id="telaLojista" class="hidden">
-    <div class="topo"><span class="quem">🏪 Luis — Lojista · Inspired</span><button class="btn claro" data-sair>Sair</button></div>
+    <div class="topo"><span class="quem">🏪 Luis — Lojista · Inspired</span><button class="btn g3d g3d-c" data-sair>Sair</button></div>
 
     <!-- RESUMO: só o essencial, sempre visível -->
     <div class="resumo" id="resumoLojista">
@@ -186,6 +228,15 @@ body{padding-bottom:110px}
 
     <!-- LEMBRETE DE MENSALIDADE (cai no painel do lojista) -->
     <div class="card" id="lembreteMensalidade" style="border:2px solid #b98a1c;background:#fffaf0;margin-top:14px"></div>
+
+    <!-- PEDIDOS: quadro Novo -> Separando -> Concluído -->
+    <div class="acc mod-pedidos">
+      <button class="acc-head" aria-expanded="false">📦 Pedidos <span class="chev">▾</span></button>
+      <div class="acc-body hidden">
+        <p class="nota" style="margin:0 0 8px">Pedido que o Vini fecha no WhatsApp cai aqui: <b>🆕 Novo → 📦 Separando → ✅ Concluído</b>. Quem separa toca no botão do pedido pra avançar o status. Demonstração com pedidos de exemplo.</p>
+        <div class="ped-board" id="pedBoardI"></div>
+      </div>
+    </div>
 
     <!-- SEÇÕES EM BOTÕES: fechadas, abre uma por vez -->
     <div class="acc mod-estoque">
@@ -245,7 +296,7 @@ body{padding-bottom:110px}
 
   <!-- ADMIN -->
   <section id="telaAdmin" class="hidden">
-    <div class="topo"><span class="quem">🛠️ Administrador</span><button class="btn claro" data-sair>Sair</button></div>
+    <div class="topo"><span class="quem">🛠️ Administrador</span><button class="btn g3d g3d-c" data-sair>Sair</button></div>
 
     <div class="acc">
       <button class="acc-head" aria-expanded="false">📈 Ritmo das vendas do mês <span class="chev">▾</span></button>
@@ -275,7 +326,7 @@ body{padding-bottom:110px}
         <div id="formRecargaInspired" class="hidden" style="margin-top:8px">
           <label class="campo">Valor da recarga (R$) — demonstração, não cobra nada
             <input id="valorRecargaInspired" type="number" inputmode="decimal" min="1" placeholder="Ex.: 200"></label>
-          <button class="btn" id="btnSimularRecargaInspired" type="button">Simular recarga</button>
+          <button class="btn g3d g3d-n" id="btnSimularRecargaInspired" type="button">Simular recarga</button>
           <p class="nota">Na versão real, este botão leva pra recarga oficial. Aqui é só demonstração.</p>
         </div>
         <p class="nota">Crédito de Meta + IA fica centralizado na conta do administrador — o lojista não vê este card.</p>
@@ -366,6 +417,58 @@ function renderEstoque(){
  document.getElementById('maisVendidos').innerHTML=top.length?top.map(function(p){var mx=top[0].vendidosHoje;
   return '<div class="barra-linha"><div class="cab"><b>'+nomeProd(p)+'</b><span>'+p.vendidosHoje+' un · '+reais(p.vendidosHoje*p.preco)+'</span></div><div class="trilho"><div class="preench" style="width:'+Math.max(4,Math.round(p.vendidosHoje/mx*100))+'%"></div></div></div>';}).join(''):'<p class="nota">Ainda sem vendas hoje. O Vini está atendendo.</p>';
 }
+/* ===== quadro de pedidos (demonstração) =====
+   Modelo das grandes plataformas de delivery: card anda pelas colunas
+   Novo -> Separando -> Concluído com um toque. Na loja real, cada venda
+   fechada pelo Vini no WhatsApp cria o card aqui. */
+var PEDIDOS_I=[
+ {id:312,cliente:'Joana',itens:'KIT · Kit presente (perfume + caixa) ×1',valor:180,status:'concluido',desde:Date.now()-48*60000},
+ {id:314,cliente:'Rafael',itens:'N10 · Le Male ×1',valor:120,status:'separando',desde:Date.now()-11*60000},
+ {id:315,cliente:'Camila',itens:'N21 · Scandal ×1 · Body splash 200 ml ×1',valor:179.90,status:'novo',desde:Date.now()-3*60000}
+];
+var PED_COLS_I=[
+ {st:'novo',titulo:'🆕 Novo',btn:'📦 Começar separação',cls:'g3d-n'},
+ {st:'separando',titulo:'📦 Separando',btn:'✅ Marcar concluído',cls:'g3d-g'},
+ {st:'concluido',titulo:'✅ Concluído',btn:null,cls:''}
+];
+function pedHoraI(ts){var d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function pedTempoI(ts){var m=Math.max(0,Math.floor((Date.now()-ts)/60000));
+ if(m<1)return 'agora mesmo'; if(m<60)return 'há '+m+' min';
+ return 'há '+Math.floor(m/60)+'h'+String(m%60).padStart(2,'0');}
+function renderPedidosI(){
+ var board=document.getElementById('pedBoardI'); if(!board)return;
+ board.innerHTML=PED_COLS_I.map(function(col){
+  var itens=PEDIDOS_I.filter(function(p){return p.status===col.st;});
+  var cards=itens.length?itens.map(function(p){
+   var acao=col.btn?'<button type="button" class="ped-btn g3d '+col.cls+'" data-ped-i="'+p.id+'">'+col.btn+'</button>':'<div class="ped-ok">✅ Concluído</div>';
+   return '<div class="ped-card"><div class="ped-top"><span class="ped-num">#'+p.id+'</span>'+
+    '<span class="ped-tempo" data-desde-i="'+p.desde+'">⏱ '+pedTempoI(p.desde)+'</span></div>'+
+    '<div class="ped-cli">'+p.cliente+' · '+pedHoraI(p.desde)+'</div>'+
+    '<div class="ped-itens">'+p.itens+'</div><div class="ped-val">'+reais(p.valor)+'</div>'+acao+'</div>';
+  }).join(''):'<div class="ped-vazio">Nenhum pedido aqui</div>';
+  return '<div class="ped-col"><h3>'+col.titulo+'<span class="qtd">'+itens.length+'</span></h3>'+cards+'</div>';
+ }).join('');
+}
+var pedBoardElI=document.getElementById('pedBoardI');
+if(pedBoardElI)pedBoardElI.addEventListener('click',function(e){
+ var b=e.target.closest('[data-ped-i]'); if(!b)return;
+ var p=PEDIDOS_I.filter(function(x){return x.id===Number(b.getAttribute('data-ped-i'));})[0]; if(!p)return;
+ if(p.status==='novo')p.status='separando';
+ else if(p.status==='separando'){p.status='concluido';celebrarViniI();}
+ renderPedidosI();
+});
+function celebrarViniI(){
+ var selo=document.querySelector('.vini-flut .vini-selo'); if(!selo)return;
+ var antes=selo.innerHTML;
+ selo.innerHTML='<i></i>Vini · pedido concluído! 🎉';
+ setTimeout(function(){selo.innerHTML=antes;},4500);
+}
+setInterval(function(){
+ document.querySelectorAll('.ped-tempo[data-desde-i]').forEach(function(el){
+  el.textContent='⏱ '+pedTempoI(Number(el.getAttribute('data-desde-i')));
+ });
+},30000);
+renderPedidosI();
 function renderVendedores(){
  document.getElementById('vendedoresLista').innerHTML=VENDEDORES.map(function(v){var pct=Math.min(100,Math.round(v.vendeu/v.meta*100));
   return '<div class="vend"><div class="cab" style="display:flex;justify-content:space-between"><b>'+v.nome+'</b><span>'+reais(v.vendeu)+' de '+reais(v.meta)+' · '+pct+'%</span></div><div class="trilho"><div class="preench" style="width:'+pct+'%"></div></div><p class="nota">Faltam '+reais(v.meta-v.vendeu)+'</p></div>';}).join('');
@@ -580,7 +683,7 @@ function renderLembreteInspired(){
  }
  box.innerHTML+='<button class="btn" id="btnPixLojI" type="button" style="background:#009ee3;color:#fff;width:100%;margin-top:10px">💠 Pagar via Mercado Pago Pix</button>'+
  '<p class="nota" id="pagAvisoI" style="display:none;color:#0b7a45;font-weight:800"></p><div id="pagPixAreaI"></div>'+
- '<a class="btn" target="_blank" rel="noopener" href="'+whats+'" style="display:block;text-align:center;background:#25d366;color:#fff;text-decoration:none;margin-top:8px">💬 Falar com o Luis</a>';
+ '<a class="btn" target="_blank" rel="noopener" href="'+whats+'" style="display:block;text-align:center;background:#25d366;color:#fff;text-decoration:none;margin-top:8px;border-radius:999px;box-shadow:0 5px 0 #128c4a,0 10px 20px rgba(10,17,32,.18)">💬 Falar com o Luis</a>';
  box.innerHTML+='<div style="margin-top:12px;border-top:1px dashed #d8c690;padding-top:10px">'+
  '<p class="nota" style="margin:0 0 6px"><b>Dados da cobrança (demonstração)</b> — é assim que o lojista paga no Mercado Pago:</p>'+
  '<label class="campo">Quem paga?<select id="tipoPagadorI" style="width:100%;margin-top:5px;padding:10px;border:1.5px solid #ddd5ba;border-radius:10px;font:inherit"><option value="pf">Pessoa física (CPF)</option><option value="pj">Empresa (CNPJ)</option></select></label>'+
