@@ -2046,16 +2046,25 @@ renderKit();
   codigosNaPergunta(perguntaNorm).forEach(add);
   return out;
  }
- function ultimoCodigoConversa(){ /* ultimo perfume vendavel citado pelo Vini nas bolhas visiveis do chat */
+ /* Codigo do perfume de onde o cliente VOLTOU (?vini=COD): o receptor
+    registra aqui e carimba na bolha (data-codigo). Causa raiz do furo
+    de 26/12: o fechamento dependia SO de varrer o TEXTO das bolhas —
+    e nenhum caminho que rodava (atalho de pagamento / anexarAcoesChat)
+    consultava essa varredura pra confirmacao sem codigo. Agora o
+    codigo do retorno fica registrado de forma explicita. */
+ var codigoRetornoVini=null;
+ function ultimoCodigoConversa(){ /* ultimo perfume vendavel da conversa: carimbo data-codigo primeiro, texto das bolhas depois, retorno ?vini= por ultimo */
   var bolhas=chatMsgs.querySelectorAll('.msg.vini');
   for(var i=bolhas.length-1;i>=0;i--){
    var b=bolhas[i];
    if(b.classList.contains('digitando')) continue;
+   var carimbo=(b.getAttribute?b.getAttribute('data-codigo'):null);
+   if(carimbo&&SLUGS_SITE[carimbo]) return carimbo;
    if(b.querySelector('button,form,input,textarea')) continue; /* pula blocos de acao e formularios de compra */
    var cods=codigosNoTexto(b.textContent||'');
    if(cods.length) return cods[0];
   }
-  return null;
+  return codigoRetornoVini;
  }
  function botoesCompraHTML(cods){
   return cods.map(function(c){
@@ -2115,6 +2124,16 @@ renderKit();
   var ctxPresente=/presente|presentear|aniversario|namorad|esposa|marido|noiv/.test(perguntaNorm)||/presente/i.test(texto);
   var querPagar=/pagar|pagamento|pix|entrada|fechar|quero/.test(perguntaNorm);
   var cods=codigosParaCompra(texto,perguntaNorm);
+  /* Fallback do fechamento: a resposta do Vini ANUNCIA o botao
+     ("comprar pelo site", "botao", "finalizar a compra") mas nao
+     cita codigo nenhum, e a pergunta tambem nao — o botao nasce do
+     ultimo perfume da conversa (ex.: o do retorno ?vini=COD, que
+     fica registrado/carimbado). Sem ultimo codigo, nao anexa nada.
+     Fora do contexto do exclusivo (la os botoes sao os da entrada). */
+  if(!cods.length && !ctxExc && /comprar pelo site|bot[aã]o|finalizar a compra|fechar a compra/i.test(texto)){
+   var ultAnexo=ultimoCodigoConversa();
+   if(ultAnexo) cods=[ultAnexo];
+  }
   /* Perfumes a mostrar no bloco: os vendaveis primeiro (Ver +
      Comprar), na ordem de codigosParaCompra; depois qualquer outro
      perfume do catalogo citado na resposta (so o Ver). Max. 3. */
@@ -2142,6 +2161,21 @@ renderKit();
   var bf=d.querySelector('[data-finalizar]');
   if(bf) bf.addEventListener('click',function(){ finalizarAtendimento(bf,texto); });
  }
+ /* Confirmacao de compra SEM codigo nem nome ("quero este mesmo",
+    "e esse", "vou levar", "pode fechar"): so casa frase CURTA, sem
+    pergunta e sem vocabulario de consultoria — "quero um perfume
+    doce/marcante" NAO e confirmacao e segue pra IA normalmente. */
+ function ehConfirmacaoCompra(p){
+  if(!p) return false;
+  p=String(p).trim();
+  if(p.length>60||/[?]/.test(p)) return false;
+  if(/\b(perfumes?|cheiro|indic\w*|recomend\w*|sugest\w*|presente|preco|quanto|entrega|frete|doce|fresco|marcante|suave|saber|vende|disponivel|estoque|tamanho)\b/.test(p)) return false;
+  var DEM=/\b(este|esta|esse|essa|isso|ele|ela|mesmo|mesma)\b/;
+  var INT=/\b(quero|vou|pode|fecha|fechar|fechado|leva|levar|sim|e|eh|ok|beleza)\b/;
+  if(DEM.test(p)&&INT.test(p)) return true;
+  if(/^(quero sim|sim,? quero|pode fechar|pode ser|fechado|vou levar|esse mesmo|essa mesma|este mesmo)[.!]*$/.test(p)) return true;
+  return false;
+ }
  function responderChat(pergunta){
   chatBolha(pergunta,'cliente');
   var codCompra=(pergunta.toUpperCase().match(/\b(N100|N101|N102|N103|N104|N105|N106|N107|N108|N01|N02|N03|N04|N05|N06|N07|N08|N09|N10|N11|N12|N13|N14|N15|N16|N17|N18|N19|N20|N21|N22|N23|N24|N25|N26|N27|N28|N29|N30|N31|N32|N33|N34|N35|N36|N37|N38|N39|N40|N41|N42|N43|N44|N45|N46|N47|N48|N49|N50|N51|N52|N53|N54|N55|N56|N57|N58|N59|N60|N61|N62|N63|N64|N65|N66|N67|N68|N69|N70|N71|N72|N73|N74|N75|N76|N77|N78|N79|N80|N81|N82|N83|N84|N85|N86|N87|N88|N89|N90|N91|N92|N93|N94|N95|N96|N97|N98|N99|BS)\b/)||[])[1];
@@ -2154,6 +2188,14 @@ renderKit();
   if(/botao|pagar|pagamento|pix|finalizar|fechar|comprar/.test(p) && !/exclusiv/.test(p) && !codigosNaPergunta(p).length && window.viniComprarSite){
    var ultCod=ultimoCodigoConversa();
    if(ultCod){ window.viniComprarSite(ultCod); return; }
+  }
+  /* Confirmacao sem codigo/nome ("quero este mesmo", "e esse",
+     "vou levar"): fecha pelo ultimo perfume da conversa — e o caso
+     de quem voltou da pagina do perfume pelo ?vini=COD. Sem ultimo
+     codigo, segue o fluxo normal (IA). */
+  if(ehConfirmacaoCompra(p) && window.viniComprarSite){
+   var ultConf=ultimoCodigoConversa();
+   if(ultConf){ window.viniComprarSite(ultConf); return; }
   }
   var consulta=/preco|quanto|parecido|gosto|gosta|usou|uso|indica|recomenda|doce|fresco|marcante|suave|noite|festa|trabalho|presente|entrega|frete/.test(p);
   var est=document.createElement('div'); est.className='estado';
@@ -2258,8 +2300,10 @@ renderKit();
    qv=String(qv).toUpperCase();
    if(SLUGS_SITE[qv]){
     abrirChat();
+    codigoRetornoVini=qv;
     var infoV=infoCatalogo(qv);
-    chatBolha('Voltou! 😊 Você estava vendo o '+qv+' · '+infoV.nome+(infoV.precoTxt?' ('+infoV.precoTxt+')':'')+'. Quer fechar ele ou ver outra opção? Me conta aqui que eu te ajudo 👇','vini');
+    var bolhaV=chatBolha('Voltou! 😊 Você estava vendo o '+qv+' · '+infoV.nome+(infoV.precoTxt?' ('+infoV.precoTxt+')':'')+'. Quer fechar ele ou ver outra opção? Me conta aqui que eu te ajudo 👇','vini');
+    if(bolhaV&&bolhaV.setAttribute) bolhaV.setAttribute('data-codigo',qv);
    }
   }
  }catch(e){}
