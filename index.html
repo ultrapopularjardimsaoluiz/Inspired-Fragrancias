@@ -364,10 +364,11 @@
 <style>
 /* ===== Vini na Inspired (26/12/2026): flutuante no canto + mini-chat consultor de perfumes ===== */
 .vini-flutuante{position:fixed;right:10px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;touch-action:manipulation}
-.vini-flutuante img{height:104px;width:auto;display:block;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(10,30,80,.35));animation:viniFlutua 3s ease-in-out infinite;transition:height .25s}
-.vini-flutuante .vini-balao{position:relative;background:#fff;color:#0B2D68;font-size:.8rem;font-weight:700;line-height:1.3;padding:8px 11px;border:2px solid #BFE0FF;border-radius:16px;box-shadow:0 6px 18px rgba(10,30,80,.22);max-width:170px;pointer-events:none}
+.vini-flutuante img{height:128px;width:auto;display:block;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(10,30,80,.35));animation:viniFlutua 3s ease-in-out infinite;transition:height .25s}
+.vini-flutuante .vini-balao{position:relative;background:#fff;color:#0B2D68;font-size:.8rem;font-weight:700;line-height:1.3;padding:8px 11px;border:2px solid #BFE0FF;border-radius:16px;box-shadow:0 6px 18px rgba(10,30,80,.22);max-width:180px;pointer-events:none}
 .vini-flutuante .vini-balao::before{content:"";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);border:5px solid transparent;border-top-color:#BFE0FF;border-bottom:0}
-.vini-flutuante.pequeno img{height:64px}
+.vini-flutuante.pequeno img{height:80px}
+@media (min-width:761px){.vini-flutuante img{height:150px}.vini-flutuante .vini-balao{max-width:190px;font-size:.85rem}.vini-flutuante.pequeno img{height:96px}}
 .vini-flutuante.pequeno .vini-balao{font-size:.72rem;padding:6px 9px;max-width:140px}
 .vini-flutuante.com-chat{display:none}
 @keyframes viniFlutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
