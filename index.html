@@ -431,6 +431,8 @@
 .vchat-msgs .msg .ped-btn{display:block;width:100%;box-sizing:border-box;margin-top:9px;padding:12px;border:0;border-radius:999px;background:linear-gradient(180deg,#33A1FF,#007BFF 55%,#0B2D68);color:#fff;font-weight:800;font-size:.92rem;cursor:pointer;font-family:inherit;box-shadow:0 4px 0 #082452}
 .vchat-msgs .msg .ped-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #082452}
 .vchat-msgs .msg .ped-btn.secundario{background:#fff;color:#007BFF;border:1.5px solid #007BFF;box-shadow:none}
+.vchat-msgs .msg a.ped-btn{text-decoration:none;text-align:center}
+.vchat-msgs .msg .ped-btn.ped-ver{padding:8px 12px;font-size:.84rem;font-weight:700}
 .vchat-msgs .msg .ped-status{margin-top:10px;border-top:1px dashed #BFE0FF;padding-top:8px}
 .vchat-msgs .msg .ped-status div{font-size:.88rem;padding:3px 0;color:#486581}
 .vchat-msgs .msg .ped-status div.feito{color:#12263a;font-weight:700}
@@ -1846,6 +1848,8 @@ renderKit();
    - codigo citado na RESPOSTA do Vini (recomendacao, resumo, comparacao);
    - NOME do perfume citado na PERGUNTA do cliente (nome -> codigo);
    - codigo digitado pelo proprio cliente na pergunta.
+   - contexto de PRESENTE (pergunta ou resposta): botoes do
+     vale-presente (VALE120/VALE180) junto das saidas de presente.
    Os botoes chamam o fluxo que ja existe (window.viniComprarSite) e o
    envio do resumo vai pra api-pedidos (POST /api/resumo). */
  var API_RESUMO='https://meu-funcionario-virtual-api-pedidos.vercel.app';
@@ -1866,6 +1870,24 @@ renderKit();
   [/\byara\b/,'N102'],[/\bfantasy\b/,'N20'],[/\bscandal\b/,'N21'],
   [/\ble male\b/,'N10'],[/\bmy\s?self\b/,'N108']
  ];
+ /* ===== "Ver o perfume": pagina individual de cada perfume =====
+    Mapa codigo -> slug gerado dos dados REAIS do site (listas
+    FEM/MASC/UNI + slugify + desambiguacao por codigo, a mesma regra
+    do index.html) e conferido pasta por pasta no repo em 26/12/2026:
+    os 108 slugs existem como pagina. Vale pra QUALQUER perfume do
+    catalogo que o Vini citar; o botao de COMPRA so existe pros 12
+    vendaveis. O link abre em nova guia: o chat fica aberto aqui e o
+    cliente volta pra conversa sozinho. */
+ var SLUGS_SITE={N01:"good-girl",N02:"ange-ou-demon",N03:"the-one",N04:"lady-million",N05:"chloe-signature",N06:"light-blue",N07:"idole",N08:"chanel-n-5",N09:"amor-amor",N11:"midnight-fantasy",N12:"flower-by-kenzo",N13:"gabriela-sabatini",N14:"angel",N15:"j-adore",N16:"olympea",N17:"212-vip-rose",N18:"candy",N19:"la-vie-est-belle",N20:"fantasy",N21:"scandal",N22:"coco-mademoiselle",N23:"l-interdit",N24:"aura-mugler",N53:"212-sexy-woman",N58:"rouge-royal",N59:"hypnose",N60:"miss-dior-cherie",N61:"marina-de-bourbon",N62:"amarige",N63:"libre",N64:"la-nuit-tresor",N65:"si",N71:"code-femme",N72:"euphoria",N73:"my-way",N74:"212-nyc-feminino",N77:"white-patchouli",N78:"eternity",N82:"angel-elixir",N83:"burberry-her",N87:"scandal-le-parfum",N92:"valaya",N93:"poppy-barley",N94:"la-belle-jean-paul",N97:"le-male-feminino",N98:"burberry-her-elixir",N101:"english-pear-freesia",N102:"yara-lattafa",N103:"yara-elixir-lattafa",N107:"delina",N10:"le-male",N25:"creed-aventus",N26:"stronger-with-you",N27:"ferrari-black",N28:"acqua-di-gio",N29:"one-million",N30:"212-men-nyc",N31:"explorer",N32:"invictus",N33:"phantom",N34:"versace-eros",N35:"versace-eros-flame",N36:"versace-pour-homme",N37:"bleu-de-chanel",N38:"bvlgari-man",N39:"sauvage",N40:"scandal-pour-homme",N41:"azzaro-wanted",N43:"the-one-for-men",N44:"fierce",N45:"ultra-male",N46:"212-vip-men",N47:"allure-homme-sport",N48:"boss-bottled",N49:"bad-boy",N50:"animale-for-men",N51:"polo-blue",N52:"armani-code",N54:"fuel-for-life",N55:"armani-code-absolu",N56:"212-vip-black",N57:"bvlgari-man-in-black",N66:"fahrenheit",N67:"lacoste-blanc",N68:"d-g-pour-homme",N69:"hacivat",N70:"spicebomb",N79:"terre-d-hermes",N80:"armani-code-profumo",N81:"individuel",N85:"light-blue-pour-homme",N86:"le-male-elixir",N88:"ani",N89:"layton",N91:"asad",N95:"althair",N96:"ch-men",N100:"asad-bourbon",N104:"allure-homme-edition-blanche",N106:"le-male-le-parfum",N108:"my-self",N42:"ck-one",N75:"tobacco-vanille",N76:"neroli-portofino",N84:"ck-be",N90:"baccarat-rouge-540",N99:"sospiro-vibrato",N105:"erba-pura"};
+ var NOMES_SITE={N01:"Good Girl",N02:"Ange ou Démon",N03:"The One",N04:"Lady Million",N05:"Chloé Signature",N06:"Light Blue",N07:"Idôle",N08:"Chanel Nº5",N09:"Amor Amor",N11:"Midnight Fantasy",N12:"Flower by Kenzo",N13:"Gabriela Sabatini",N14:"Angel",N15:"J’Adore",N16:"Olympéa",N17:"212 VIP Rosé",N18:"Candy",N19:"La Vie Est Belle",N20:"Fantasy",N21:"Scandal",N22:"Coco Mademoiselle",N23:"L’Interdit",N24:"Aura Mugler",N53:"212 Sexy Woman",N58:"Rouge Royal",N59:"Hypnôse",N60:"Miss Dior Chérie",N61:"Marina de Bourbon",N62:"Amarige",N63:"Libre",N64:"La Nuit Trésor",N65:"Sí",N71:"Code Femme",N72:"Euphoria",N73:"My Way",N74:"212 NYC Feminino",N77:"White Patchouli",N78:"Eternity",N82:"Angel Elixir",N83:"Burberry Her",N87:"Scandal Le Parfum",N92:"Valaya",N93:"Poppy & Barley",N94:"La Belle Jean Paul",N97:"Le Male Feminino",N98:"Burberry Her Elixir",N101:"English Pear & Freesia",N102:"Yara Lattafa",N103:"Yara Elixir Lattafa",N107:"Delina",N10:"Le Male",N25:"Creed Aventus",N26:"Stronger With You",N27:"Ferrari Black",N28:"Acqua di Giò",N29:"One Million",N30:"212 Men NYC",N31:"Explorer",N32:"Invictus",N33:"Phantom",N34:"Versace Eros",N35:"Versace Eros Flame",N36:"Versace Pour Homme",N37:"Bleu de Chanel",N38:"Bvlgari Man",N39:"Sauvage",N40:"Scandal Pour Homme",N41:"Azzaro Wanted",N43:"The One for Men",N44:"Fierce",N45:"Ultra Male",N46:"212 VIP Men",N47:"Allure Homme Sport",N48:"Boss Bottled",N49:"Bad Boy",N50:"Animale for Men",N51:"Polo Blue",N52:"Armani Code",N54:"Fuel For Life",N55:"Armani Code Absolu",N56:"212 VIP Black",N57:"Bvlgari Man in Black",N66:"Fahrenheit",N67:"Lacoste Blanc",N68:"D&G Pour Homme",N69:"Hacivat",N70:"Spicebomb",N79:"Terre d’Hermès",N80:"Armani Code Profumo",N81:"Individuel",N85:"Light Blue Pour Homme",N86:"Le Male Elixir",N88:"Ani",N89:"Layton",N91:"Asad",N95:"Althaïr",N96:"CH Men",N100:"Asad Bourbon",N104:"Allure Homme Edition Blanche",N106:"Le Male Le Parfum",N108:"My Self",N42:"CK One",N75:"Tobacco Vanille",N76:"Neroli Portofino",N84:"CK Be",N90:"Baccarat Rouge 540",N99:"Sospiro Vibrato",N105:"Erba Pura"};
+ function codigosCitados(texto){ /* qualquer codigo do catalogo (108) citado num texto: unicos, na ordem, max 3 */
+  var out=[],vistos={},m,re=/\bN\d{1,3}\b/g;
+  while((m=re.exec(String(texto||'')))&&out.length<3){ if(SLUGS_SITE[m[0]]&&!vistos[m[0]]){ vistos[m[0]]=1; out.push(m[0]); } }
+  return out;
+ }
+ function botaoVerHTML(cod){ /* secundario e menor que o de compra: curiosidade (Ver) -> acao (Comprar) */
+  return '<a class="ped-btn secundario ped-ver" href="https://inspiredfragrancias.com.br/'+SLUGS_SITE[cod]+'/" target="_blank" rel="noopener">👀 Ver o perfume — '+cod+' · '+(NOMES_SITE[cod]||cod)+'</a>';
+ }
  function infoCatalogo(cod){
   var cat=window.VINI_CATALOGO_SITE||{};
   var nome=(cat.nomes&&cat.nomes[cod])||NOMES_MIN[cod]||cod;
@@ -1929,6 +1951,21 @@ renderKit();
    b.addEventListener('click',function(){ if(window.viniComprarSite) window.viniComprarSite(b.getAttribute('data-exc')); });
   });
  }
+ /* Vale-presente (modo presente): botoes chamam o MESMO fluxo de
+    compra (window.viniComprarSite) com os codigos VALE120/VALE180 do
+    catalogo do servidor. O codigo do vale e o numero do pedido pago;
+    o resgate e manual com a loja (sem sistema de saldo). Os rotulos
+    usam a forma "ele(a)" — o presente pode ser pra mulher ou homem,
+    e isso fica explicito pro cliente (pedido do Luis, 26/12). */
+ function botoesValeHTML(primeiroSecundario){
+  return '<button type="button" class="ped-btn'+(primeiroSecundario?' secundario':'')+'" data-vale="VALE120">🎁 Vale-presente — R$ 120 · ele(a) escolhe qualquer clássico</button>'+
+         '<button type="button" class="ped-btn secundario" data-vale="VALE180">🎁 Vale-presente — R$ 180 · ele(a) escolhe: exclusivo 50 ml ou kit</button>';
+ }
+ function ligarBotoesVale(box){
+  box.querySelectorAll('[data-vale]').forEach(function(b){
+   b.addEventListener('click',function(){ if(window.viniComprarSite) window.viniComprarSite(b.getAttribute('data-vale')); });
+  });
+ }
  function finalizarAtendimento(btn,textoResposta){
   var i=textoResposta.search(/resumo pro lojista/i);
   var trecho=(i>=0?textoResposta.slice(i):textoResposta).slice(0,2000);
@@ -1944,19 +1981,37 @@ renderKit();
  function anexarAcoesChat(texto,perguntaNorm){
   var temResumo=/resumo pro lojista/i.test(texto);
   var ctxExc=/exclusiv/.test(perguntaNorm)||/exclusiv/i.test(texto);
+  /* Contexto de PRESENTE (sinais simples, pergunta normalizada ou
+     resposta): presente, presentear, aniversario, namorada(o),
+     esposa, marido, noiva(o) — ou a propria resposta do Vini
+     falando de presente. Com presente, entram os botoes do
+     vale-presente junto das saidas. */
+  var ctxPresente=/presente|presentear|aniversario|namorad|esposa|marido|noiv/.test(perguntaNorm)||/presente/i.test(texto);
   var querPagar=/pagar|pagamento|pix|entrada|fechar|quero/.test(perguntaNorm);
   var cods=codigosParaCompra(texto,perguntaNorm);
-  if(!temResumo && !(ctxExc && querPagar) && !cods.length) return;
+  /* Perfumes a mostrar no bloco: os vendaveis primeiro (Ver +
+     Comprar), na ordem de codigosParaCompra; depois qualquer outro
+     perfume do catalogo citado na resposta (so o Ver). Max. 3. */
+  var ordem=[],vistosP={};
+  function addP(c){ if(c&&SLUGS_SITE[c]&&!vistosP[c]&&ordem.length<3){ vistosP[c]=1; ordem.push(c); } }
+  cods.forEach(addP);
+  codigosCitados(texto).forEach(addP);
+  if(!temResumo && !(ctxExc && querPagar) && !ordem.length && !ctxPresente) return;
   var d=document.createElement('div'); d.className='msg vini';
   var html='';
-  if(cods.length) html+=botoesCompraHTML(cods);
+  ordem.forEach(function(c){
+   html+=botaoVerHTML(c);
+   if(cods.indexOf(c)>=0) html+=botoesCompraHTML([c]);
+  });
   if(ctxExc) html+=botoesEntradaHTML();
-  if(temResumo) html+='<button type="button" class="ped-btn'+((ctxExc||cods.length)?' secundario':'')+'" data-finalizar>✅ Finalizar atendimento</button>';
+  if(ctxPresente) html+=botoesValeHTML(!!(ordem.length||ctxExc));
+  if(temResumo) html+='<button type="button" class="ped-btn'+((ctxExc||ordem.length||ctxPresente)?' secundario':'')+'" data-finalizar>✅ Finalizar atendimento</button>';
   if(!html) return;
   d.innerHTML=html;
   chatMsgs.appendChild(d); rolarFimChat();
   ligarBotoesCompra(d);
   ligarBotoesExc(d);
+  ligarBotoesVale(d);
   var bf=d.querySelector('[data-finalizar]');
   if(bf) bf.addEventListener('click',function(){ finalizarAtendimento(bf,texto); });
  }
@@ -2083,8 +2138,8 @@ renderKit();
  var API_PED='https://meu-funcionario-virtual-api-pedidos.vercel.app';
  var msgs=document.getElementById('viniChatMsgs');
  if(!msgs) return;
- var PRECO_SITE={N21:120,N10:120,N90:150,N01:120,N108:120,N29:120,N30:120,N107:150,N105:150,N95:150,N102:120,N20:120,KIT:180,BS:59.9,EXC50:90,EXC100:150};
- var NOMES={N21:'Scandal',N10:'Le Male',N90:'Baccarat Rouge 540',N01:'Good Girl',N108:'My Self',N29:'One Million',N30:'212 Men NYC',N107:'Delina',N105:'Erba Pura',N95:'Althair',N102:'Yara Lattafa',N20:'Fantasy',KIT:'Kit presente (perfume + caixa)',BS:'Body splash 200 ml',EXC50:'Perfume Exclusivo 50 ml — ENTRADA (50%)',EXC100:'Perfume Exclusivo 100 ml — ENTRADA (50%)'};
+ var PRECO_SITE={N21:120,N10:120,N90:150,N01:120,N108:120,N29:120,N30:120,N107:150,N105:150,N95:150,N102:120,N20:120,KIT:180,BS:59.9,EXC50:90,EXC100:150,VALE120:120,VALE180:180};
+ var NOMES={N21:'Scandal',N10:'Le Male',N90:'Baccarat Rouge 540',N01:'Good Girl',N108:'My Self',N29:'One Million',N30:'212 Men NYC',N107:'Delina',N105:'Erba Pura',N95:'Althair',N102:'Yara Lattafa',N20:'Fantasy',KIT:'Kit presente (perfume + caixa)',BS:'Body splash 200 ml',EXC50:'Perfume Exclusivo 50 ml — ENTRADA (50%)',EXC100:'Perfume Exclusivo 100 ml — ENTRADA (50%)',VALE120:'Vale-presente R$ 120 — qualquer perfume clássico',VALE180:'Vale-presente R$ 180 — perfume exclusivo 50 ml ou kit'};
  var ETAPAS=[['aguardando_pagamento','Pedido recebido'],['pago','Pagamento aprovado'],['separando','Preparando seu pedido'],['concluido','Concluído']];
  var BRL=function(c){return 'R$ '+(c/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});};
  var pollTimer=null;
@@ -2149,7 +2204,8 @@ renderKit();
   abrirChatSeFechado();
   var d=bolha('','vini');
   var ehExc=cod.indexOf('EXC')===0;
-  d.innerHTML='<b>'+cod+' · '+esc(NOMES[cod])+' — '+BRL(Math.round(PRECO_SITE[cod]*100))+'</b>'+(ehExc?'<br><b>Entrada de 50%</b> do seu perfume exclusivo — o restante você paga na entrega, e as notas você confirma com o Luis no WhatsApp 💙':'')+'<br>Pra gerar seu Pix, preenche rapidinho (nome, email e CPF vão só pro Mercado Pago):'+
+  var ehVale=cod.indexOf('VALE')===0;
+  d.innerHTML='<b>'+cod+' · '+esc(NOMES[cod])+' — '+BRL(Math.round(PRECO_SITE[cod]*100))+'</b>'+(ehExc?'<br><b>Entrada de 50%</b> do seu perfume exclusivo — o restante você paga na entrega, e as notas você confirma com o Luis no WhatsApp 💙':'')+(ehVale?'<br>🎁 Você paga agora e recebe o <b>número do vale</b> (o nº do pedido). Ele(a) chama a loja com esse número e escolhe ou monta o perfume do jeito dela(e) 💙':'')+'<br>Pra gerar seu Pix, preenche rapidinho (nome, email e CPF vão só pro Mercado Pago):'+
    '<form class="ped-form" novalidate>'+
    '<input name="nome" placeholder="Seu nome completo" autocomplete="name">'+
    '<input name="email" type="email" placeholder="Seu email" autocomplete="email">'+
@@ -2176,8 +2232,10 @@ renderKit();
      nasce em "combinar com a loja", mas os dois botões funcionam.
      CEP com 8 dígitos busca no ViaCEP (grátis, sem chave) e preenche
      rua/bairro/cidade/UF — NUNCA número nem complemento — e joga o
-     foco pro número. Erro de rede: silêncio, cliente preenche à mão. */
-  var modoReceber=ehExc?'retirada':'entrega';
+     foco pro número. Erro de rede: silêncio, cliente preenche à mão.
+     O vale-presente (VALE120/VALE180), igual ao exclusivo, nasce em
+     "combinar com a loja": é um código, não entrega física. */
+  var modoReceber=(ehExc||ehVale)?'retirada':'entrega';
   var bancoPediuEndereco=false;
   var blocoEnd=form.querySelector('.ped-endereco');
   var cepMsg=form.querySelector('.ped-cep-msg');
