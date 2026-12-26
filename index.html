@@ -1845,8 +1845,8 @@ renderKit();
   fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
    body:JSON.stringify({pergunta:pergunta,catalogoInspired:true,historico:hist})})
   .then(function(r){return r.json();})
-  .then(function(d){ var espera=Math.max(0,900-(Date.now()-t0)); setTimeout(function(){ fimChat(d&&d.resposta?d.resposta:bancoLocal(p)); },espera); })
-  .catch(function(){ var espera=Math.max(0,900-(Date.now()-t0)); setTimeout(function(){ fimChat(bancoLocal(p)); },espera); });
+  .then(function(d){ var espera=Math.max(0,(consulta?1900:1200)-(Date.now()-t0)); setTimeout(function(){ fimChat(d&&d.resposta?d.resposta:bancoLocal(p)); },espera); })
+  .catch(function(){ var espera=Math.max(0,(consulta?1900:1200)-(Date.now()-t0)); setTimeout(function(){ fimChat(bancoLocal(p)); },espera); });
  }
  function abrirChat(){
   if(chatAberto)return; chatAberto=true;
