@@ -877,7 +877,7 @@ if(ultimo==='vendedor'||ultimo==='lojista'||ultimo==='admin')mostrar(ultimo);
   }catch(e){}
  }
  function salvarConhecidos(){ try{ localStorage.setItem('inspiredPedidosReais', JSON.stringify(conhecidos)); }catch(e){} }
- function itensTxt(itens){ return itens.map(function(i){ return (i.cod.indexOf('VALE')===0?'🎁 VALE-PRESENTE · ':'')+i.cod+' · '+i.nome+' ×'+i.qtd; }).join(' · '); }
+ function itensTxt(itens){ return itens.map(function(i){ if(i.cod==='KITM') return '🎁 KIT · '+i.nome+' ×'+i.qtd; return (i.cod.indexOf('VALE')===0?'🎁 VALE-PRESENTE · ':'')+i.cod+' · '+i.nome+' ×'+i.qtd; }).join(' · '); }
  function enderecoTxt(e){ if(!e) return ''; return [e.rua&&e.rua+', '+(e.numero||''), e.bairro, e.cidade&&e.cidade+'/'+(e.uf||'')].filter(Boolean).join(' — '); }
 
  function aplicarPedido(j, tokenNovo){
