@@ -1835,15 +1835,87 @@ renderKit();
   return 'Boa pergunta! Essa eu confirmo com o Luis pra não te passar nada errado 😊 Toca em "Pedir no WhatsApp" aqui embaixo — ou me conta um perfume que você já usou e gostou, que indicar perfume é comigo mesmo!';
  }
  var topoImg=chat.querySelector('.vchat-topo img');
- /* ===== Acoes pos-resposta: Pix da entrada do exclusivo + finalizar =====
-   Deteccao simples e robusta sobre a resposta do Vini e a pergunta:
-   - resposta com "Resumo pro lojista" -> bloco de acoes abaixo da bolha:
-     botoes da entrada (se o contexto for exclusivo) + "Finalizar
-     atendimento" (vale pra QUALQUER atendimento com resumo).
-   - contexto de exclusivo + intencao de pagar -> botoes da entrada.
+ /* ===== Acoes pos-resposta: botoes REAIS de compra, entrada do exclusivo e finalizar =====
+   O botao de compra NAO depende de recomendacao do Vini: ele aparece
+   sempre que um perfume vendavel entra na conversa, por qualquer
+   caminho:
+   - codigo citado na RESPOSTA do Vini (recomendacao, resumo, comparacao);
+   - NOME do perfume citado na PERGUNTA do cliente (nome -> codigo);
+   - codigo digitado pelo proprio cliente na pergunta.
    Os botoes chamam o fluxo que ja existe (window.viniComprarSite) e o
    envio do resumo vai pra api-pedidos (POST /api/resumo). */
  var API_RESUMO='https://meu-funcionario-virtual-api-pedidos.vercel.app';
+ var RE_CODIGO=/\b(N21|N10|N90|N01|N108|N29|N30|N107|N105|N95|N102|N20)\b/g;
+ /* Rotulo do botao: a fonte principal e o catalogo do bloco de pedidos
+    (window.VINI_CATALOGO_SITE, exposto por vini-pedidos); os mapas
+    minimos abaixo sao so reserva, caso aquele bloco nao carregue. */
+ var NOMES_MIN={N21:'Scandal',N10:'Le Male',N90:'Baccarat Rouge 540',N01:'Good Girl',N108:'My Self',N29:'One Million',N30:'212 Men NYC',N107:'Delina',N105:'Erba Pura',N95:'Althair',N102:'Yara Lattafa',N20:'Fantasy'};
+ var PRECOS_MIN={N21:120,N10:120,N90:150,N01:120,N108:120,N29:120,N30:120,N107:150,N105:150,N95:150,N102:120,N20:120};
+ /* Nome que o cliente digita (pergunta ja normalizada: minuscula e sem
+    acento) -> codigo. So entram os 12 vendaveis pelo site. */
+ var NOMES_PARA_COD=[
+  [/\b1\s?million\b/,'N29'],[/\bone million\b/,'N29'],
+  [/\bbaccarat\b/,'N90'],[/\brouge 540\b/,'N90'],
+  [/\bgood girl\b/,'N01'],
+  [/\b212 men nyc\b/,'N30'],[/\b212 men\b/,'N30'],[/\b212 nyc\b/,'N30'],[/\b212\b/,'N30'],
+  [/\bdelina\b/,'N107'],[/\berba pura\b/,'N105'],[/\balthair\b/,'N95'],
+  [/\byara\b/,'N102'],[/\bfantasy\b/,'N20'],[/\bscandal\b/,'N21'],
+  [/\ble male\b/,'N10'],[/\bmy\s?self\b/,'N108']
+ ];
+ function infoCatalogo(cod){
+  var cat=window.VINI_CATALOGO_SITE||{};
+  var nome=(cat.nomes&&cat.nomes[cod])||NOMES_MIN[cod]||cod;
+  var preco=(cat.precos&&cat.precos[cod])||PRECOS_MIN[cod]||0;
+  var precoTxt=preco?('R$ '+((preco%1===0)?String(preco):preco.toFixed(2).replace('.',','))):'';
+  return {nome:nome,precoTxt:precoTxt};
+ }
+ function codigosNoTexto(texto){ /* codigos vendaveis citados num texto (resposta do Vini): unicos, na ordem, max 3 */
+  var out=[],vistos={},m; RE_CODIGO.lastIndex=0;
+  while((m=RE_CODIGO.exec(String(texto||'')))&&out.length<3){ if(!vistos[m[1]]){ vistos[m[1]]=1; out.push(m[1]); } }
+  return out;
+ }
+ function codigosNaPergunta(p){ /* pergunta normalizada: codigo digitado ou NOME do perfume -> codigo */
+  var achados=[],m,i;
+  var up=p.toUpperCase(), re=new RegExp(RE_CODIGO.source,'g');
+  while((m=re.exec(up))){ achados.push({cod:m[1],idx:m.index}); }
+  for(i=0;i<NOMES_PARA_COD.length;i++){ var mm=NOMES_PARA_COD[i][0].exec(p); if(mm) achados.push({cod:NOMES_PARA_COD[i][1],idx:mm.index}); }
+  /* Guarda anti-ambiguidade: "212 VIP", "212 Sexy" etc. NAO sao o
+     212 Men NYC (N30) vendavel pelo site — nesses casos, sem botao. */
+  if(/\bvip\b|\bsexy\b/.test(p)) achados=achados.filter(function(a){ return a.cod!=='N30'; });
+  achados.sort(function(a,b){ return a.idx-b.idx; });
+  var out=[],vistos={};
+  achados.forEach(function(a){ if(!vistos[a.cod]&&out.length<3){ vistos[a.cod]=1; out.push(a.cod); } });
+  return out;
+ }
+ function codigosParaCompra(texto,perguntaNorm){ /* resposta do Vini primeiro; depois o que o cliente citou */
+  var out=[],vistos={};
+  function add(c){ if(c&&!vistos[c]&&out.length<3){ vistos[c]=1; out.push(c); } }
+  codigosNoTexto(texto).forEach(add);
+  codigosNaPergunta(perguntaNorm).forEach(add);
+  return out;
+ }
+ function ultimoCodigoConversa(){ /* ultimo perfume vendavel citado pelo Vini nas bolhas visiveis do chat */
+  var bolhas=chatMsgs.querySelectorAll('.msg.vini');
+  for(var i=bolhas.length-1;i>=0;i--){
+   var b=bolhas[i];
+   if(b.classList.contains('digitando')) continue;
+   if(b.querySelector('button,form,input,textarea')) continue; /* pula blocos de acao e formularios de compra */
+   var cods=codigosNoTexto(b.textContent||'');
+   if(cods.length) return cods[0];
+  }
+  return null;
+ }
+ function botoesCompraHTML(cods){
+  return cods.map(function(c){
+   var info=infoCatalogo(c);
+   return '<button type="button" class="ped-btn" data-comprar="'+c+'">🛒 Comprar pelo site — '+c+' · '+info.nome+(info.precoTxt?' ('+info.precoTxt+')':'')+'</button>';
+  }).join('');
+ }
+ function ligarBotoesCompra(box){
+  box.querySelectorAll('[data-comprar]').forEach(function(b){
+   b.addEventListener('click',function(){ if(window.viniComprarSite) window.viniComprarSite(b.getAttribute('data-comprar')); });
+  });
+ }
  function botoesEntradaHTML(){
   return '<button type="button" class="ped-btn" data-exc="EXC50">💠 Gerar Pix da entrada — 50 ml (R$ 90)</button>'+
          '<button type="button" class="ped-btn secundario" data-exc="EXC100">💠 Gerar Pix da entrada — 100 ml (R$ 150)</button>';
@@ -1869,14 +1941,17 @@ renderKit();
   var temResumo=/resumo pro lojista/i.test(texto);
   var ctxExc=/exclusiv/.test(perguntaNorm)||/exclusiv/i.test(texto);
   var querPagar=/pagar|pagamento|pix|entrada|fechar|quero/.test(perguntaNorm);
-  if(!temResumo && !(ctxExc && querPagar)) return;
+  var cods=codigosParaCompra(texto,perguntaNorm);
+  if(!temResumo && !(ctxExc && querPagar) && !cods.length) return;
   var d=document.createElement('div'); d.className='msg vini';
   var html='';
+  if(cods.length) html+=botoesCompraHTML(cods);
   if(ctxExc) html+=botoesEntradaHTML();
-  if(temResumo) html+='<button type="button" class="ped-btn'+(ctxExc?' secundario':'')+'" data-finalizar>✅ Finalizar atendimento</button>';
+  if(temResumo) html+='<button type="button" class="ped-btn'+((ctxExc||cods.length)?' secundario':'')+'" data-finalizar>✅ Finalizar atendimento</button>';
   if(!html) return;
   d.innerHTML=html;
   chatMsgs.appendChild(d); rolarFimChat();
+  ligarBotoesCompra(d);
   ligarBotoesExc(d);
   var bf=d.querySelector('[data-finalizar]');
   if(bf) bf.addEventListener('click',function(){ finalizarAtendimento(bf,texto); });
@@ -1887,6 +1962,13 @@ renderKit();
   if(codCompra && /comprar|quero|fecha|fechar|pedir|pagar|pix/.test(normSite(pergunta)) && window.viniComprarSite){ window.viniComprarSite(codCompra); return; }
   if(/acompanhar|meu pedido|status do pedido|cad[eê] meu/.test(normSite(pergunta)) && window.viniAcompanharPedido){ window.viniAcompanharPedido(); return; }
   var p=normSite(pergunta);
+  /* Cliente pede o botao/pagamento SEM citar codigo nem nome do
+     perfume: abre a compra do ultimo perfume vendavel que o Vini
+     citou na conversa (mesma logica direta do atalho de codigo). */
+  if(/botao|pagar|pagamento|pix|finalizar|fechar|comprar/.test(p) && !/exclusiv/.test(p) && !codigosNaPergunta(p).length && window.viniComprarSite){
+   var ultCod=ultimoCodigoConversa();
+   if(ultCod){ window.viniComprarSite(ultCod); return; }
+  }
   var consulta=/preco|quanto|parecido|gosto|gosta|usou|uso|indica|recomenda|doce|fresco|marcante|suave|noite|festa|trabalho|presente|entrega|frete/.test(p);
   var est=document.createElement('div'); est.className='estado';
   var av=document.createElement('img'); av.alt='Vini'; av.src=consulta?'vini/vini-pensando.webp':'vini/vini-falando.webp';
@@ -2160,6 +2242,7 @@ renderKit();
 
  // API pública mínima pro chat (chips e links internos chamam)
  window.viniComprarSite=iniciarCompra;
+ window.VINI_CATALOGO_SITE={precos:PRECO_SITE,nomes:NOMES}; /* pro chat montar o rotulo dos botoes de compra */
  window.viniAcompanharPedido=function(){
   abrirChatSeFechado();
   var t=null; try{ t=localStorage.getItem('inspiredPedidoToken'); }catch(e){}
