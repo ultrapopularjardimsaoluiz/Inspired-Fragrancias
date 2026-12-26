@@ -890,7 +890,7 @@ if(ultimo==='vendedor'||ultimo==='lojista'||ultimo==='admin')mostrar(ultimo);
   for(var i=0;i<PEDIDOS_I.length;i++){ if(PEDIDOS_I[i].numeroReal===p.numero){ existente=PEDIDOS_I[i]; break; } }
   if(p.status==='pago' || p.status==='separando' || p.status==='concluido'){
    if(!existente){
-    PEDIDOS_I.unshift({ id:9000+p.numero, numeroReal:p.numero, cliente:p.nome, itens:itensTxt(p.itens), endereco:enderecoTxt(p.endereco), valor:p.totalCents/100, status:p.status==='pago'?'novo':p.status, desde:p.criadoEm||Date.now(), token:reg.token });
+    PEDIDOS_I.unshift({ id:9000+p.numero, numeroReal:p.numero, cliente:p.nome, itens:itensTxt(p.itens), endereco:p.entrega===false?'📍 Retirada / combinar com a loja':enderecoTxt(p.endereco), valor:p.totalCents/100, status:p.status==='pago'?'novo':p.status, desde:p.criadoEm||Date.now(), token:reg.token });
     renderPedidosI();
     if(p.status==='pago'){ apitar(); if(typeof celebrarViniI==='function') celebrarViniI(); }
    } else if(existente.status !== (p.status==='pago'?'novo':p.status)){

@@ -440,6 +440,10 @@
 .ped-form .duas{display:flex;gap:7px}
 .ped-form .duas input{min-width:0}
 .ped-form .ped-erro{color:#b3261e;font-size:.82rem;font-weight:700;min-height:1em}
+.ped-form .ped-receber{font-weight:800;color:#0B2D68;font-size:.92rem;margin-top:5px}
+.ped-form .ped-endereco{display:flex;flex-direction:column;gap:7px}
+.ped-form .ped-endereco[hidden]{display:none}
+.ped-form .ped-cep-msg{color:#9a6a00;font-size:.82rem;font-weight:700;min-height:1em}
 </style>
 
 </head>
@@ -2150,20 +2154,86 @@ renderKit();
    '<input name="nome" placeholder="Seu nome completo" autocomplete="name">'+
    '<input name="email" type="email" placeholder="Seu email" autocomplete="email">'+
    '<input name="cpf" inputmode="numeric" placeholder="Seu CPF (só números)">'+
-   '<div class="duas"><input name="cep" inputmode="numeric" placeholder="CEP"><input name="numero" placeholder="Nº"></div>'+
+   '<input name="qtd" type="number" min="1" max="20" value="1" aria-label="Quantidade">'+
+   '<div class="ped-receber">Como você quer receber?</div>'+
+   '<button type="button" class="ped-btn ped-escolha" data-receber="entrega">🏠 Entrega no meu endereço</button>'+
+   '<button type="button" class="ped-btn ped-escolha" data-receber="retirada">📍 Vou retirar / combinar com a loja</button>'+
+   '<div class="ped-endereco" hidden>'+
+   '<div class="duas"><input name="cep" inputmode="numeric" placeholder="CEP" autocomplete="postal-code"><input name="numero" placeholder="Nº"></div>'+
    '<input name="rua" placeholder="Rua">'+
    '<div class="duas"><input name="bairro" placeholder="Bairro"><input name="cidade" placeholder="Cidade"></div>'+
    '<div class="duas"><input name="uf" maxlength="2" placeholder="UF"><input name="complemento" placeholder="Complemento (opcional)"></div>'+
-   '<input name="qtd" type="number" min="1" max="20" value="1" aria-label="Quantidade">'+
+   '<div class="ped-cep-msg"></div>'+
+   '</div>'+
    '<div class="ped-erro"></div>'+
    '<button type="submit" class="ped-btn">💠 Gerar meu Pix</button></form>';
   var form=d.querySelector('form'), erro=d.querySelector('.ped-erro');
+  /* ===== Como receber (2 passos) + CEP com ViaCEP =====
+     Passo 1 (sempre): nome/email/CPF/qtd + a escolha de recebimento.
+     "Entrega" revela o passo 2 (endereço) e o frete segue a regra
+     (R$ 15 fixo abaixo de R$ 299; grátis a partir de R$ 299).
+     "Retirar/combinar": sem endereço, frete 0. O exclusivo (entrada)
+     nasce em "combinar com a loja", mas os dois botões funcionam.
+     CEP com 8 dígitos busca no ViaCEP (grátis, sem chave) e preenche
+     rua/bairro/cidade/UF — NUNCA número nem complemento — e joga o
+     foco pro número. Erro de rede: silêncio, cliente preenche à mão. */
+  var modoReceber=ehExc?'retirada':'entrega';
+  var bancoPediuEndereco=false;
+  var blocoEnd=form.querySelector('.ped-endereco');
+  var cepMsg=form.querySelector('.ped-cep-msg');
+  var btnsReceber=form.querySelectorAll('[data-receber]');
+  function aplicarModo(){
+   btnsReceber.forEach(function(b){
+    b.classList.toggle('secundario', b.getAttribute('data-receber')!==modoReceber);
+   });
+   blocoEnd.hidden=!(modoReceber==='entrega'||bancoPediuEndereco);
+  }
+  btnsReceber.forEach(function(b){
+   b.addEventListener('click',function(){ modoReceber=b.getAttribute('data-receber'); aplicarModo(); });
+  });
+  aplicarModo();
+  var cepInp=form.elements['cep'], ruaInp=form.elements['rua'], bairroInp=form.elements['bairro'],
+      cidadeInp=form.elements['cidade'], ufInp=form.elements['uf'], numeroInp=form.elements['numero'];
+  var ultimoCep='';
+  function buscarCep(){
+   var cep=(cepInp.value||'').replace(/\D/g,'');
+   if(cep.length!==8||cep===ultimoCep) return;
+   ultimoCep=cep; cepMsg.textContent='';
+   var phRua=ruaInp.placeholder; ruaInp.placeholder='Buscando o endereço…';
+   fetch('https://viacep.com.br/ws/'+cep+'/json/')
+   .then(function(r){ return r.json(); })
+   .then(function(j){
+    ruaInp.placeholder=phRua;
+    if(!j||j.erro){ cepMsg.textContent='CEP não encontrado — confere o número ou preenche o endereço à mão 😊'; return; }
+    if(j.logradouro) ruaInp.value=j.logradouro;
+    if(j.bairro) bairroInp.value=j.bairro;
+    if(j.localidade) cidadeInp.value=j.localidade;
+    if(j.uf) ufInp.value=j.uf;
+    numeroInp.focus();
+   })
+   .catch(function(){ ruaInp.placeholder=phRua; ultimoCep=''; });
+  }
+  cepInp.addEventListener('blur',buscarCep);
+  cepInp.addEventListener('input',function(){ if((cepInp.value||'').replace(/\D/g,'').length===8) buscarCep(); });
   form.addEventListener('submit',function(ev){
    ev.preventDefault();
    var v=function(n){ return (form.elements[n].value||'').trim(); };
+   var entrega=(modoReceber==='entrega');
+   var endereco={cep:v('cep'),rua:v('rua'),numero:v('numero'),bairro:v('bairro'),cidade:v('cidade'),uf:v('uf'),complemento:v('complemento')};
+   var endCompleto=endereco.cep.replace(/\D/g,'').length===8 && !!endereco.rua && !!endereco.numero && !!endereco.bairro && !!endereco.cidade && /^[A-Za-z]{2}$/.test(endereco.uf);
+   if(entrega && !endCompleto){
+    erro.textContent='Pra entrega em casa, completa o endereço rapidinho 😊 (põe o CEP que eu preencho a rua pra você)';
+    return;
+   }
+   if(!entrega && bancoPediuEndereco && !endCompleto){
+    erro.textContent='O banco pediu o endereço completo pra confirmar o pagamento — completa ele aqui 😊';
+    return;
+   }
    var dados={ itens:[{cod:cod,qtd:Math.max(1,Math.floor(Number(v('qtd'))||1))}],
-    nome:v('nome'), email:v('email'), cpf:v('cpf'),
-    endereco:{cep:v('cep'),rua:v('rua'),numero:v('numero'),bairro:v('bairro'),cidade:v('cidade'),uf:v('uf'),complemento:v('complemento')} };
+    nome:v('nome'), email:v('email'), cpf:v('cpf'), entrega:entrega };
+   /* Na retirada o endereço só acompanha se o banco tiver pedido
+      (passo extra) — e mesmo assim vai SÓ pro Mercado Pago. */
+   if(entrega || bancoPediuEndereco) dados.endereco=endereco;
    var btn=form.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='Gerando seu Pix…';
    erro.textContent='';
    fetch(API_PED+'/api/pedidos/criar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)})
@@ -2172,6 +2242,12 @@ renderKit();
     if(!x.ok){
      if(x.j && x.j.code==='PIX_NAO_CONFIGURADO'){
       bolhaViniTexto('O pagamento por Pix aqui do site está sendo ligado agora 🔧 Por enquanto, fecha pelo WhatsApp da loja que é rapidinho: toca em "Pedir no WhatsApp" aqui do chat.');
+     } else if(x.j && x.j.code==='NEEDS_ADDRESS' && !entrega){
+      /* Retirada sem endereço e o banco pediu: revela o passo 2 SEM
+         mudar o modo (continua retirada, sem frete) e avisa. Nome,
+         email e CPF ficam preenchidos — é só completar e gerar de novo. */
+      bancoPediuEndereco=true; aplicarModo();
+      erro.textContent='O banco pediu o endereço pra confirmar o pagamento — completa aqui embaixo rapidinho 😊';
      } else {
       erro.textContent=(x.j&&x.j.erro)||'Confere os dados e tenta de novo.';
      }
@@ -2182,7 +2258,7 @@ renderKit();
     try{ localStorage.setItem('inspiredPedidoToken', j.token); }catch(e){}
     form.remove();
     var ped=bolha('','vini');
-    ped.innerHTML='<b>Pedido #'+j.numero+' criado!</b><br>Subtotal '+BRL(j.subtotalCents)+(j.freteCents?(' · Frete '+BRL(j.freteCents)):(' · Frete grátis 🎉'))+'<br><b>Total: '+BRL(j.totalCents)+'</b>'+
+    ped.innerHTML='<b>Pedido #'+j.numero+' criado!</b><br>Subtotal '+BRL(j.subtotalCents)+(j.entrega===false?(' · 📍 Retirada / combinar com a loja'):(j.freteCents?(' · Frete '+BRL(j.freteCents)):(' · Frete grátis 🎉')))+'<br><b>Total: '+BRL(j.totalCents)+'</b>'+
      (j.qr_code_base64?('<img class="ped-qr" alt="QR Code do Pix" src="data:image/png;base64,'+j.qr_code_base64+'">'):'')+
      '<span class="ped-copia">'+esc(j.qr_code||'')+'</span>'+
      '<button type="button" class="ped-btn" data-copiar>📋 Copiar código Pix</button>'+
