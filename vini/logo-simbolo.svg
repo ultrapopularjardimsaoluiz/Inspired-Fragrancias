@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Vini">
+  <defs>
+    <linearGradient id="gSimb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B2D68"/>
+      <stop offset="1" stop-color="#007BFF"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="56" cy="58" rx="51" ry="20" fill="none" stroke="#00D1FF" stroke-width="5" transform="rotate(-18 56 58)"/>
+  <path fill="url(#gSimb)" d="M56 22c-19.9 0-36 13.9-36 31 0 9.4 4.9 17.8 12.6 23.4-.6 5.6-2.9 10.6-6.6 14.6 6.5-.4 13.6-3 19.4-6.9 3.4 1 7 1.5 10.6 1.5 19.9 0 36-13.9 36-31S75.9 22 56 22Z"/>
+  <circle cx="38" cy="53" r="5.2" fill="#fff"/>
+  <circle cx="56" cy="53" r="5.2" fill="#fff"/>
+  <circle cx="74" cy="53" r="5.2" fill="#fff"/>
+  <circle cx="97" cy="33" r="6.5" fill="#00D1FF"/>
+</svg>

@@ -361,6 +361,67 @@
   .wa-float{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;background:var(--wa);color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.35);text-decoration:none}
   .wa-float:hover{background:var(--wa-dark)}
 </style>
+<style>
+/* ===== Vini na Inspired (26/12/2026): flutuante no canto + mini-chat consultor de perfumes ===== */
+.vini-flutuante{position:fixed;right:10px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;touch-action:manipulation}
+.vini-flutuante img{height:104px;width:auto;display:block;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(10,30,80,.35));animation:viniFlutua 3s ease-in-out infinite;transition:height .25s}
+.vini-flutuante .vini-balao{position:relative;background:#fff;color:#0B2D68;font-size:.8rem;font-weight:700;line-height:1.3;padding:8px 11px;border:2px solid #BFE0FF;border-radius:16px;box-shadow:0 6px 18px rgba(10,30,80,.22);max-width:170px;pointer-events:none}
+.vini-flutuante .vini-balao::before{content:"";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);border:5px solid transparent;border-top-color:#BFE0FF;border-bottom:0}
+.vini-flutuante.pequeno img{height:64px}
+.vini-flutuante.pequeno .vini-balao{font-size:.72rem;padding:6px 9px;max-width:140px}
+.vini-flutuante.com-chat{display:none}
+@keyframes viniFlutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes viniPulsa{0%,100%{scale:1}30%{scale:1.12}60%{scale:.96}}
+.vini-flutuante.pulsa{animation:viniPulsa .9s ease-in-out 2}
+@media (prefers-reduced-motion:reduce){.vini-flutuante img,.vini-flutuante.pulsa{animation:none}}
+.vchat{position:fixed;left:8px;right:8px;bottom:8px;z-index:95;width:auto;height:94vh;height:min(94dvh,860px);display:none;flex-direction:column;background:#fff;border-radius:20px;box-shadow:0 18px 48px rgba(6,30,80,.45);overflow:hidden;border:1px solid #CFE6FF;font-family:"Manrope",system-ui,sans-serif;text-align:left}
+.vchat.aberto{display:flex}
+@media (min-width:768px){.vchat{left:auto;width:440px;right:16px;bottom:16px;height:min(88vh,780px);height:min(88dvh,780px)}}
+.vchat-topo{background:linear-gradient(135deg,#007BFF,#0B2D68);color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.vchat-topo img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff;flex:none}
+.vchat-topo .t{flex:1;min-width:0}
+.vchat-topo .t b{display:block;font-size:.98rem;line-height:1.15}
+.vchat-topo .t span{font-size:.76rem;opacity:.92}
+.vchat-fechar,.vchat-audio{background:rgba(255,255,255,.18);color:#fff;border:0;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;flex:none;font-family:inherit}
+.vchat-audio{opacity:.7}
+.vchat-audio.ligado{opacity:1;background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.vchat-msgs{flex:1;min-height:0;overflow-y:auto;padding:16px 12px 20px;background:#F2F8FF;overscroll-behavior:contain}
+.vchat-msgs .msg{max-width:82%;padding:10px 14px;border-radius:14px;margin-bottom:10px;font-size:.95rem;line-height:1.45;box-shadow:0 2px 8px rgba(10,40,110,.08);white-space:pre-wrap;color:#12263a}
+.vchat-msgs .msg.cliente{background:#fff;margin-right:auto;border-bottom-left-radius:4px}
+.vchat-msgs .msg.vini{background:#D9F2E3;margin-left:auto;border-bottom-right-radius:4px}
+.vchat-msgs .msg.digitando{display:block;width:auto}
+.vchat-msgs .digitando i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5b8a72;margin-right:4px;animation:viniDig 1s ease-in-out infinite}
+.vchat-msgs .digitando i:nth-child(2){animation-delay:.15s}.vchat-msgs .digitando i:nth-child(3){animation-delay:.3s;margin-right:0}
+@keyframes viniDig{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}
+.vchat-msgs .dig-txt{font-size:.82rem;font-weight:600;color:#3d6b52;margin-left:6px;vertical-align:middle}
+.vchat-msgs .estado{display:flex;align-items:flex-end;gap:8px;margin-bottom:10px}
+.vchat-msgs .estado img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #fff;box-shadow:0 4px 12px rgba(10,40,110,.28);flex:none;animation:viniFlutua 2.4s ease-in-out infinite}
+.vchat-msgs .estado .msg{margin-bottom:0}
+.vchat-msgs .estado.celebra img{animation:viniPulsa .9s ease-in-out 2}
+@media (prefers-reduced-motion:reduce){.vchat-msgs .estado img{animation:none}}
+.vchat-perguntas{padding:8px 10px;background:#fff;border-top:1px solid #E8F4FF}
+.vchat-perguntas .perguntas-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:9px 14px;font-size:.9rem;background:#fff;border:1.5px solid #007BFF;color:#007BFF;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit}
+.vchat-chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 0 0}
+.vchat-chips[hidden]{display:none}
+.vchat-chips button{border:1.5px solid #007BFF;background:#fff;color:#007BFF;font-weight:700;font-size:.8rem;padding:7px 10px;border-radius:999px;cursor:pointer;font-family:inherit}
+.vchat-chips button:active{background:#E8F4FF}
+.vchat-form{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #E8F4FF;align-items:center}
+.vchat-form input{flex:1;min-width:0;padding:12px 14px;border:2px solid #BFE0FF;border-radius:999px;font-size:1rem;font-family:inherit}
+.vchat-form button{flex:none;background:linear-gradient(180deg,#33A1FF 0%,#007BFF 55%,#0B2D68 100%);color:#fff;border:1px solid #0B2D68;font-weight:800;font-size:1rem;width:46px;height:46px;border-radius:50%;cursor:pointer;font-family:inherit;box-shadow:0 4px 0 #082452,0 8px 14px rgba(0,90,200,.3)}
+.vchat-form button:active{transform:translateY(3px);box-shadow:0 1px 0 #082452,0 4px 8px rgba(0,90,200,.28)}
+.vchat-form button.mic{background:linear-gradient(180deg,#ffffff,#E8F4FF);border-color:#BFE0FF;font-size:1.2rem;box-shadow:0 4px 0 #9CCBFF,0 8px 14px rgba(0,90,200,.15)}
+.vchat-form button.mic.ouvindo{background:#e33d2e;animation:viniMicPulso 1s ease-in-out infinite}
+@keyframes viniMicPulso{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.vchat.teclado .vchat-topo{padding:5px 10px;gap:8px}
+.vchat.teclado .vchat-topo img{width:28px;height:28px}
+.vchat.teclado .vchat-topo .t b{font-size:.92rem}
+.vchat.teclado .vchat-topo .t span{display:none}
+.vchat.teclado .vchat-fechar,.vchat.teclado .vchat-audio{width:28px;height:28px;font-size:13px}
+.vchat.teclado .vchat-perguntas{display:none}
+.vchat.teclado .vchat-msgs{padding:10px 10px 12px}
+.vchat.teclado .vchat-form{padding:8px 10px}
+</style>
+
 </head>
 <body>
 
@@ -872,9 +933,6 @@
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/5511977328070?text=Ol%C3%A1!%20Quero%20conhecer%20os%20perfumes%20Inspired." target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">
-  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
-</a>
 
 <script>
 var WA = "5511977328070";
@@ -1561,5 +1619,293 @@ renderCatalog();
 atualizarMonte();
 renderKit();
 </script>
+<button type="button" class="vini-flutuante" id="viniFlutuante" aria-label="Conversar com o Vini, atendente virtual da Inspired">
+<span class="vini-balao" id="viniStatus">Oi, eu sou o Vini! Me testa aí 👇</span>
+<img id="viniFlutuanteImg" src="vini/vini-acenando.webp" alt="Vini, o atendente virtual da Inspired Fragrâncias">
+</button>
+<div class="vchat" id="viniChat" role="dialog" aria-label="Conversar com o Vini">
+ <div class="vchat-topo">
+  <img src="vini/vini-acenando.webp" alt="">
+  <div class="t"><b>Vini · Inspired Fragrâncias</b><span>Consultor de perfumes · responde na hora</span></div>
+  <button type="button" class="vchat-audio" id="viniChatAudio" aria-label="Ouvir as respostas do Vini em voz alta" aria-pressed="false" title="Ouvir as respostas do Vini em voz alta">🔇</button>
+  <button type="button" class="vchat-fechar" id="viniChatFechar" aria-label="Fechar conversa">✕</button>
+ </div>
+ <div class="vchat-msgs" id="viniChatMsgs"></div>
+ <div class="vchat-perguntas">
+  <button type="button" class="perguntas-btn" id="viniChatPerguntasBtn" aria-expanded="false" aria-controls="viniChatChips">
+   <span>💬 Perguntas frequentes</span>
+   <span aria-hidden="true">▾</span>
+  </button>
+  <div class="vchat-chips" id="viniChatChips" hidden>
+   <button type="button" data-acao="indica">✨ Me indica um perfume</button>
+   <button type="button" data-acao="preco">💰 Quanto custa?</button>
+   <button type="button" data-acao="entrega">🚚 Como é a entrega?</button>
+   <button type="button" data-acao="humano">💬 Pedir no WhatsApp</button>
+  </div>
+ </div>
+ <form class="vchat-form" id="viniChatForm">
+  <input id="viniChatInput" type="text" placeholder="Pergunta pro Vini..." autocomplete="off" maxlength="300">
+  <button type="button" class="mic" id="viniChatMic" aria-label="Falar por voz">🎙️</button>
+  <button type="submit" aria-label="Enviar">➤</button>
+ </form>
+</div>
+<script>
+(function(){
+ var el=document.getElementById('viniFlutuante'); if(!el) return;
+ var img=document.getElementById('viniFlutuanteImg'), status=document.getElementById('viniStatus');
+ var chat=document.getElementById('viniChat'), chatMsgs=document.getElementById('viniChatMsgs'),
+     chatForm=document.getElementById('viniChatForm'), chatInput=document.getElementById('viniChatInput'),
+     chatMic=document.getElementById('viniChatMic'), chatAudioBtn=document.getElementById('viniChatAudio');
+ var chatAberto=false, chatSaudou=false, ciclo=0, demoAte=0, fraseAte=0, fraseIdx=0, toqueTimer=null;
+ var FRASES_EFEITO=['Te indico o perfume certo pro seu gosto ✨','Clássicos R$ 120 · Premium R$ 150 💙','Atendo às 3 da manhã! 🌙','Me conta um perfume que você ama 💬'];
+ var WA_LOJA='https://wa.me/5511977328070?text='+encodeURIComponent('Olá! Vim pelo site da Inspired Fragrâncias, conversei com o Vini e quero pedir um perfume.');
+ var API='https://meu-funcionario-virtual-api-vini.vercel.app/api/chat';
+
+ function pose(p){ if(img&&img.dataset.pose!==p){ img.dataset.pose=p; img.src='vini/vini-'+p+'.webp'; } }
+ window.viniEstado=function(p,s){ demoAte=Date.now()+4500; pose(p); if(s)status.textContent=s; };
+ function definirStatus(){
+  if(chatAberto) return;
+  if(Date.now()<demoAte||Date.now()<fraseAte) return;
+  var opcoes=[['Oi, eu sou o Vini! Me testa aí 👇','acenando'],['Te ajudo a escolher seu perfume ✨','celular'],['Me conta um perfume que você já usou 💬','calendario']];
+  var o=opcoes[ciclo%opcoes.length]; status.textContent=o[0]; pose(o[1]);
+ }
+ setInterval(function(){ ciclo++; definirStatus(); },3400);
+ function comemorar(){
+  fraseAte=Date.now()+3000; pose('comemorando');
+  status.textContent=FRASES_EFEITO[fraseIdx%FRASES_EFEITO.length]; fraseIdx++;
+  el.classList.add('pulsa'); setTimeout(function(){ el.classList.remove('pulsa'); },1900);
+  setTimeout(definirStatus,3050);
+ }
+ var sx,sy,moved=false;
+ el.addEventListener('pointerdown',function(e){ sx=e.clientX; sy=e.clientY; moved=false; });
+ el.addEventListener('pointermove',function(e){ if(sx===undefined)return; if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>8)moved=true; });
+ el.addEventListener('pointerup',function(){
+  if(sx===undefined)return; sx=undefined;
+  if(moved) return;
+  if(toqueTimer){ clearTimeout(toqueTimer); toqueTimer=null; comemorar(); return; }
+  toqueTimer=setTimeout(function(){ toqueTimer=null; abrirChat(); },320);
+ });
+ el.addEventListener('pointercancel',function(){ sx=undefined; });
+ // encolhe quando o rodape aparece, pra nao cobrir os links do rodape
+ if('IntersectionObserver' in window){
+  var rodape=document.querySelector('footer');
+  if(rodape){ new IntersectionObserver(function(en){ el.classList.toggle('pequeno',!!(en[0]&&en[0].isIntersecting)); },{threshold:.05}).observe(rodape); }
+ }
+ if(!localStorage.getItem('viniDicaInspired')){
+  setTimeout(function(){ localStorage.setItem('viniDicaInspired','1'); el.classList.add('pulsa'); setTimeout(function(){ el.classList.remove('pulsa'); },1900); },2000);
+ }
+
+ /* ===== Leitura em voz alta (grátis, voz do aparelho, pt-BR, prefere voz masculina) ===== */
+ var audioSuporte=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
+ var audioLigado=audioSuporte&&localStorage.getItem('viniAudioRespostas')==='1';
+ function limparPraFalar(t){
+  return String(t||'')
+   .replace(/https?:\/\/\S+/g,'link')
+   .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{2190}-\u{21FF}]/gu,'')
+   .replace(/[*_#`~>|]/g,'')
+   .replace(/\s+/g,' ')
+   .trim();
+ }
+ var VOZ_MASC=/daniel|felipe|ricardo|antonio|antônio|humberto|masculin|\bmale\b/i;
+ var VOZ_FEM=/luciana|francisca|maria|fernanda|vit[oó]ria|camila|let[ií]cia|helena|feminin|\bfemale\b/i;
+ function vozPtBr(){
+  try{
+   var vs=window.speechSynthesis.getVoices(), pts=[], i, n;
+   for(i=0;i<vs.length;i++){ if(/^pt[-_]/i.test(vs[i].lang)) pts.push(vs[i]); }
+   if(!pts.length) return null;
+   for(i=0;i<pts.length;i++){ n=pts[i].name||''; if(/[-_]BR$/i.test(pts[i].lang)&&VOZ_MASC.test(n)) return pts[i]; }
+   for(i=0;i<pts.length;i++){ n=pts[i].name||''; if(VOZ_MASC.test(n)) return pts[i]; }
+   for(i=0;i<pts.length;i++){ n=pts[i].name||''; if(/[-_]BR$/i.test(pts[i].lang)&&!VOZ_FEM.test(n)) return pts[i]; }
+   for(i=0;i<pts.length;i++){ if(/[-_]BR$/i.test(pts[i].lang)) return pts[i]; }
+   return pts[0];
+  }catch(e){}
+  return null;
+ }
+ if(audioSuporte){ try{ window.speechSynthesis.getVoices(); if('onvoiceschanged' in window.speechSynthesis){ window.speechSynthesis.addEventListener('voiceschanged',function(){ window.speechSynthesis.getVoices(); }); } }catch(e){} }
+ function falarResposta(texto){
+  if(!audioLigado||!audioSuporte) return;
+  var limpo=limparPraFalar(texto);
+  if(!limpo) return;
+  try{
+   window.speechSynthesis.cancel();
+   var u=new SpeechSynthesisUtterance(limpo);
+   u.lang='pt-BR'; var v=vozPtBr(); if(v)u.voice=v;
+   u.rate=1.0; u.pitch=0.9;
+   window.speechSynthesis.speak(u);
+  }catch(e){}
+ }
+ function pararFala(){ if(audioSuporte){ try{ window.speechSynthesis.cancel(); }catch(e){} } }
+ function pintarAudioBtn(){
+  if(!chatAudioBtn) return;
+  chatAudioBtn.textContent=audioLigado?'🔊':'🔇';
+  chatAudioBtn.classList.toggle('ligado',audioLigado);
+  chatAudioBtn.setAttribute('aria-pressed',audioLigado?'true':'false');
+ }
+ if(chatAudioBtn){
+  if(!audioSuporte){ chatAudioBtn.style.display='none'; }
+  else{
+   pintarAudioBtn();
+   chatAudioBtn.addEventListener('click',function(){
+    if(audioLigado){ audioLigado=false; localStorage.setItem('viniAudioRespostas','0'); pararFala(); pintarAudioBtn(); }
+    else{ audioLigado=true; localStorage.setItem('viniAudioRespostas','1'); pintarAudioBtn(); falarResposta('Leitura em voz alta ativada.'); }
+   });
+  }
+ }
+
+ /* ===== Mini-chat: geometria com teclado aberto (visualViewport) ===== */
+ function geometriaChat(visTop,visH){
+  var chatTop=visTop+8;
+  var chatAlt=Math.max(200,visH-16);
+  return {chatTop:chatTop,chatAlt:chatAlt};
+ }
+ var ajustando=false;
+ function ajustarComChat(){
+  if(!chatAberto||ajustando)return;
+  ajustando=true;
+  requestAnimationFrame(function(){
+   ajustando=false;
+   if(!chatAberto)return;
+   var vv=window.visualViewport;
+   var visTop=vv?vv.offsetTop:0, visH=vv?vv.height:window.innerHeight;
+   var g=geometriaChat(visTop,visH);
+   var teclado=(window.innerHeight-visH)>120;
+   chat.classList.toggle('teclado',teclado);
+   chat.style.top=g.chatTop+'px';
+   chat.style.height=g.chatAlt+'px';
+   chat.style.bottom='auto';
+   rolarFimChat();
+  });
+ }
+ if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',ajustarComChat);
+  window.visualViewport.addEventListener('scroll',ajustarComChat);
+ }
+ addEventListener('resize',ajustarComChat);
+ chatInput.addEventListener('focus',function(){ setTimeout(ajustarComChat,60); setTimeout(ajustarComChat,380); setTimeout(ajustarComChat,650); });
+ chatInput.addEventListener('blur',function(){ setTimeout(ajustarComChat,60); setTimeout(ajustarComChat,380); setTimeout(ajustarComChat,650); });
+
+ function rolarFimChat(){
+  chatMsgs.scrollTop=chatMsgs.scrollHeight;
+  requestAnimationFrame(function(){ chatMsgs.scrollTop=chatMsgs.scrollHeight; });
+  setTimeout(function(){ chatMsgs.scrollTop=chatMsgs.scrollHeight; },60);
+ }
+ function chatBolha(texto,quem){
+  var d=document.createElement('div'); d.className='msg '+quem; d.textContent=texto;
+  chatMsgs.appendChild(d); rolarFimChat();
+  if(quem==='vini'&&texto) falarResposta(texto);
+  return d;
+ }
+ function normSite(s){ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+ var BANCO=[
+  [/parecido|ja uso|ja usou|gosto do|gostava|me indica|indica|recomenda|qual combina|escolher|sugest/, 'Me conta quais perfumes você já usou e gostou (pode ser importado ou nacional) e se prefere cheiro doce, fresco ou marcante — eu cruzo com nosso catálogo de 108 perfumes e te indico os mais parecidos com o seu gosto 😊'],
+  [/quanto custa|preco|valor|promocao|desconto|parcela/, 'Os clássicos saem por R$ 120 (50ml) e a linha premium por R$ 150. Dá pra parcelar em até 4x sem juros. Me conta um perfume que você gosta que eu já te indico um no seu estilo!'],
+  [/entrega|frete|prazo|demora|envia|correio/, 'A gente acerta a entrega pelo WhatsApp da loja: frete grátis em pedidos acima de R$ 299; abaixo disso, calculamos pro seu endereço. Toca em "Pedir no WhatsApp" aqui embaixo pra fechar 👇'],
+  [/troca|devolver|devolucao|arrepend/, 'Se precisar trocar, você tem até 7 dias úteis após o recebimento pra solicitar. Qualquer coisa, a loja te atende no WhatsApp 😊'],
+  [/monte|exclusivo|personalizado|sob encomenda/, 'Temos o "Monte seu Perfume Exclusivo": você monta sua pirâmide nota por nota aqui no site — R$ 180 (50ml) ou R$ 300 (100ml), fica pronto em até 7 dias, com entrada mínima de 50%. É só descer até a seção "Monte o seu" 👇'],
+  [/luis|humano|pessoa|atendente|whatsapp|pedir|comprar|quero esse|fechar/, 'Pra pedir, é só tocar num perfume do catálogo em "Pedir este" — ou no atalho "Pedir no WhatsApp" aqui do chat, que abre a conversa direto com a loja 😊'],
+  [/^(oi|ola|opa|bom dia|boa tarde|boa noite)\b/, 'Oi! Eu sou o Vini, consultor da Inspired 😊 Me conta um perfume que você já usou e gostou que eu te indico um no seu estilo — ou pergunta de preço e entrega!'],
+  [/obrigad|valeu/, 'Imagina! Se quiser, me conta um perfume que você ama que eu te mostro os parecidos da Inspired 😊'],
+  [/tchau|ate mais/, 'Até mais! Qualquer dúvida sobre perfumes, é só me chamar aqui 👋']
+ ];
+ function bancoLocal(p){
+  for(var i=0;i<BANCO.length;i++){ if(BANCO[i][0].test(p)) return BANCO[i][1]; }
+  return 'Boa pergunta! Essa eu confirmo com o Luis pra não te passar nada errado 😊 Toca em "Pedir no WhatsApp" aqui embaixo — ou me conta um perfume que você já usou e gostou, que indicar perfume é comigo mesmo!';
+ }
+ var topoImg=chat.querySelector('.vchat-topo img');
+ function responderChat(pergunta){
+  chatBolha(pergunta,'cliente');
+  var p=normSite(pergunta);
+  var consulta=/preco|quanto|parecido|gosto|gosta|usou|uso|indica|recomenda|doce|fresco|marcante|suave|noite|festa|trabalho|presente|entrega|frete/.test(p);
+  var est=document.createElement('div'); est.className='estado';
+  var av=document.createElement('img'); av.alt='Vini'; av.src=consulta?'vini/vini-pensando.webp':'vini/vini-falando.webp';
+  var dig=chatBolha('','vini digitando');
+  dig.innerHTML='<i></i><i></i><i></i><span class="dig-txt">'+(consulta?'Vini está pesquisando… 🔎':'Vini está digitando…')+'</span>';
+  est.appendChild(av); est.appendChild(dig); chatMsgs.appendChild(est);
+  rolarFimChat();
+  if(topoImg)topoImg.src=consulta?'vini/vini-pensando.webp':'vini/vini-falando.webp';
+  pose(consulta?'pensando':'notebook');
+  status.textContent=consulta?'Vini está pesquisando… 🔎':'Vini está digitando…';
+  var t0=Date.now();
+  var hist=Array.prototype.slice.call(chatMsgs.querySelectorAll('.msg')).filter(function(m){return !m.classList.contains('digitando');}).slice(-9,-1).map(function(m){return {role:m.classList.contains('cliente')?'user':'assistant',content:m.textContent};});
+  function fimChat(texto){
+   var fecha=/resumo pro lojista|quero|pedir|comprar|fechar/.test(p)||/Resumo pro lojista/.test(texto);
+   chatBolha(texto,'vini');
+   if(fecha){
+    av.src='vini/vini-comemorando.webp'; est.classList.add('celebra');
+    dig.innerHTML='<span class="dig-txt">Anotado! 🎉</span>';
+    if(topoImg)topoImg.src='vini/vini-comemorando.webp';
+    pose('comemorando'); status.textContent='Anotado! 🎉'; el.classList.add('pulsa');
+    rolarFimChat();
+    setTimeout(function(){ est.remove(); el.classList.remove('pulsa'); if(topoImg)topoImg.src='vini/vini-acenando.webp'; },1400);
+   } else {
+    est.remove(); if(topoImg)topoImg.src='vini/vini-acenando.webp';
+    rolarFimChat();
+   }
+  }
+  fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({pergunta:pergunta,catalogoInspired:true,historico:hist})})
+  .then(function(r){return r.json();})
+  .then(function(d){ var espera=Math.max(0,900-(Date.now()-t0)); setTimeout(function(){ fimChat(d&&d.resposta?d.resposta:bancoLocal(p)); },espera); })
+  .catch(function(){ var espera=Math.max(0,900-(Date.now()-t0)); setTimeout(function(){ fimChat(bancoLocal(p)); },espera); });
+ }
+ function abrirChat(){
+  if(chatAberto)return; chatAberto=true;
+  el.classList.add('com-chat');
+  chat.classList.add('aberto');
+  ajustarComChat();
+  if(!chatSaudou){ chatSaudou=true; chatBolha('Oi! Eu sou o Vini, consultor da Inspired Fragrâncias 😊 Me conta quais perfumes você já usou e gostou que eu cruzo com nosso catálogo e te indico o ideal pro seu gosto. Pode perguntar de preço e entrega também!','vini'); }
+  rolarFimChat();
+ }
+ function fecharChat(){
+  if(!chatAberto)return; chatAberto=false;
+  pararFala();
+  fecharChatPerguntas();
+  chat.classList.remove('aberto','teclado');
+  chat.style.bottom=''; chat.style.height=''; chat.style.top='';
+  el.classList.remove('com-chat');
+  definirStatus();
+ }
+ document.getElementById('viniChatFechar').addEventListener('click',fecharChat);
+ chatForm.addEventListener('submit',function(e){ e.preventDefault(); var v=chatInput.value.trim(); if(!v)return; chatInput.value=''; responderChat(v); });
+ var chatChips=document.getElementById('viniChatChips'), chatPergBtn=document.getElementById('viniChatPerguntasBtn');
+ function fecharChatPerguntas(){ if(chatChips)chatChips.hidden=true; if(chatPergBtn){ chatPergBtn.setAttribute('aria-expanded','false'); } }
+ function alternarChatPerguntas(){ if(!chatChips)return; var abrir=chatChips.hidden; chatChips.hidden=!abrir; if(chatPergBtn){ chatPergBtn.setAttribute('aria-expanded',abrir?'true':'false'); } }
+ if(chatPergBtn)chatPergBtn.addEventListener('click',alternarChatPerguntas);
+ chat.querySelectorAll('.vchat-chips button').forEach(function(b){
+  b.addEventListener('click',function(){
+   fecharChatPerguntas();
+   var a=b.dataset.acao;
+   if(a==='indica')responderChat('Quero uma indicação de perfume');
+   else if(a==='preco')responderChat('Quanto custa um perfume?');
+   else if(a==='entrega')responderChat('Como é a entrega?');
+   else if(a==='humano'){ window.open(WA_LOJA,'_blank'); }
+  });
+ });
+ var SRc=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(chatMic){
+  if(!SRc){ chatMic.style.display='none'; }
+  else{
+   var recC=null, ouvindoC=false, phC=chatInput.getAttribute('placeholder')||'';
+   function pararMicC(){ ouvindoC=false; chatMic.classList.remove('ouvindo'); chatInput.setAttribute('placeholder',phC); }
+   chatMic.addEventListener('click',function(){
+    if(ouvindoC){ if(recC){try{recC.stop();}catch(e){}} return; }
+    recC=new SRc(); recC.lang='pt-BR'; recC.interimResults=true; recC.maxAlternatives=1;
+    ouvindoC=true; chatMic.classList.add('ouvindo'); chatInput.setAttribute('placeholder','Ouvindo... fala sua pergunta 🎙️');
+    recC.onresult=function(ev){
+     var parcial='', finalTxt='';
+     for(var i=ev.resultIndex;i<ev.results.length;i++){ if(ev.results[i].isFinal)finalTxt+=ev.results[i][0].transcript; else parcial+=ev.results[i][0].transcript; }
+     if(finalTxt){ var txt=finalTxt.trim(); pararMicC(); chatInput.value=''; if(txt)responderChat(txt); }
+     else if(parcial){ chatInput.value=parcial; }
+    };
+    recC.onerror=function(ev){ pararMicC(); if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){ chatInput.setAttribute('placeholder','Permite o microfone pra falar 🎙️'); setTimeout(function(){ chatInput.setAttribute('placeholder',phC); },3000); } };
+    recC.onend=function(){ pararMicC(); };
+    try{ recC.start(); }catch(e){ pararMicC(); }
+   });
+  }
+ }
+ definirStatus();
+})();
+</script>
+
 </body>
 </html>
