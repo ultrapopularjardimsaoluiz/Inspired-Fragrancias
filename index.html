@@ -1835,6 +1835,52 @@ renderKit();
   return 'Boa pergunta! Essa eu confirmo com o Luis pra não te passar nada errado 😊 Toca em "Pedir no WhatsApp" aqui embaixo — ou me conta um perfume que você já usou e gostou, que indicar perfume é comigo mesmo!';
  }
  var topoImg=chat.querySelector('.vchat-topo img');
+ /* ===== Acoes pos-resposta: Pix da entrada do exclusivo + finalizar =====
+   Deteccao simples e robusta sobre a resposta do Vini e a pergunta:
+   - resposta com "Resumo pro lojista" -> bloco de acoes abaixo da bolha:
+     botoes da entrada (se o contexto for exclusivo) + "Finalizar
+     atendimento" (vale pra QUALQUER atendimento com resumo).
+   - contexto de exclusivo + intencao de pagar -> botoes da entrada.
+   Os botoes chamam o fluxo que ja existe (window.viniComprarSite) e o
+   envio do resumo vai pra api-pedidos (POST /api/resumo). */
+ var API_RESUMO='https://meu-funcionario-virtual-api-pedidos.vercel.app';
+ function botoesEntradaHTML(){
+  return '<button type="button" class="ped-btn" data-exc="EXC50">💠 Gerar Pix da entrada — 50 ml (R$ 90)</button>'+
+         '<button type="button" class="ped-btn secundario" data-exc="EXC100">💠 Gerar Pix da entrada — 100 ml (R$ 150)</button>';
+ }
+ function ligarBotoesExc(box){
+  box.querySelectorAll('[data-exc]').forEach(function(b){
+   b.addEventListener('click',function(){ if(window.viniComprarSite) window.viniComprarSite(b.getAttribute('data-exc')); });
+  });
+ }
+ function finalizarAtendimento(btn,textoResposta){
+  var i=textoResposta.search(/resumo pro lojista/i);
+  var trecho=(i>=0?textoResposta.slice(i):textoResposta).slice(0,2000);
+  btn.disabled=true; btn.textContent='Enviando…';
+  fetch(API_RESUMO+'/api/resumo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({resumo:trecho,origem:'site-inspired'})})
+  .then(function(r){ return r.json().then(function(j){ return {ok:r.ok}; }); })
+  .then(function(x){
+   if(x.ok){ btn.remove(); chatBolha('Atendimento finalizado! Seu resumo foi enviado pra loja 💙','vini'); }
+   else{ btn.disabled=false; btn.textContent='✅ Finalizar atendimento'; chatBolha('Não consegui enviar agora 😕 Tenta de novo em um minutinho — ou fecha pelo WhatsApp da loja.','vini'); }
+  })
+  .catch(function(){ btn.disabled=false; btn.textContent='✅ Finalizar atendimento'; chatBolha('Sem conexão agora 😕 Tenta de novo em um minutinho.','vini'); });
+ }
+ function anexarAcoesChat(texto,perguntaNorm){
+  var temResumo=/resumo pro lojista/i.test(texto);
+  var ctxExc=/exclusiv/.test(perguntaNorm)||/exclusiv/i.test(texto);
+  var querPagar=/pagar|pagamento|pix|entrada|fechar|quero/.test(perguntaNorm);
+  if(!temResumo && !(ctxExc && querPagar)) return;
+  var d=document.createElement('div'); d.className='msg vini';
+  var html='';
+  if(ctxExc) html+=botoesEntradaHTML();
+  if(temResumo) html+='<button type="button" class="ped-btn'+(ctxExc?' secundario':'')+'" data-finalizar>✅ Finalizar atendimento</button>';
+  if(!html) return;
+  d.innerHTML=html;
+  chatMsgs.appendChild(d); rolarFimChat();
+  ligarBotoesExc(d);
+  var bf=d.querySelector('[data-finalizar]');
+  if(bf) bf.addEventListener('click',function(){ finalizarAtendimento(bf,texto); });
+ }
  function responderChat(pergunta){
   chatBolha(pergunta,'cliente');
   var codCompra=(pergunta.toUpperCase().match(/\b(N21|N10|N90|N01|N108|N29|N30|N107|N105|N95|N102|N20|KIT|BS)\b/)||[])[1];
@@ -1856,6 +1902,7 @@ renderKit();
   function fimChat(texto){
    var fecha=/resumo pro lojista|quero|pedir|comprar|fechar/.test(p)||/Resumo pro lojista/.test(texto);
    chatBolha(texto,'vini');
+   anexarAcoesChat(texto,p);
    if(fecha){
     av.src='vini/vini-comemorando.webp'; est.classList.add('celebra');
     dig.innerHTML='<span class="dig-txt">Anotado! 🎉</span>';
@@ -1950,8 +1997,8 @@ renderKit();
  var API_PED='https://meu-funcionario-virtual-api-pedidos.vercel.app';
  var msgs=document.getElementById('viniChatMsgs');
  if(!msgs) return;
- var PRECO_SITE={N21:120,N10:120,N90:150,N01:120,N108:120,N29:120,N30:120,N107:150,N105:150,N95:150,N102:120,N20:120,KIT:180,BS:59.9};
- var NOMES={N21:'Scandal',N10:'Le Male',N90:'Baccarat Rouge 540',N01:'Good Girl',N108:'My Self',N29:'One Million',N30:'212 Men NYC',N107:'Delina',N105:'Erba Pura',N95:'Althair',N102:'Yara Lattafa',N20:'Fantasy',KIT:'Kit presente (perfume + caixa)',BS:'Body splash 200 ml'};
+ var PRECO_SITE={N21:120,N10:120,N90:150,N01:120,N108:120,N29:120,N30:120,N107:150,N105:150,N95:150,N102:120,N20:120,KIT:180,BS:59.9,EXC50:90,EXC100:150};
+ var NOMES={N21:'Scandal',N10:'Le Male',N90:'Baccarat Rouge 540',N01:'Good Girl',N108:'My Self',N29:'One Million',N30:'212 Men NYC',N107:'Delina',N105:'Erba Pura',N95:'Althair',N102:'Yara Lattafa',N20:'Fantasy',KIT:'Kit presente (perfume + caixa)',BS:'Body splash 200 ml',EXC50:'Perfume Exclusivo 50 ml — ENTRADA (50%)',EXC100:'Perfume Exclusivo 100 ml — ENTRADA (50%)'};
  var ETAPAS=[['aguardando_pagamento','Pedido recebido'],['pago','Pagamento aprovado'],['separando','Preparando seu pedido'],['concluido','Concluído']];
  var BRL=function(c){return 'R$ '+(c/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});};
  var pollTimer=null;
@@ -2015,7 +2062,8 @@ renderKit();
   if(!PRECO_SITE[cod]){ bolhaViniTexto('Esse eu fecho pelo WhatsApp da loja, tá? Toca em "Pedir no WhatsApp" aqui do chat 😊'); return; }
   abrirChatSeFechado();
   var d=bolha('','vini');
-  d.innerHTML='<b>'+cod+' · '+esc(NOMES[cod])+' — '+BRL(Math.round(PRECO_SITE[cod]*100))+'</b><br>Pra gerar seu Pix, preenche rapidinho (nome, email e CPF vão só pro Mercado Pago):'+
+  var ehExc=cod.indexOf('EXC')===0;
+  d.innerHTML='<b>'+cod+' · '+esc(NOMES[cod])+' — '+BRL(Math.round(PRECO_SITE[cod]*100))+'</b>'+(ehExc?'<br><b>Entrada de 50%</b> do seu perfume exclusivo — o restante você paga na entrega, e as notas você confirma com o Luis no WhatsApp 💙':'')+'<br>Pra gerar seu Pix, preenche rapidinho (nome, email e CPF vão só pro Mercado Pago):'+
    '<form class="ped-form" novalidate>'+
    '<input name="nome" placeholder="Seu nome completo" autocomplete="name">'+
    '<input name="email" type="email" placeholder="Seu email" autocomplete="email">'+

@@ -255,6 +255,12 @@ body{padding-bottom:110px}
  <div class="ok" id="pedRealOk"></div>
 </div>
 
+        <div class="ped-real-box" id="resumoBox">
+ <b>📩 Resumos de atendimento do site</b>
+ <div style="font-size:.85rem;margin-top:2px">Quando o cliente toca em <b>"✅ Finalizar atendimento"</b> no chat do site, o resumo que o Vini fez aparece aqui — atualiza sozinho a cada 30 segundos com esta página aberta.</div>
+ <div id="resumoLista"><div style="font-size:.85rem;color:#5a7186;margin-top:6px">Nenhum resumo recebido ainda.</div></div>
+</div>
+
         <div class="ped-board" id="pedBoardI"></div>
       </div>
     </div>
@@ -952,6 +958,43 @@ if(ultimo==='vendedor'||ultimo==='lojista'||ultimo==='admin')mostrar(ultimo);
    .catch(function(){ if(okEl) okEl.textContent='⚠️ Sem conexão pra avançar o status agora.'; });
   }, true);
  }
+})();
+</script>
+
+<script>
+/* ===== Resumos de atendimento do site (26/12/2026) =====
+   Polling (30s) de GET /api/resumos da api-pedidos: quando o cliente
+   finaliza o atendimento no chat, o "Resumo pro lojista" aparece aqui.
+   Fila v1 em memoria no servidor (ver _resumos.js): vale enquanto a
+   instancia esta viva; o canal definitivo e o WhatsApp oficial.
+   O beep reaproveita o MESMO botao "Ativar som" dos pedidos reais. */
+(function(){
+ var API_RES='https://meu-funcionario-virtual-api-pedidos.vercel.app';
+ var lista=document.getElementById('resumoLista'); if(!lista) return;
+ var vistos={}, primeiro=true, somLigado=false, audioCtx=null;
+ var btnSom=document.getElementById('pedRealSom');
+ if(btnSom) btnSom.addEventListener('click',function(){ somLigado=true; try{ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)(); audioCtx.resume(); }catch(e){} });
+ function apitar(){
+  if(!somLigado||!audioCtx) return;
+  try{ [1046].forEach(function(f,i){ var o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.frequency.value=f; o.type='sine'; g.gain.value=.10; o.connect(g); g.connect(audioCtx.destination); var t=audioCtx.currentTime+i*.18; o.start(t); o.stop(t+.16); }); }catch(e){}
+ }
+ function esc(t){ return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+ function buscar(){
+  fetch(API_RES+'/api/resumos').then(function(r){ return r.json(); }).then(function(j){
+   var itens=(j&&j.resumos)||[];
+   if(!itens.length){ lista.innerHTML='<div style="font-size:.85rem;color:#5a7186;margin-top:6px">Nenhum resumo recebido ainda.</div>'; primeiro=false; return; }
+   var novo=false;
+   itens.forEach(function(r){ if(!vistos[r.id]){ vistos[r.id]=1; if(!primeiro) novo=true; } });
+   primeiro=false;
+   if(novo) apitar();
+   lista.innerHTML=itens.map(function(r){
+    var hora=new Date(r.quando).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    return '<div style="margin-top:8px;padding:8px;border:1px solid #e5ddba;border-radius:9px;background:#fff;font-size:.85rem;white-space:pre-wrap">'+esc(r.texto)+'<div style="color:#5a7186;font-size:.75rem;margin-top:4px">🕐 '+hora+' · '+esc(r.origem||'site')+'</div></div>';
+   }).join('');
+  }).catch(function(){ /* sem conexao: tenta no proximo ciclo */ });
+ }
+ buscar();
+ setInterval(buscar,30000);
 })();
 </script>
 
