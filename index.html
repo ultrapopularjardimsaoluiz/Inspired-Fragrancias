@@ -2245,6 +2245,24 @@ renderKit();
    });
   }
  }
+ /* Pagina individual do perfume -> home com ?vini=N05 (botao "Voltar
+    a falar com o Vini" da pagina do perfume): abre o chat SEM o
+    formulario e o Vini recebe o cliente de volta citando o perfume
+    que ele acabou de ver. Se vier ?comprar= junto, o ?comprar= vence:
+    o receptor dele (bloco de pedidos) ja abre o formulario de compra,
+    entao aqui nao fazemos nada. Codigo fora dos 108: silencio. */
+ try{
+  var paramsV=new URLSearchParams(location.search);
+  var qv=paramsV.get('vini');
+  if(qv && !paramsV.get('comprar')){
+   qv=String(qv).toUpperCase();
+   if(SLUGS_SITE[qv]){
+    abrirChat();
+    var infoV=infoCatalogo(qv);
+    chatBolha('Voltou! 😊 Você estava vendo o '+qv+' · '+infoV.nome+(infoV.precoTxt?' ('+infoV.precoTxt+')':'')+'. Quer fechar ele ou ver outra opção? Me conta aqui que eu te ajudo 👇','vini');
+   }
+  }
+ }catch(e){}
  definirStatus();
 })();
 </script>
