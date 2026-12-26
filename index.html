@@ -443,6 +443,9 @@
 .ped-form .duas input{min-width:0}
 .ped-form .ped-erro{color:#b3261e;font-size:.82rem;font-weight:700;min-height:1em}
 .ped-form .ped-receber{font-weight:800;color:#0B2D68;font-size:.92rem;margin-top:5px}
+.ped-form .ped-qtd{font-weight:800;color:#0B2D68;font-size:.92rem}
+.ped-form .ped-qtd input{margin-top:4px}
+.ped-form .ped-qtd[hidden]{display:none}
 .ped-form .ped-endereco{display:flex;flex-direction:column;gap:7px}
 .ped-form .ped-endereco[hidden]{display:none}
 .ped-form .ped-cep-msg{color:#9a6a00;font-size:.82rem;font-weight:700;min-height:1em}
@@ -2357,7 +2360,7 @@ renderKit();
    '<input name="nome" placeholder="Seu nome completo" autocomplete="name">'+
    '<input name="email" type="email" placeholder="Seu email" autocomplete="email">'+
    '<input name="cpf" inputmode="numeric" placeholder="Seu CPF (só números)">'+
-   '<input name="qtd" type="number" min="1" max="20" value="1" aria-label="Quantidade"'+(ehKit?' hidden':'')+'>'+
+   '<label class="ped-qtd"'+(ehKit?' hidden':'')+'>Quantidade (quantos você quer?)<input name="qtd" type="number" min="1" max="20" value="1" aria-label="Quantidade"></label>'+
    '<div class="ped-receber">Como você quer receber?</div>'+
    '<button type="button" class="ped-btn ped-escolha" data-receber="entrega">🏠 Entrega no meu endereço</button>'+
    '<button type="button" class="ped-btn ped-escolha" data-receber="retirada">📍 Vou retirar / combinar com a loja</button>'+
