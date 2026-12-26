@@ -379,7 +379,7 @@
 .vchat.aberto{display:flex}
 @media (min-width:768px){.vchat{left:auto;width:440px;right:16px;bottom:16px;height:min(88vh,780px);height:min(88dvh,780px)}}
 .vchat-topo{background:linear-gradient(135deg,#007BFF,#0B2D68);color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px}
-.vchat-topo img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff;flex:none}
+.vchat-topo img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff;flex:none}
 .vchat-topo .t{flex:1;min-width:0}
 .vchat-topo .t b{display:block;font-size:.98rem;line-height:1.15}
 .vchat-topo .t span{font-size:.76rem;opacity:.92}
@@ -396,7 +396,7 @@
 @keyframes viniDig{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}
 .vchat-msgs .dig-txt{font-size:.82rem;font-weight:600;color:#3d6b52;margin-left:6px;vertical-align:middle}
 .vchat-msgs .estado{display:flex;align-items:flex-end;gap:8px;margin-bottom:10px}
-.vchat-msgs .estado img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #fff;box-shadow:0 4px 12px rgba(10,40,110,.28);flex:none;animation:viniFlutua 2.4s ease-in-out infinite}
+.vchat-msgs .estado img{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #fff;box-shadow:0 4px 12px rgba(10,40,110,.28);flex:none;animation:viniFlutua 2.4s ease-in-out infinite}
 .vchat-msgs .estado .msg{margin-bottom:0}
 .vchat-msgs .estado.celebra img{animation:viniPulsa .9s ease-in-out 2}
 @media (prefers-reduced-motion:reduce){.vchat-msgs .estado img{animation:none}}
@@ -414,7 +414,7 @@
 .vchat-form button.mic.ouvindo{background:#e33d2e;animation:viniMicPulso 1s ease-in-out infinite}
 @keyframes viniMicPulso{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 .vchat.teclado .vchat-topo{padding:5px 10px;gap:8px}
-.vchat.teclado .vchat-topo img{width:28px;height:28px}
+.vchat.teclado .vchat-topo img{width:38px;height:38px}
 .vchat.teclado .vchat-topo .t b{font-size:.92rem}
 .vchat.teclado .vchat-topo .t span{display:none}
 .vchat.teclado .vchat-fechar,.vchat.teclado .vchat-audio{width:28px;height:28px;font-size:13px}
@@ -2315,12 +2315,12 @@ renderKit();
   }
   var consulta=/preco|quanto|parecido|gosto|gosta|usou|uso|indica|recomenda|doce|fresco|marcante|suave|noite|festa|trabalho|presente|entrega|frete/.test(p);
   var est=document.createElement('div'); est.className='estado';
-  var av=document.createElement('img'); av.alt='Vini'; av.src=consulta?'vini/vini-pensando.webp':'vini/vini-falando.webp';
+  var av=document.createElement('img'); av.alt='Vini'; av.src=consulta?'vini/vini-pensando.webp':'vini/vini-notebook.webp';
   var dig=chatBolha('','vini digitando');
   dig.innerHTML='<i></i><i></i><i></i><span class="dig-txt">'+(consulta?'Vini está pesquisando… 🔎':'Vini está digitando…')+'</span>';
   est.appendChild(av); est.appendChild(dig); chatMsgs.appendChild(est);
   rolarFimChat();
-  if(topoImg)topoImg.src=consulta?'vini/vini-pensando.webp':'vini/vini-falando.webp';
+  if(topoImg)topoImg.src=consulta?'vini/vini-pensando.webp':'vini/vini-notebook.webp';
   pose(consulta?'pensando':'notebook');
   status.textContent=consulta?'Vini está pesquisando… 🔎':'Vini está digitando…';
   var t0=Date.now();
