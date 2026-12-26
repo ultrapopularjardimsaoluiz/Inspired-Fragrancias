@@ -1888,6 +1888,70 @@ renderKit();
     N17, que e o proprio 212 VIP Rose (nao pro 212 Men). */
  var NOMES_PARA_COD=[
   [/\b1\s?million\b/,'N29'],[/\bbaccarat\b/,'N90'],[/\brouge 540\b/,'N90'],[/\bmyself\b/,'N108'],
+  /* VARIANTES FONETICAS (ditado por AUDIO e grafia incerta do
+     importado): o microfone escreve o que OUVE — "parfum" vira
+     parma/parman/parfan, "pour homme" vira "por ome", "elixir"
+     vira "elichi". Cada variante aponta pra UM produto so (sem
+     ambiguidade) e a contencao (casamento maior vence) continua
+     valendo: em "scandal le parma" a variante do N87 casa inteira
+     e o "scandal" generico (N21) contido nela e descartado.
+     DECISAO: "le male parma" (sem o segundo "le") tambem vai pro
+     N106 — quem disse "parma" depois de "le male" quer a versao
+     Le Parfum, nao o Le Male comum. Escreva sempre na forma
+     normalizada (minuscula, sem acento): parfa cobre "parfã". */
+  [/\bscandal le (?:parfum|parfun|parfan|parfam|parfa|parfao|parma|parman|parfume)\b/,'N87'],
+  [/\ble male (?:le )?(?:parfum|parfun|parfan|parfam|parfa|parfao|parma|parman|parfume)\b/,'N106'],
+  [/\bangel (?:elixir|elixire|elichi|elisir)\b/,'N82'],
+  [/\bburberry her (?:elixir|elixire|elichi|elisir)\b/,'N98'],
+  [/\ble male (?:elixir|elixire|elichi|elisir)\b/,'N86'],
+  [/\byara (?:elixir|elixire|elichi|elisir)(?: lattafa)?\b/,'N103'],
+  [/\bscandal (?:pour homme|por ome|porome|purome|pour ome|por homme|pur rome|porrome)\b/,'N40'],
+  [/\bversace (?:pour homme|por ome|porome|purome|pour ome|por homme|pur rome|porrome)\b/,'N36'],
+  [/\blight blue (?:pour homme|por ome|porome|purome|pour ome|por homme|pur rome|porrome)\b/,'N85'],
+  [/\bd&g (?:pour homme|por ome|porome|purome|pour ome|por homme|pur rome|porrome)\b/,'N68'],
+  [/\bdg (?:pour homme|por ome|porome|purome|pour ome|por homme)\b/,'N68'],
+  [/\barmani code (?:absolu|absoluto)\b/,'N55'],
+  [/\barmani code (?:profumo|profiumo|profumu)\b/,'N80'],
+  [/\bmiss dior (?:cherie|cheri|xeri|xerie)\b/,'N60'],
+  [/\bla nuit (?:tresor|trezor)\b/,'N64'],
+  [/\bcoco (?:mademoiselle|mademoisele|madmoisele|mademoiseli)\b/,'N22'],
+  [/\bjadore\b/,'N15'],[/\bja dore\b/,'N15'],[/\bjador\b/,'N15'],
+  [/\blinterdit\b/,'N23'],[/\binterdit\b/,'N23'],
+  [/\bidol\b/,'N07'],
+  [/\bolimpea\b/,'N16'],
+  [/\beuforia\b/,'N72'],
+  [/\b(?:fahrenheit|farenheit|farrenheit|farenait)\b/,'N66'],
+  [/\b(?:sauvage|sauvaji|sovage|salvage)\b/,'N39'],
+  [/\b(?:aventus|aventos)\b/,'N25'],
+  [/\b(?:bacarat|bacara)\b/,'N90'],[/\bruje 540\b/,'N90'],
+  [/\bherba pura\b/,'N105'],[/\berba\b/,'N105'],
+  [/\bsospiro\b/,'N99'],[/\bsuspiro vibrato\b/,'N99'],
+  [/\baltair\b/,'N95'],
+  [/\b(?:hacivat|racivat|acivat)\b/,'N69'],
+  [/\bspice bomb\b/,'N70'],[/\bspaisebomb\b/,'N70'],
+  [/\b(?:phantom|fantom|fanton)\b/,'N33'],
+  [/\binvictos\b/,'N32'],
+  [/\b(?:stronger|estronguer)(?: with you)?\b/,'N26'],
+  [/\baqua di gio\b/,'N28'],[/\bacqua\b/,'N28'],
+  [/\bla vie(?: est belle)?\b/,'N19'],[/\blavi\b/,'N19'],
+  [/\bgud girl\b/,'N01'],
+  [/\blady milion\b/,'N04'],[/\bleidi million\b/,'N04'],
+  [/\b(?:one milion|uan milion|uan million)\b/,'N29'],
+  [/\b(?:mai uei|my uei|mai way)\b/,'N73'],
+  [/\blivri\b/,'N63'],
+  [/\bchanel 5\b/,'N08'],
+  [/\b(?:chloe|cloe)\b/,'N05'],
+  [/\bbed boy\b/,'N49'],
+  [/\bruje royal\b/,'N58'],
+  [/\bhipnose\b/,'N59'],
+  [/\beterniti\b/,'N78'],
+  [/\bleiton\b/,'N89'],
+  [/\bvalaia\b/,'N92'],
+  [/\byara\b/,'N102'],
+  [/\b(?:bvlgari|bulgari) man in black\b/,'N57'],
+  [/\b(?:bvlgari|bulgari) man\b/,'N38'],
+  [/\bblu de chanel\b/,'N37'],
+  [/\ble male fem\b/,'N97'],
   [/\ballure homme edition blanche\b/,'N104'],
   [/\benglish pear & freesia\b/,'N101'],
   [/\blight blue pour homme\b/,'N85'],
@@ -2023,11 +2087,11 @@ renderKit();
   while((m=RE_CODIGO.exec(String(texto||'')))&&out.length<3){ if(!vistos[m[1]]){ vistos[m[1]]=1; out.push(m[1]); } }
   return out;
  }
- function codigosNaPergunta(p){ /* pergunta normalizada: codigo digitado ou NOME do perfume -> codigo */
+ function casamentosNaPergunta(p){ /* casamentos brutos (codigo digitado + nomes do mapa), ja com a contencao aplicada */
   var achados=[],m,i;
   var up=p.toUpperCase(), re=new RegExp(RE_CODIGO.source,'g');
-  while((m=re.exec(up))){ achados.push({cod:m[1],idx:m.index,fim:m.index+m[1].length}); }
-  for(i=0;i<NOMES_PARA_COD.length;i++){ var rx=NOMES_PARA_COD[i][0]; rx.lastIndex=0; var mm=rx.exec(p); if(mm) achados.push({cod:NOMES_PARA_COD[i][1],idx:mm.index,fim:mm.index+mm[0].length}); }
+  while((m=re.exec(up))){ achados.push({cod:m[1],idx:m.index,fim:m.index+m[1].length,nome:false,texto:m[1]}); }
+  for(i=0;i<NOMES_PARA_COD.length;i++){ var rx=NOMES_PARA_COD[i][0]; rx.lastIndex=0; var mm=rx.exec(p); if(mm) achados.push({cod:NOMES_PARA_COD[i][1],idx:mm.index,fim:mm.index+mm[0].length,nome:true,texto:mm[0]}); }
   /* Nome contido num nome MAIOR nao vale: "le male" dentro de
      "le male feminino" e o N97, nao o N10 — fica o casamento maior.
      Vale tambem entre codigo e nome. */
@@ -2035,8 +2099,59 @@ renderKit();
    return !achados.some(function(b){ return b!==a && b.idx<=a.idx && b.fim>=a.fim && (b.fim-b.idx)>(a.fim-a.idx); });
   });
   achados.sort(function(a,b){ return a.idx-b.idx; });
+  return achados;
+ }
+ /* ===== FUNIL DE FAMILIA: base ambigua citada SEM complemento =====
+    Quando o cliente cita so a BASE de uma familia com varias
+    versoes ("scandal", "le male", "armani code", "angel", "212")
+    e nenhum complemento (nem variante fonetica) aparece, resolver
+    em silencio pro produto principal entregava o perfume ERRADO
+    pra quem queria outra versao. O funil devolve as versoes
+    principais da familia (teto de 3 botoes) e o CLIENTE escolhe
+    na tela. Com complemento citado, nada muda: produto unico.
+    FAMILIAS_MAPA: a base resolve sozinha no mapa de nomes pro
+    codigo principal — o funil so dispara se o casamento vencedor
+    for EXATAMENTE o texto da base, vindo de NOME (codigo digitado,
+    ex. "N21", e escolha exata: nunca vira funil).
+    - scandal: principal + Le Parfum + Pour Homme (a familia toda).
+    - le male: principal + Le Parfum + Elixir; o Feminino (N97)
+      fica fora pelo teto de 3 — "le male feminino" resolve direto.
+    - armani code: principal + Absolu + Profumo; o Code Femme
+      (N71) fica fora pelo teto — "code femme" resolve direto.
+    FAMILIAS_LIVRES: a base nem resolve sozinha no mapa ("angel"
+    e curto/ambiguo de proposito; "212" sozinho idem) — o funil e
+    o unico caminho dela, e so dispara quando NADA mais resolveu.
+    - angel: Angel + Angel Elixir.
+    - 212: Men NYC (o classico) + VIP Rose + VIP Black. */
+ var FAMILIAS_MAPA={
+  N21:{base:'scandal',versoes:['N21','N87','N40']},
+  N10:{base:'le male',versoes:['N10','N106','N86']},
+  N52:{base:'armani code',versoes:['N52','N55','N80']}
+ };
+ var FAMILIAS_LIVRES=[
+  {re:/\bangel\b/,versoes:['N14','N82']},
+  {re:/\b212\b/,versoes:['N30','N17','N56']}
+ ];
+ function familiaDaPergunta(p,casamentos,out){
+  var i,f;
+  if(out.length===1){
+   f=FAMILIAS_MAPA[out[0]];
+   if(!f) return null;
+   for(i=0;i<casamentos.length;i++){ if(!casamentos[i].nome) return null; } /* digitou codigo: escolha exata, sem funil */
+   for(i=0;i<casamentos.length;i++){ if(casamentos[i].cod===out[0]&&normSite(casamentos[i].texto)===f.base) return f.versoes.slice(); }
+   return null;
+  }
+  if(out.length===0){
+   for(i=0;i<FAMILIAS_LIVRES.length;i++){ if(FAMILIAS_LIVRES[i].re.test(p)) return FAMILIAS_LIVRES[i].versoes.slice(); }
+  }
+  return null;
+ }
+ function codigosNaPergunta(p){ /* pergunta normalizada: codigo digitado ou NOME do perfume -> codigo; base ambigua sem complemento -> versoes da familia (funil) */
+  var casamentos=casamentosNaPergunta(p);
   var out=[],vistos={};
-  achados.forEach(function(a){ if(!vistos[a.cod]&&out.length<3){ vistos[a.cod]=1; out.push(a.cod); } });
+  casamentos.forEach(function(a){ if(!vistos[a.cod]&&out.length<3){ vistos[a.cod]=1; out.push(a.cod); } });
+  var fam=familiaDaPergunta(p,casamentos,out);
+  if(fam) return fam;
   return out;
  }
  function codigosParaCompra(texto,perguntaNorm){ /* resposta do Vini primeiro; depois o que o cliente citou */
