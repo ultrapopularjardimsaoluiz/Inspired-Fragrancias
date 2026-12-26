@@ -1744,7 +1744,19 @@ renderKit();
   setTimeout(function(){ localStorage.setItem('viniDicaInspired','1'); el.classList.add('pulsa'); setTimeout(function(){ el.classList.remove('pulsa'); },1900); },2000);
  }
 
- /* ===== Leitura em voz alta (grátis, voz do aparelho, pt-BR, prefere voz masculina) ===== */
+ /* ===== Leitura em voz alta (grátis, voz do aparelho, pt-BR) =====
+    Perfil do personagem: masculino e jovial. A API não informa
+    idade/gênero nem garante que uma voz exista; por isso a busca usa
+    nome, provedor e tipo de voz, nesta ordem:
+    1) masculina pt-BR de qualidade (neural/natural, Google/Microsoft
+       ou remota): Antonio, Donato, Fabio, Julio, Ricardo, Daniel,
+       Felipe ou Humberto;
+    2) masculina pt-BR local/qualquer;
+    3) feminina ou de provedor, pt-BR e de qualidade (Francisca,
+       Thalita, Vitoria, Brenda, Elza, Leila, Leticia, Manuela,
+       Valentina, Yara, Luciana, Google Português ou Microsoft);
+    4) qualquer voz pt-BR.
+    Sem nenhuma pt-BR, repete a mesma ordem com outra voz em português. */
  var audioSuporte=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
  var audioLigado=audioSuporte&&localStorage.getItem('viniAudioRespostas')==='1';
  function limparPraFalar(t){
@@ -1755,32 +1767,61 @@ renderKit();
    .replace(/\s+/g,' ')
    .trim();
  }
- var VOZ_MASC=/daniel|felipe|ricardo|antonio|antônio|humberto|masculin|\bmale\b/i;
- var VOZ_FEM=/luciana|francisca|maria|fernanda|vit[oó]ria|camila|let[ií]cia|helena|feminin|\bfemale\b/i;
+ function textoVoz(v){
+  var s=((v&&v.name)||'')+' '+((v&&v.voiceURI)||'');
+  try{ s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,''); }catch(e){}
+  return s.toLowerCase();
+ }
+ function vozEhMasc(v){
+  return /(^|[^a-z])(antonio|donato|fabio|julio|ricardo|daniel|felipe|humberto)([^a-z]|$)|masculin|\bmale\b/.test(textoVoz(v));
+ }
+ function vozEhQualidade(v){
+  var s=textoVoz(v);
+  return /google|microsoft|neural|natural|online/.test(s)||(v&&v.localService===false)||/(^|[^a-z])(francisca|thalita)([^a-z]|$)/.test(s);
+ }
+ function primeiraVoz(lista,teste){
+  for(var i=0;i<lista.length;i++){ if(teste(lista[i])) return lista[i]; }
+  return null;
+ }
+ function escolherVozPt(lista){
+  return primeiraVoz(lista,function(v){ return vozEhMasc(v)&&vozEhQualidade(v); })
+      || primeiraVoz(lista,function(v){ return vozEhMasc(v); })
+      || primeiraVoz(lista,function(v){ return vozEhQualidade(v); })
+      || lista[0]||null;
+ }
  function vozPtBr(){
   try{
-   var vs=window.speechSynthesis.getVoices(), pts=[], i, n;
-   for(i=0;i<vs.length;i++){ if(/^pt[-_]/i.test(vs[i].lang)) pts.push(vs[i]); }
-   if(!pts.length) return null;
-   for(i=0;i<pts.length;i++){ n=pts[i].name||''; if(/[-_]BR$/i.test(pts[i].lang)&&VOZ_MASC.test(n)) return pts[i]; }
-   for(i=0;i<pts.length;i++){ n=pts[i].name||''; if(VOZ_MASC.test(n)) return pts[i]; }
-   for(i=0;i<pts.length;i++){ n=pts[i].name||''; if(/[-_]BR$/i.test(pts[i].lang)&&!VOZ_FEM.test(n)) return pts[i]; }
-   for(i=0;i<pts.length;i++){ if(/[-_]BR$/i.test(pts[i].lang)) return pts[i]; }
-   return pts[0];
+   var vs=window.speechSynthesis.getVoices(), br=[], pt=[], i, lang;
+   for(i=0;i<vs.length;i++){
+    lang=String(vs[i].lang||'').toLowerCase().replace('_','-');
+    if(lang==='pt-br') br.push(vs[i]);
+    else if(lang.indexOf('pt')===0) pt.push(vs[i]);
+   }
+   if(br.length) return escolherVozPt(br);
+   if(pt.length) return escolherVozPt(pt);
   }catch(e){}
   return null;
  }
  if(audioSuporte){ try{ window.speechSynthesis.getVoices(); if('onvoiceschanged' in window.speechSynthesis){ window.speechSynthesis.addEventListener('voiceschanged',function(){ window.speechSynthesis.getVoices(); }); } }catch(e){} }
+ function dividirPraFalar(t){
+  var partes=String(t||'').match(/.+?[.!?…]+(?=\s|$)|.+$/g)||[];
+  return partes.map(function(p){ return p.trim(); }).filter(Boolean);
+ }
  function falarResposta(texto){
   if(!audioLigado||!audioSuporte) return;
   var limpo=limparPraFalar(texto);
   if(!limpo) return;
   try{
    window.speechSynthesis.cancel();
-   var u=new SpeechSynthesisUtterance(limpo);
-   u.lang='pt-BR'; var v=vozPtBr(); if(v)u.voice=v;
-   u.rate=1.0; u.pitch=0.9;
-   window.speechSynthesis.speak(u);
+   var v=vozPtBr(), frases=dividirPraFalar(limpo);
+   for(var i=0;i<frases.length;i++){
+    var u=new SpeechSynthesisUtterance(frases[i]);
+    u.lang=v&&v.lang?String(v.lang).replace('_','-'):'pt-BR';
+    if(v)u.voice=v;
+    /* Jovial sem correr: pitch levemente alto e ritmo natural. */
+    u.rate=1.0; u.pitch=1.05;
+    window.speechSynthesis.speak(u);
+   }
   }catch(e){}
  }
  function pararFala(){ if(audioSuporte){ try{ window.speechSynthesis.cancel(); }catch(e){} } }
