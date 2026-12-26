@@ -422,6 +422,26 @@
 .vchat.teclado .vchat-form{padding:8px 10px}
 </style>
 
+<style>
+/* ===== Comprar pelo site com o Vini (26/12/2026): pedido + Pix + comprovante + status ===== */
+.btn-site{background:linear-gradient(180deg,#33A1FF,#007BFF 55%,#0B2D68);color:#fff;border:1px solid #0B2D68;border-radius:9px;padding:12px;font-weight:800;font-size:.92rem;display:inline-flex;justify-content:center;align-items:center;gap:8px;cursor:pointer;font-family:inherit;box-shadow:0 4px 0 #082452,0 8px 14px rgba(0,90,200,.28)}
+.btn-site:active{transform:translateY(3px);box-shadow:0 1px 0 #082452}
+.vchat-msgs .msg .ped-qr{display:block;width:190px;height:190px;margin:10px auto 4px;border-radius:12px;background:#fff;padding:6px}
+.vchat-msgs .msg .ped-copia{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:9px;border:1.5px dashed #007BFF;border-radius:10px;background:#fff;color:#0B2D68;font-size:.72rem;word-break:break-all;text-align:center}
+.vchat-msgs .msg .ped-btn{display:block;width:100%;box-sizing:border-box;margin-top:9px;padding:12px;border:0;border-radius:999px;background:linear-gradient(180deg,#33A1FF,#007BFF 55%,#0B2D68);color:#fff;font-weight:800;font-size:.92rem;cursor:pointer;font-family:inherit;box-shadow:0 4px 0 #082452}
+.vchat-msgs .msg .ped-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #082452}
+.vchat-msgs .msg .ped-btn.secundario{background:#fff;color:#007BFF;border:1.5px solid #007BFF;box-shadow:none}
+.vchat-msgs .msg .ped-status{margin-top:10px;border-top:1px dashed #BFE0FF;padding-top:8px}
+.vchat-msgs .msg .ped-status div{font-size:.88rem;padding:3px 0;color:#486581}
+.vchat-msgs .msg .ped-status div.feito{color:#12263a;font-weight:700}
+.vchat-msgs .msg .ped-status div.atual{color:#007BFF;font-weight:800}
+.ped-form{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+.ped-form input{width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #BFE0FF;border-radius:10px;font-size:.95rem;font-family:inherit;background:#fff;color:#12263a}
+.ped-form .duas{display:flex;gap:7px}
+.ped-form .duas input{min-width:0}
+.ped-form .ped-erro{color:#b3261e;font-size:.82rem;font-weight:700;min-height:1em}
+</style>
+
 </head>
 <body>
 
@@ -1209,6 +1229,7 @@ function cardHTML(p, idx, uid){
         : '<span class="duo">Leve 2 frascos = <b>100ml</b> por R$ 240,00</span>') + '</div>' +
       '<div class="pcard-actions">' +
         '<button type="button" class="btn-pir" data-pirbtn="' + uid + 'pir-' + p.codigo + '" aria-expanded="false">Ver pirâmide olfativa ▾</button>' +
+        (['N21','N10','N90','N01','N108','N29','N30','N107','N105','N95','N102','N20'].indexOf(p.codigo)>=0 ? '<button type="button" class="btn-site" data-comprar-site="' + p.codigo + '">🛒 Comprar pelo site</button>' : '') +
         '<a class="btn-pedir" href="' + waLink(p) + '" target="_blank" rel="noopener">Pedir este no WhatsApp</a>' +
       '</div>' + pirHTML +
     '</div></article>';
@@ -1641,6 +1662,7 @@ renderKit();
    <button type="button" data-acao="preco">💰 Quanto custa?</button>
    <button type="button" data-acao="entrega">🚚 Como é a entrega?</button>
    <button type="button" data-acao="humano">💬 Pedir no WhatsApp</button>
+   <button type="button" data-acao="acompanhar">📦 Acompanhar meu pedido</button>
   </div>
  </div>
  <form class="vchat-form" id="viniChatForm">
@@ -1814,6 +1836,9 @@ renderKit();
  var topoImg=chat.querySelector('.vchat-topo img');
  function responderChat(pergunta){
   chatBolha(pergunta,'cliente');
+  var codCompra=(pergunta.toUpperCase().match(/\b(N21|N10|N90|N01|N108|N29|N30|N107|N105|N95|N102|N20|KIT|BS)\b/)||[])[1];
+  if(codCompra && /comprar|quero|fecha|fechar|pedir|pagar|pix/.test(normSite(pergunta)) && window.viniComprarSite){ window.viniComprarSite(codCompra); return; }
+  if(/acompanhar|meu pedido|status do pedido|cad[eê] meu/.test(normSite(pergunta)) && window.viniAcompanharPedido){ window.viniAcompanharPedido(); return; }
   var p=normSite(pergunta);
   var consulta=/preco|quanto|parecido|gosto|gosta|usou|uso|indica|recomenda|doce|fresco|marcante|suave|noite|festa|trabalho|presente|entrega|frete/.test(p);
   var est=document.createElement('div'); est.className='estado';
@@ -1879,6 +1904,7 @@ renderKit();
    else if(a==='preco')responderChat('Quanto custa um perfume?');
    else if(a==='entrega')responderChat('Como é a entrega?');
    else if(a==='humano'){ window.open(WA_LOJA,'_blank'); }
+   else if(a==='acompanhar'){ if(window.viniAcompanharPedido) window.viniAcompanharPedido(); }
   });
  });
  var SRc=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -1904,6 +1930,194 @@ renderKit();
   }
  }
  definirStatus();
+})();
+</script>
+
+<script>
+/* ===== Comprar pelo site com o Vini (26/12/2026) =====
+   Fluxo: cliente escolhe o perfume (botão "Comprar pelo site" no card
+   ou no chat) -> Vini coleta nome/email/CPF/endereço num formulário
+   dentro da conversa -> POST /api/pedidos/criar gera o Pix REAL
+   (Mercado Pago, preço do servidor) -> QR + copia e cola na conversa ->
+   cliente anexa o comprovante (Vini lê por visão) -> o status oficial
+   vem do Mercado Pago (polling) -> "Pagamento aprovado, pedido em
+   preparação" -> cliente acompanha pelo número (token guardado).
+   HONESTIDADE: a leitura do comprovante é conferência de apoio; quem
+   aprova é o Mercado Pago. Sem API no ar (503), o Vini avisa e oferece
+   o WhatsApp — nunca gera Pix falso. */
+(function(){
+ var API_PED='https://meu-funcionario-virtual-api-pedidos.vercel.app';
+ var msgs=document.getElementById('viniChatMsgs');
+ if(!msgs) return;
+ var PRECO_SITE={N21:120,N10:120,N90:150,N01:120,N108:120,N29:120,N30:120,N107:150,N105:150,N95:150,N102:120,N20:120,KIT:180,BS:59.9};
+ var NOMES={N21:'Scandal',N10:'Le Male',N90:'Baccarat Rouge 540',N01:'Good Girl',N108:'My Self',N29:'One Million',N30:'212 Men NYC',N107:'Delina',N105:'Erba Pura',N95:'Althair',N102:'Yara Lattafa',N20:'Fantasy',KIT:'Kit presente (perfume + caixa)',BS:'Body splash 200 ml'};
+ var ETAPAS=[['aguardando_pagamento','Pedido recebido'],['pago','Pagamento aprovado'],['separando','Preparando seu pedido'],['concluido','Concluído']];
+ var BRL=function(c){return 'R$ '+(c/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});};
+ var pollTimer=null;
+
+ function abrirChatSeFechado(){
+  var chat=document.getElementById('viniChat');
+  if(chat && !chat.classList.contains('aberto')){
+   var fl=document.getElementById('viniFlutuante');
+   if(fl) fl.click();
+  }
+ }
+ function bolha(html,quem){
+  var d=document.createElement('div'); d.className='msg '+quem; d.innerHTML=html;
+  msgs.appendChild(d);
+  if(window.__viniRolar) window.__viniRolar();
+  else msgs.scrollTop=msgs.scrollHeight;
+  return d;
+ }
+ function bolhaViniTexto(t){ // texto puro (escapado) no estilo do chat
+  var d=document.createElement('div'); d.className='msg vini'; d.textContent=t;
+  msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight; return d;
+ }
+ function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+ function statusHtml(st){
+  var idx=ETAPAS.findIndex(function(e){return e[0]===st;});
+  if(st==='cancelado') return '<div class="ped-status"><div class="atual">❌ Pedido cancelado</div></div>';
+  return '<div class="ped-status">'+ETAPAS.map(function(e,i){
+   var cls=i<idx?'feito':(i===idx?'atual':'');
+   var ic=i<idx?'✅':(i===idx?'🔵':'⚪');
+   return '<div class="'+cls+'">'+ic+' '+e[1]+'</div>';
+  }).join('')+'</div>';
+ }
+ function resumoPedido(p){
+  return p.itens.map(function(i){return i.cod+' · '+esc(i.nome)+' ×'+i.qtd;}).join('<br>')+'<br><b>Total: '+BRL(p.totalCents)+'</b>';
+ }
+
+ function acompanhar(token, silencioso){
+  return fetch(API_PED+'/api/pedidos/status?token='+encodeURIComponent(token))
+  .then(function(r){return r.json();})
+  .then(function(j){
+   if(!j||!j.pedido) throw new Error('status');
+   if(j.token){ try{ localStorage.setItem('inspiredPedidoToken', j.token); }catch(e){} token=j.token; }
+   var p=j.pedido;
+   if(!silencioso){ var bb=bolha('','vini'); bb.innerHTML='<b>Pedido #'+p.numero+'</b><br>'+resumoPedido(p)+statusHtml(p.status); }
+   if(p.status==='aguardando_pagamento'){
+    clearTimeout(pollTimer);
+    pollTimer=setTimeout(function(){
+     acompanhar(token, true).then(function(st){
+      if(st && st!=='aguardando_pagamento') acompanhar(token); // mudou: mostra o novo status
+     });
+    }, 20000);
+   }
+   return p.status;
+  })
+  .catch(function(){ if(!silencioso) bolhaViniTexto('Não consegui consultar agora. Tenta de novo em um minutinho — seu pedido está guardado pelo número.'); });
+ }
+
+ function iniciarCompra(cod){
+  cod=String(cod||'').toUpperCase();
+  if(!PRECO_SITE[cod]){ bolhaViniTexto('Esse eu fecho pelo WhatsApp da loja, tá? Toca em "Pedir no WhatsApp" aqui do chat 😊'); return; }
+  abrirChatSeFechado();
+  var d=bolha('','vini');
+  d.innerHTML='<b>'+cod+' · '+esc(NOMES[cod])+' — '+BRL(Math.round(PRECO_SITE[cod]*100))+'</b><br>Pra gerar seu Pix, preenche rapidinho (nome, email e CPF vão só pro Mercado Pago):'+
+   '<form class="ped-form" novalidate>'+
+   '<input name="nome" placeholder="Seu nome completo" autocomplete="name">'+
+   '<input name="email" type="email" placeholder="Seu email" autocomplete="email">'+
+   '<input name="cpf" inputmode="numeric" placeholder="Seu CPF (só números)">'+
+   '<div class="duas"><input name="cep" inputmode="numeric" placeholder="CEP"><input name="numero" placeholder="Nº"></div>'+
+   '<input name="rua" placeholder="Rua">'+
+   '<div class="duas"><input name="bairro" placeholder="Bairro"><input name="cidade" placeholder="Cidade"></div>'+
+   '<div class="duas"><input name="uf" maxlength="2" placeholder="UF"><input name="complemento" placeholder="Complemento (opcional)"></div>'+
+   '<input name="qtd" type="number" min="1" max="20" value="1" aria-label="Quantidade">'+
+   '<div class="ped-erro"></div>'+
+   '<button type="submit" class="ped-btn">💠 Gerar meu Pix</button></form>';
+  var form=d.querySelector('form'), erro=d.querySelector('.ped-erro');
+  form.addEventListener('submit',function(ev){
+   ev.preventDefault();
+   var v=function(n){ return (form.elements[n].value||'').trim(); };
+   var dados={ itens:[{cod:cod,qtd:Math.max(1,Math.floor(Number(v('qtd'))||1))}],
+    nome:v('nome'), email:v('email'), cpf:v('cpf'),
+    endereco:{cep:v('cep'),rua:v('rua'),numero:v('numero'),bairro:v('bairro'),cidade:v('cidade'),uf:v('uf'),complemento:v('complemento')} };
+   var btn=form.querySelector('button[type=submit]'); btn.disabled=true; btn.textContent='Gerando seu Pix…';
+   erro.textContent='';
+   fetch(API_PED+'/api/pedidos/criar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)})
+   .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
+   .then(function(x){
+    if(!x.ok){
+     if(x.j && x.j.code==='PIX_NAO_CONFIGURADO'){
+      bolhaViniTexto('O pagamento por Pix aqui do site está sendo ligado agora 🔧 Por enquanto, fecha pelo WhatsApp da loja que é rapidinho: toca em "Pedir no WhatsApp" aqui do chat.');
+     } else {
+      erro.textContent=(x.j&&x.j.erro)||'Confere os dados e tenta de novo.';
+     }
+     btn.disabled=false; btn.textContent='💠 Gerar meu Pix';
+     return;
+    }
+    var j=x.j;
+    try{ localStorage.setItem('inspiredPedidoToken', j.token); }catch(e){}
+    form.remove();
+    var ped=bolha('','vini');
+    ped.innerHTML='<b>Pedido #'+j.numero+' criado!</b><br>Subtotal '+BRL(j.subtotalCents)+(j.freteCents?(' · Frete '+BRL(j.freteCents)):(' · Frete grátis 🎉'))+'<br><b>Total: '+BRL(j.totalCents)+'</b>'+
+     (j.qr_code_base64?('<img class="ped-qr" alt="QR Code do Pix" src="data:image/png;base64,'+j.qr_code_base64+'">'):'')+
+     '<span class="ped-copia">'+esc(j.qr_code||'')+'</span>'+
+     '<button type="button" class="ped-btn" data-copiar>📋 Copiar código Pix</button>'+
+     '<button type="button" class="ped-btn secundario" data-ja-paguei>✅ Já paguei — verificar</button>'+
+     '<button type="button" class="ped-btn secundario" data-comprovante>🧾 Enviar comprovante</button>'+
+     '<input type="file" accept="image/*,.pdf" hidden>'+
+     statusHtml('aguardando_pagamento');
+    ped.querySelector('[data-copiar]').addEventListener('click',function(){
+     var b=this;
+     function feito(){ b.textContent='✅ Código copiado!'; setTimeout(function(){ b.textContent='📋 Copiar código Pix'; },2500); }
+     if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(j.qr_code||'').then(feito).catch(function(){ feito(); });
+     else feito();
+    });
+    ped.querySelector('[data-ja-paguei]').addEventListener('click',function(){
+     bolhaViniTexto('Conferindo no Mercado Pago… 🔎');
+     acompanhar(j.token);
+    });
+    var fileInp=ped.querySelector('input[type=file]');
+    ped.querySelector('[data-comprovante]').addEventListener('click',function(){ fileInp.click(); });
+    fileInp.addEventListener('change',function(){
+     var f=fileInp.files&&fileInp.files[0]; if(!f) return;
+     bolhaViniTexto('Recebi seu comprovante — lendo agora… 🧾');
+     var leitor=new FileReader();
+     leitor.onload=function(){
+      fetch(API_PED+'/api/pedidos/comprovante',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({imagem:String(leitor.result||'')})})
+      .then(function(r){return r.json();})
+      .then(function(c){
+       if(c && c.comprovante){
+        var linhas=['Li seu comprovante 🧾'];
+        if(c.valor!=null) linhas.push('Valor: R$ '+Number(c.valor).toLocaleString('pt-BR',{minimumFractionDigits:2}));
+        if(c.data) linhas.push('Data: '+c.data);
+        if(c.pagador) linhas.push('Pagador: '+c.pagador);
+        linhas.push('Agora confirmo no Mercado Pago — é ele que aprova de verdade, tá?');
+        bolhaViniTexto(linhas.join('\n'));
+       } else {
+        bolhaViniTexto('Hmm, não consegui reconhecer um comprovante de Pix nessa imagem 🤔 Tenta um print mais nítido da tela de confirmação do banco.');
+       }
+       acompanhar(j.token);
+      })
+      .catch(function(){ bolhaViniTexto('Não consegui ler agora. Sem problema: toco em "Já paguei — verificar" que eu confirmo direto no Mercado Pago.'); });
+     };
+     leitor.readAsDataURL(f);
+    });
+    acompanhar(j.token, true);
+   })
+   .catch(function(){ erro.textContent='Sem conexão agora. Tenta de novo em um minutinho.'; btn.disabled=false; btn.textContent='💠 Gerar meu Pix'; });
+  });
+ }
+
+ // Botão "Comprar pelo site" nos cards (delegação — cards são renderizados por JS)
+ document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-comprar-site]'):null;
+  if(!b) return;
+  e.preventDefault();
+  iniciarCompra(b.getAttribute('data-comprar-site'));
+ });
+
+ // API pública mínima pro chat (chips e links internos chamam)
+ window.viniComprarSite=iniciarCompra;
+ window.viniAcompanharPedido=function(){
+  abrirChatSeFechado();
+  var t=null; try{ t=localStorage.getItem('inspiredPedidoToken'); }catch(e){}
+  if(!t){ bolhaViniTexto('Você ainda não tem pedido por aqui neste aparelho. Escolhe um perfume no catálogo e toca em "Comprar pelo site" que eu gero seu número 😊'); return; }
+  bolhaViniTexto('Consultando seu pedido… 🔎');
+  acompanhar(t);
+ };
 })();
 </script>
 

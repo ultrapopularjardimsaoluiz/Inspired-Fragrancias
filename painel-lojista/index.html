@@ -233,7 +233,28 @@ body{padding-bottom:110px}
     <div class="acc mod-pedidos">
       <button class="acc-head" aria-expanded="false">📦 Pedidos <span class="chev">▾</span></button>
       <div class="acc-body hidden">
-        <p class="nota" style="margin:0 0 8px">Pedido que o Vini fecha no WhatsApp cai aqui: <b>🆕 Novo → 📦 Separando → ✅ Concluído</b>. Quem separa toca no botão do pedido pra avançar o status. Demonstração com pedidos de exemplo.</p>
+        <p class="nota" style="margin:0 0 8px">Pedido que o Vini fecha no site ou no WhatsApp cai aqui: <b>🆕 Novo → 📦 Separando → ✅ Concluído</b>. Quem separa toca no botão do pedido pra avançar o status. Demonstração com pedidos de exemplo.</p>
+        <style>
+.ped-real-box{margin:0 0 10px;padding:10px;border:1.5px dashed #b98a1c;border-radius:12px;background:#fffdf4}
+.ped-real-box b{color:#0a1f3d}
+.ped-real-box textarea{width:100%;box-sizing:border-box;min-height:52px;border:1.5px solid #ddd5ba;border-radius:9px;padding:8px;font-size:.78rem;font-family:inherit;margin-top:6px}
+.ped-real-box .linha{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ped-real-box button{padding:10px 14px;border-radius:999px;border:1.5px solid #0a1f3d;background:#0a1f3d;color:#f2d57e;font-weight:800;cursor:pointer;font-family:inherit}
+.ped-real-box button.claro{background:#fff;color:#0a1f3d}
+.ped-real-box .ok{color:#1d7a3a;font-weight:700;font-size:.85rem}
+.ped-card .ped-end{font-size:.8rem;color:#5a7186;margin-top:2px}
+</style>
+<div class="ped-real-box" id="pedRealBox">
+ <b>📥 Pedidos reais do site</b>
+ <div style="font-size:.85rem;margin-top:2px">Cola aqui o <b>código do pedido</b> que o cliente te mostrar (ele recebe no chat do site e pode te mandar pelo WhatsApp) — ou abre o link do pedido no celular que ele cai aqui sozinho. Pedido pago entra no quadro, dá baixa no estoque e apita 🔊</div>
+ <textarea id="pedRealToken" placeholder="Cola o código do pedido aqui…"></textarea>
+ <div class="linha">
+  <button type="button" id="pedRealBtn">📥 Trazer pedido</button>
+  <button type="button" id="pedRealSom" class="claro">🔔 Ativar som de pedido novo</button>
+ </div>
+ <div class="ok" id="pedRealOk"></div>
+</div>
+
         <div class="ped-board" id="pedBoardI"></div>
       </div>
     </div>
@@ -444,7 +465,7 @@ function renderPedidosI(){
    return '<div class="ped-card"><div class="ped-top"><span class="ped-num">#'+p.id+'</span>'+
     '<span class="ped-tempo" data-desde-i="'+p.desde+'">⏱ '+pedTempoI(p.desde)+'</span></div>'+
     '<div class="ped-cli">'+p.cliente+' · '+pedHoraI(p.desde)+'</div>'+
-    '<div class="ped-itens">'+p.itens+'</div><div class="ped-val">'+reais(p.valor)+'</div>'+acao+'</div>';
+    '<div class="ped-itens">'+p.itens+'</div>'+(p.endereco?'<div class="ped-end">📍 '+p.endereco+'</div>':'')+'<div class="ped-val">'+reais(p.valor)+'</div>'+acao+'</div>';
   }).join(''):'<div class="ped-vazio">Nenhum pedido aqui</div>';
   return '<div class="ped-col"><h3>'+col.titulo+'<span class="qtd">'+itens.length+'</span></h3>'+cards+'</div>';
  }).join('');
@@ -819,5 +840,120 @@ if(ultimo==='vendedor'||ultimo==='lojista'||ultimo==='admin')mostrar(ultimo);
  window.addEventListener('resize',function(){if(window.innerHeight<520)flut.classList.add('mini');else if(chat.hidden&&document.activeElement===document.body)flut.classList.remove('mini');});
 })();
 </script>
+<script>
+/* ===== Pedidos REAIS do site no painel (26/12/2026) =====
+   O pedido nasce no site (chat do Vini) e vive num token assinado.
+   O painel traz o pedido de 3 jeitos: (1) link ?pedido=<token> na URL,
+   (2) código colado pelo lojista, (3) polling dos tokens já trazidos.
+   Pedido com pagamento CONFIRMADO pelo servidor (Mercado Pago) entra
+   no quadro como NOVO, dá baixa no estoque (PRODUTOS + salvarEstoque)
+   e soma em vendidoHoje — uma vez só por pedido (controle local).
+   Avançar no quadro chama /api/admin/avancar e guarda o token novo. */
+(function(){
+ var API_PED='https://meu-funcionario-virtual-api-pedidos.vercel.app';
+ var box=document.getElementById('pedRealBox'); if(!box) return;
+ var ta=document.getElementById('pedRealToken'), okEl=document.getElementById('pedRealOk');
+ var conhecidos={}; // numero -> {token, baixado}
+ try{ conhecidos=JSON.parse(localStorage.getItem('inspiredPedidosReais')||'{}')||{}; }catch(e){ conhecidos={}; }
+ var audioCtx=null, somLigado=false;
+ document.getElementById('pedRealSom').addEventListener('click',function(){
+  try{ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)(); audioCtx.resume(); somLigado=true; apitar(); this.textContent='🔔 Som ativado'; }catch(e){}
+ });
+ function apitar(){
+  if(!somLigado||!audioCtx) return;
+  try{
+   [880,1174].forEach(function(f,i){
+    var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.frequency.value=f; o.type='sine'; g.gain.value=.12;
+    o.connect(g); g.connect(audioCtx.destination);
+    var t=audioCtx.currentTime+i*.18; o.start(t); o.stop(t+.16);
+   });
+  }catch(e){}
+ }
+ function salvarConhecidos(){ try{ localStorage.setItem('inspiredPedidosReais', JSON.stringify(conhecidos)); }catch(e){} }
+ function itensTxt(itens){ return itens.map(function(i){ return i.cod+' · '+i.nome+' ×'+i.qtd; }).join(' · '); }
+ function enderecoTxt(e){ if(!e) return ''; return [e.rua&&e.rua+', '+(e.numero||''), e.bairro, e.cidade&&e.cidade+'/'+(e.uf||'')].filter(Boolean).join(' — '); }
+
+ function aplicarPedido(j, tokenNovo){
+  var p=j.pedido; if(!p) return;
+  var reg=conhecidos[p.numero]||{token:tokenNovo||null, baixado:false};
+  if(tokenNovo) reg.token=tokenNovo;
+  if(j.token) reg.token=j.token;
+  conhecidos[p.numero]=reg; salvarConhecidos();
+  var existente=null;
+  for(var i=0;i<PEDIDOS_I.length;i++){ if(PEDIDOS_I[i].numeroReal===p.numero){ existente=PEDIDOS_I[i]; break; } }
+  if(p.status==='pago' || p.status==='separando' || p.status==='concluido'){
+   if(!existente){
+    PEDIDOS_I.unshift({ id:9000+p.numero, numeroReal:p.numero, cliente:p.nome, itens:itensTxt(p.itens), endereco:enderecoTxt(p.endereco), valor:p.totalCents/100, status:p.status==='pago'?'novo':p.status, desde:p.criadoEm||Date.now(), token:reg.token });
+    renderPedidosI();
+    if(p.status==='pago'){ apitar(); if(typeof celebrarViniI==='function') celebrarViniI(); }
+   } else if(existente.status !== (p.status==='pago'?'novo':p.status)){
+    existente.status = p.status==='pago'?'novo':p.status; renderPedidosI();
+   }
+   if(!reg.baixado){
+    reg.baixado=true; salvarConhecidos();
+    p.itens.forEach(function(it){
+     for(var k=0;k<PRODUTOS.length;k++){ if(PRODUTOS[k].cod===it.cod){ PRODUTOS[k].estoque=Math.max(0,PRODUTOS[k].estoque-it.qtd); PRODUTOS[k].vendidosHoje=(PRODUTOS[k].vendidosHoje||0)+it.qtd; } }
+    });
+    if(typeof salvarEstoque==='function') salvarEstoque();
+    if(typeof renderEstoque==='function') renderEstoque();
+    if(typeof vendidoHoje!=='undefined'){ try{ vendidoHoje+=p.totalCents/100; if(typeof renderMetas==='function') renderMetas(); }catch(e){} }
+   }
+  }
+ }
+ function trazer(token, silencioso){
+  if(!token) return Promise.resolve();
+  return fetch(API_PED+'/api/pedidos/status?token='+encodeURIComponent(token))
+  .then(function(r){ return r.json(); })
+  .then(function(j){
+   if(j && j.pedido){ aplicarPedido(j, token); if(!silencioso && okEl) okEl.textContent='✅ Pedido #'+j.pedido.numero+' atualizado: '+j.pedido.status.replace('_',' ')+'.'; }
+   else if(!silencioso && okEl) okEl.textContent='⚠️ Não reconheci esse código. Confere se copiou inteiro.';
+  })
+  .catch(function(){ if(!silencioso && okEl) okEl.textContent='⚠️ Sem conexão com a API de pedidos agora (ela pode ainda não estar no ar).'; });
+ }
+ document.getElementById('pedRealBtn').addEventListener('click',function(){
+  var t=(ta.value||'').trim();
+  var m=t.match(/pedido=([A-Za-z0-9_\-.]+)/); if(m) t=m[1];
+  if(!t){ okEl.textContent='Cola o código do pedido primeiro.'; return; }
+  trazer(t); ta.value='';
+ });
+ // link ?pedido=<token> (o cliente manda pro lojista; abre e cai aqui)
+ try{
+  var q=new URLSearchParams(location.search).get('pedido');
+  if(q){ trazer(q); }
+ }catch(e){}
+ // polling leve dos pedidos conhecidos (30s)
+ setInterval(function(){
+  Object.keys(conhecidos).forEach(function(n){ if(conhecidos[n].token) trazer(conhecidos[n].token, true); });
+ }, 30000);
+ Object.keys(conhecidos).forEach(function(n){ if(conhecidos[n].token) trazer(conhecidos[n].token, true); });
+
+ // Avanço de status REAL: intercepta o clique do quadro pros pedidos reais
+ var board=document.getElementById('pedBoardI');
+ if(board){
+  board.addEventListener('click',function(e){
+   var b=e.target.closest?e.target.closest('[data-ped-i]'):null; if(!b) return;
+   var id=Number(b.getAttribute('data-ped-i'));
+   var p=null; for(var i=0;i<PEDIDOS_I.length;i++){ if(PEDIDOS_I[i].id===id) p=PEDIDOS_I[i]; }
+   if(!p || !p.numeroReal || !p.token) return; // exemplo/demo: handler original cuida
+   e.stopImmediatePropagation();
+   var para=p.status==='novo'?'separando':(p.status==='separando'?'concluido':null);
+   if(!para) return;
+   fetch(API_PED+'/api/admin/avancar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:p.token,para:para})})
+   .then(function(r){ return r.json(); })
+   .then(function(j){
+    if(j && j.token){
+     p.token=j.token; p.status=para;
+     if(conhecidos[p.numeroReal]){ conhecidos[p.numeroReal].token=j.token; salvarConhecidos(); }
+     renderPedidosI();
+     if(para==='concluido' && typeof celebrarViniI==='function') celebrarViniI();
+    } else if(okEl){ okEl.textContent='⚠️ '+((j&&j.erro)||'Não consegui avançar agora.'); }
+   })
+   .catch(function(){ if(okEl) okEl.textContent='⚠️ Sem conexão pra avançar o status agora.'; });
+  }, true);
+ }
+})();
+</script>
+
 </body>
 </html>
