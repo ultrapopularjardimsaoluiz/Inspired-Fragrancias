@@ -2323,8 +2323,32 @@ renderKit();
   pose(consulta?'pensando':'notebook');
   status.textContent=consulta?'Vini está pesquisando… 🔎':'Vini está digitando…';
   var t0=Date.now();
+  /* Tempo MINIMO de trabalho VISIVEL (pedido do Luis, 26/12/2026):
+     a cliente quer VER o Vini trabalhando por um tempinho, igual a
+     Muse pesquisando/digitando no WhatsApp. Consulta/pesquisa
+     encena mais (2,8s) que resposta simples (1,8s); se a API
+     demorar mais, vale o tempo real. Vale pro responderChat inteiro
+     (os chips de FAQ passam por aqui tambem e ganham o mesmo tempo:
+     consistencia da encenacao). A espera e VISUAL (poses/status) —
+     o texto da RESPOSTA nao ganha muletas tipo "um momento". */
+  var tempoMinimo=consulta?2800:1800;
+  var respondeu=false, timerNotebook=null;
+  if(consulta){
+   /* Fase 2 da pesquisa: ~1,2s depois, ainda esperando, o Vini vai
+      pro NOTEBOOK pesquisar no catalogo (pose grande + avatar do
+      estado + status), como o Luis pediu. */
+   timerNotebook=setTimeout(function(){
+    if(respondeu)return;
+    av.src='vini/vini-notebook.webp';
+    if(topoImg)topoImg.src='vini/vini-notebook.webp';
+    pose('notebook');
+    status.textContent='Vini está pesquisando no catálogo… 💻';
+    var dt=dig.querySelector('.dig-txt'); if(dt)dt.textContent='Vini está pesquisando no catálogo… 💻';
+   },1200);
+  }
   var hist=Array.prototype.slice.call(chatMsgs.querySelectorAll('.msg')).filter(function(m){return !m.classList.contains('digitando');}).slice(-9,-1).map(function(m){return {role:m.classList.contains('cliente')?'user':'assistant',content:m.textContent};});
   function fimChat(texto){
+   respondeu=true; if(timerNotebook){ clearTimeout(timerNotebook); timerNotebook=null; }
    var fecha=/resumo pro lojista|quero|pedir|comprar|fechar/.test(p)||/Resumo pro lojista/.test(texto);
    chatBolha(texto,'vini');
    anexarAcoesChat(texto,p);
@@ -2343,8 +2367,8 @@ renderKit();
   fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
    body:JSON.stringify({pergunta:pergunta,catalogoInspired:true,historico:hist})})
   .then(function(r){return r.json();})
-  .then(function(d){ var espera=Math.max(0,(consulta?1900:1200)-(Date.now()-t0)); setTimeout(function(){ fimChat(d&&d.resposta?d.resposta:bancoLocal(p)); },espera); })
-  .catch(function(){ var espera=Math.max(0,(consulta?1900:1200)-(Date.now()-t0)); setTimeout(function(){ fimChat(bancoLocal(p)); },espera); });
+  .then(function(d){ var espera=Math.max(0,tempoMinimo-(Date.now()-t0)); setTimeout(function(){ fimChat(d&&d.resposta?d.resposta:bancoLocal(p)); },espera); })
+  .catch(function(){ var espera=Math.max(0,tempoMinimo-(Date.now()-t0)); setTimeout(function(){ fimChat(bancoLocal(p)); },espera); });
  }
  function abrirChat(){
   if(chatAberto)return; chatAberto=true;

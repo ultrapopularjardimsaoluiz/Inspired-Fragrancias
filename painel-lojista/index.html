@@ -809,30 +809,72 @@ if(ultimo==='vendedor'||ultimo==='lojista'||ultimo==='admin')mostrar(ultimo);
   .catch(function(){var espera=Math.max(0,900-(Date.now()-t0));setTimeout(function(){digitando.remove();bolha(responder(q),'vini');},espera);});
  }
  document.querySelectorAll('[data-perg]').forEach(function(b){b.addEventListener('click',function(){enviar(b.getAttribute('data-perg'));});});
- form.addEventListener('submit',function(e){e.preventDefault();enviar(input.value);});
+ var pararMicAoEnviar=null; /* preenchido pelo bloco do microfone: enviar com o mic aberto para a escuta antes de mandar */
+ form.addEventListener('submit',function(e){e.preventDefault();if(pararMicAoEnviar)pararMicAoEnviar();enviar(input.value);});
  // Microfone: transcreve a voz (Web Speech API do navegador, pt-BR, grátis)
+ // Modelo WhatsApp (mesma logica do chat da Inspired): a fala ACUMULA
+ // no campo e quem envia e a pessoa — pausa nao envia nada sozinha.
  var micBtn=document.getElementById('viniMic'),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(micBtn){
   if(!SR){micBtn.style.display='none';}
   else{
-   var rec=null,ouvindo=false,phOrig=input.getAttribute('placeholder')||'';
-   function pararMic(){ouvindo=false;micBtn.classList.remove('ouvindo');input.setAttribute('placeholder',phOrig);}
-   micBtn.addEventListener('click',function(){
-    if(ouvindo){if(rec){try{rec.stop();}catch(e){}}return;}
-    rec=new SR();rec.lang='pt-BR';rec.interimResults=true;rec.maxAlternatives=1;
-    ouvindo=true;micBtn.classList.add('ouvindo');
-    input.setAttribute('placeholder','Ouvindo... fala sua pergunta 🎙️');input.focus();
-    rec.onresult=function(ev){
-     var parcial='',final='';
-     for(var i=ev.resultIndex;i<ev.results.length;i++){
-      if(ev.results[i].isFinal)final+=ev.results[i][0].transcript;else parcial+=ev.results[i][0].transcript;
+   /* O Chrome fecha um trecho "final" a cada PAUSA de quem fala,
+      entao NADA pode ser enviado sozinho. A fala vai ACUMULANDO no
+      campo (continuous) e quem envia e a pessoa: toca no mic de novo
+      pra parar (o texto fica no campo pra revisar) ou toca no botao
+      enviar (o submit chama pararMicAoEnviar antes de enviar). Se o
+      Chrome/Android encerrar a escuta sozinho, ela recomeca sozinha
+      sem perder o que ja foi dito. */
+   var rec=null,ouvindo=false,intencaoParar=true,erroPerm=false,restarts=0;
+   var bufferVoz='',sessaoVoz='';
+   var phOrig=input.getAttribute('placeholder')||'';
+   var LIMITE_VOZ=500;
+   function juntarVoz(partes){var out=[];for(var i=0;i<partes.length;i++){var p=(partes[i]||'').replace(/\s+/g,' ').trim();if(p)out.push(p);}return out.join(' ');}
+   function encerrarEscuta(){ouvindo=false;micBtn.classList.remove('ouvindo');if(!erroPerm)input.setAttribute('placeholder',phOrig); /* com erro de permissao, quem manda no placeholder e o aviso do onerror */ }
+   function pararMic(){intencaoParar=true;if(rec){try{rec.stop();}catch(e){}}encerrarEscuta();}
+   pararMicAoEnviar=pararMic;
+   function criarRec(){
+    var r=new SR();r.lang='pt-BR';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+    sessaoVoz='';
+    r.onresult=function(ev){
+     if(!ouvindo)return;
+     restarts=0;
+     var finais='',parcial='';
+     for(var i=0;i<ev.results.length;i++){
+      if(ev.results[i].isFinal)finais+=ev.results[i][0].transcript;else parcial+=ev.results[i][0].transcript;
      }
-     if(final){var txt=final.trim();pararMic();input.value='';if(txt)enviar(txt);}
-     else if(parcial){input.value=parcial;}
+     sessaoVoz=finais.replace(/\s+/g,' ').trim();
+     input.value=juntarVoz([bufferVoz,sessaoVoz,parcial]);
+     if(input.value.length>=LIMITE_VOZ)pararMic();
     };
-    rec.onerror=function(ev){pararMic();if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){input.setAttribute('placeholder','Permite o microfone pra falar 🎙️');setTimeout(function(){input.setAttribute('placeholder',phOrig);},3000);}};
-    rec.onend=function(){pararMic();};
-    try{rec.start();}catch(e){pararMic();}
+    r.onerror=function(ev){
+     if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){
+      erroPerm=true;intencaoParar=true;encerrarEscuta();
+      input.setAttribute('placeholder','Permite o microfone pra falar 🎙️');
+      setTimeout(function(){if(!ouvindo)input.setAttribute('placeholder',phOrig);},3000);
+     }
+     /* outros erros: quem decide e o onend (reinicia se a pessoa nao pediu pra parar) */
+    };
+    r.onend=function(){
+     if(intencaoParar||erroPerm){encerrarEscuta();return;}
+     bufferVoz=juntarVoz([bufferVoz,sessaoVoz]);sessaoVoz='';
+     if(restarts>=5){encerrarEscuta();return;}
+     restarts++;
+     setTimeout(function(){
+      if(intencaoParar||erroPerm||!ouvindo)return;
+      rec=criarRec();
+      try{rec.start();}catch(e){encerrarEscuta();}
+     },300);
+    };
+    return r;
+   }
+   micBtn.addEventListener('click',function(){
+    if(ouvindo){pararMic();return;}
+    bufferVoz=input.value||'';sessaoVoz='';restarts=0;erroPerm=false;intencaoParar=false;
+    ouvindo=true;micBtn.classList.add('ouvindo');
+    input.setAttribute('placeholder','Ouvindo... pode falar com calma, sem pressa 🎙️');input.focus();
+    rec=criarRec();
+    try{rec.start();}catch(e){intencaoParar=true;encerrarEscuta();}
    });
   }
  }
