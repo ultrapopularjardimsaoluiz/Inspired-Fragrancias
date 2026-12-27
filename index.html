@@ -447,6 +447,7 @@
 .ped-form .ped-qtd{font-weight:800;color:#0B2D68;font-size:.92rem}
 .ped-form .ped-qtd input{margin-top:4px}
 .ped-form .ped-qtd[hidden]{display:none}
+.ped-form .ped-dica-par{font-size:.83rem;line-height:1.35;color:#0B2D68;background:#EAF4FF;border:1px dashed #7FB8F0;border-radius:10px;padding:7px 10px}
 .ped-form .ped-endereco{display:flex;flex-direction:column;gap:7px}
 .ped-form .ped-endereco[hidden]{display:none}
 .ped-form .ped-cep-msg{color:#9a6a00;font-size:.82rem;font-weight:700;min-height:1em}
@@ -521,8 +522,8 @@
       </div>
       <div class="hero-price">
         <div class="hp-top">KIT 2×50ML = 100ML</div>
-        <div class="hp-big">R$ 240,00</div>
-        <div class="hp-note">Dois frascos de 50ml da linha clássica — monte o seu par</div>
+        <div class="hp-big">R$ 199,00</div>
+        <div class="hp-note">Dois frascos de 50ml da linha clássica — monte o seu par e economize R$ 41</div>
       </div>
       <div class="hero-price">
         <div class="hp-top">LINHA PREMIUM 50ML</div>
@@ -830,7 +831,7 @@
 <section class="block" id="catalogo" style="padding-top:36px">
   <div class="wrap">
     <div class="sec-head"><h2>Catálogo completo</h2></div>
-    <p class="sec-sub">Cada fragrância tem <b>nome próprio Inspired</b> (Inspired + código) — o nome do perfume original aparece só como referência descritiva, em <b>“inspirado em…”</b>. São criações próprias da Inspired, no frasco de 50ml por <b>R$ 120,00 (R$ 2,40/ml)</b>; dois frascos somam <b>100ml por R$ 240,00</b>. A <b>linha premium</b> vem no frasco de 50ml por <b>R$ 150,00 (R$ 3,00/ml)</b>, com <b>selo de 25% OFF levando 2 frascos = 100ml</b> (de R$ 300,00 por R$ 225,00). Parcele em <b>até 4x sem juros</b> e, se precisar, troque em <b>até 7 dias úteis</b> após o recebimento. <b>Frete grátis</b> em pedidos acima de <b>R$ 299</b>; abaixo disso, a entrega é fixa de R$ 15. Busque pela referência (ex.: Sauvage), pelo nome Inspired ou pelo código (ex.: N25) e toque em “Comprar pelo site” no perfume (ou peça pelo WhatsApp). Em cada perfume, “Ver pirâmide olfativa” mostra as notas do perfume original que inspirou a fragrância, conforme as fichas do Fragrantica — a criação Inspired é própria. <b>Imagens meramente ilustrativas</b> — a tampa e o frasco podem variar conforme o estoque da loja.</p>
+    <p class="sec-sub">Cada fragrância tem <b>nome próprio Inspired</b> (Inspired + código) — o nome do perfume original aparece só como referência descritiva, em <b>“inspirado em…”</b>. São criações próprias da Inspired, no frasco de 50ml por <b>R$ 120,00 (R$ 2,40/ml)</b>; dois frascos somam <b>100ml por R$ 199,00 (economize R$ 41)</b>. A <b>linha premium</b> vem no frasco de 50ml por <b>R$ 150,00 (R$ 3,00/ml)</b>, com <b>selo de 25% OFF levando 2 frascos = 100ml</b> (de R$ 300,00 por R$ 225,00). Parcele em <b>até 4x sem juros</b> e, se precisar, troque em <b>até 7 dias úteis</b> após o recebimento. <b>Frete grátis</b> em pedidos acima de <b>R$ 299</b>; abaixo disso, a entrega é fixa de R$ 15. Busque pela referência (ex.: Sauvage), pelo nome Inspired ou pelo código (ex.: N25) e toque em “Comprar pelo site” no perfume (ou peça pelo WhatsApp). Em cada perfume, “Ver pirâmide olfativa” mostra as notas do perfume original que inspirou a fragrância, conforme as fichas do Fragrantica — a criação Inspired é própria. <b>Imagens meramente ilustrativas</b> — a tampa e o frasco podem variar conforme o estoque da loja.</p>
     <div class="catalog-tools">
       <div class="search-big">
         <span aria-hidden="true">⌕</span>
@@ -1192,7 +1193,7 @@ function frasco(p, idx){
     '<div class="pcard-shade" style="background:linear-gradient(165deg,' + PAL[k][2] + ',transparent 55%)"></div>';
 }
 function waLink(p){
-  var msg = "Olá! Quero pedir o Inspired " + p.codigo + " (inspirado em " + p.nome + ") — frasco 50ml, " + p.preco + "." + (p.premium ? " É da linha premium — tenho interesse na oferta de 2 frascos (100ml) com 25% OFF, por R$ 225,00." : " Se levar 2 frascos, são 100ml por R$ 240,00.");
+  var msg = "Olá! Quero pedir o Inspired " + p.codigo + " (inspirado em " + p.nome + ") — frasco 50ml, " + p.preco + "." + (p.premium ? " É da linha premium — tenho interesse na oferta de 2 frascos (100ml) com 25% OFF, por R$ 225,00." : " Se levar 2 frascos, são 100ml por R$ 199,00 (economize R$ 41).");
   return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
 }
 /* Fotos lifestyle em Paris do carrossel de Mais procurados — uma por fragrância */
@@ -1237,7 +1238,7 @@ function cardHTML(p, idx, uid){
       '<span class="pcard-ml"><b>' + (p.premium ? 'R$ 3,00' : 'R$ 2,40') + '</b> por ml · ou <b>' + (p.premium ? '4x de R$ 37,50' : '4x de R$ 30,00') + ' sem juros</b></span>' +
       (p.premium
         ? '<span class="duo">Leve 2 frascos = <b>100ml</b>: <s>R$ 300,00</s> <b>R$ 225,00</b> (R$ 2,25/ml)</span><span class="seal-off">25% OFF LEVANDO 2 FRASCOS</span>'
-        : '<span class="duo">Leve 2 frascos = <b>100ml</b> por R$ 240,00</span>') + '</div>' +
+        : '<span class="duo">Leve 2 frascos = <b>100ml</b> por R$ 199,00 — economize R$ 41</span>') + '</div>' +
       '<div class="pcard-actions">' +
         '<button type="button" class="btn-pir" data-pirbtn="' + uid + 'pir-' + p.codigo + '" aria-expanded="false">Ver pirâmide olfativa ▾</button>' +
         '<button type="button" class="btn-site" data-comprar-site="' + p.codigo + '">🛒 Comprar pelo site</button>' +
@@ -2637,6 +2638,9 @@ renderKit();
   var d=bolha('','vini');
   var ehExc=cod.indexOf('EXC')===0;
   var ehVale=cod.indexOf('VALE')===0;
+  /* Clássico = perfume Nxx de R$ 120 (fora kit/EXC/VALE e fora os
+     premium de R$ 150): mostra a dica da oferta do par (R$ 199). */
+  var ehClassico=!ehKit && !ehExc && !ehVale && /^N\d+$/.test(cod) && PRECO_SITE[cod]===120;
   var precoCab=ehKit?Math.round(precoKitSite(kit)*100):Math.round(PRECO_SITE[cod]*100);
   var tituloCab=ehKit?('🎁 '+esc(KIT_BASES_SITE[kit.base].nome)+' — Inspired '+esc(kit.perfume)+' · '+esc(kit.nomePerfume||'')):(cod+' · '+esc(NOMES[cod]));
   d.innerHTML='<b>'+tituloCab+' — '+BRL(precoCab)+'</b>'+(ehKit&&kit.comps&&kit.comps.length?'<br>Complementos ('+kit.comps.map(esc).join(', ')+'): a gente confirma no WhatsApp, <b>sem custo agora</b> 😊':'')+(ehExc?'<br><b>Entrada de 50%</b> do seu perfume exclusivo — o restante você paga na entrega, e as notas você confirma com o Luis no WhatsApp 💙':'')+(ehVale?'<br>🎁 Você paga agora e recebe o <b>número do vale</b> (o nº do pedido). Ele(a) chama a loja com esse número e escolhe ou monta o perfume do jeito dela(e) 💙':'')+'<br>Pra gerar seu Pix, preenche rapidinho (nome, email e CPF vão só pro Mercado Pago):'+
@@ -2645,6 +2649,7 @@ renderKit();
    '<input name="email" type="email" placeholder="Seu email" autocomplete="email">'+
    '<input name="cpf" inputmode="numeric" placeholder="Seu CPF (só números)">'+
    '<label class="ped-qtd"'+(ehKit?' hidden':'')+'>Quantidade (quantos você quer?)<input name="qtd" type="number" min="1" max="20" value="1" aria-label="Quantidade"></label>'+
+   (ehClassico?'<div class="ped-dica-par">💡 Levando 2 ou mais, cada par sai por R$ 199 (economia de R$ 41 por par) — o desconto entra sozinho no total.</div>':'')+
    '<div class="ped-receber">Como você quer receber?</div>'+
    '<button type="button" class="ped-btn ped-escolha" data-receber="entrega">🏠 Entrega no meu endereço</button>'+
    '<button type="button" class="ped-btn ped-escolha" data-receber="retirada">📍 Vou retirar / combinar com a loja</button>'+
@@ -2750,7 +2755,7 @@ renderKit();
     try{ localStorage.setItem('inspiredPedidoToken', j.token); }catch(e){}
     form.remove();
     var ped=bolha('','vini');
-    ped.innerHTML='<b>Pedido #'+j.numero+' criado!</b><br>Subtotal '+BRL(j.subtotalCents)+(j.entrega===false?(' · 📍 Retirada / combinar com a loja'):(j.freteCents?(' · Frete '+BRL(j.freteCents)):(' · Frete grátis 🎉')))+'<br><b>Total: '+BRL(j.totalCents)+'</b>'+
+    ped.innerHTML='<b>Pedido #'+j.numero+' criado!</b><br>Subtotal '+BRL(j.subtotalCents)+(j.entrega===false?(' · 📍 Retirada / combinar com a loja'):(j.freteCents?(' · Frete '+BRL(j.freteCents)):(' · Frete grátis 🎉')))+(j.descontoParCents?('<br>💡 Par de clássicos: −'+BRL(j.descontoParCents)+' — desconto já aplicado no subtotal 🎉'):'')+'<br><b>Total: '+BRL(j.totalCents)+'</b>'+
      (j.qr_code_base64?('<img class="ped-qr" alt="QR Code do Pix" src="data:image/png;base64,'+j.qr_code_base64+'">'):'')+
      '<span class="ped-copia">'+esc(j.qr_code||'')+'</span>'+
      '<button type="button" class="ped-btn" data-copiar>📋 Copiar código Pix</button>'+
