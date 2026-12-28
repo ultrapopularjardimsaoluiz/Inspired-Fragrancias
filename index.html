@@ -390,6 +390,15 @@
 .vchat-msgs .msg{max-width:82%;padding:10px 14px;border-radius:14px;margin-bottom:10px;font-size:.95rem;line-height:1.45;box-shadow:0 2px 8px rgba(10,40,110,.08);white-space:pre-wrap;color:#12263a}
 .vchat-msgs .msg.cliente{background:#fff;margin-right:auto;border-bottom-left-radius:4px}
 .vchat-msgs .msg.vini{background:#D9F2E3;margin-left:auto;border-bottom-right-radius:4px}
+.vchat-msgs .msg.sacola-msg{background:transparent;box-shadow:none;padding:0 4px;overflow:visible}
+.sacola-nuvem{position:relative;background:#fff;border-radius:46% 54% 52% 48%/58% 60% 40% 44%;padding:22px 20px 16px;box-shadow:0 6px 22px rgba(10,40,110,.16);text-align:center}
+.sacola-nuvem img{display:block;width:100%;border-radius:16px}
+.sacola-nuvem .sacola-legenda{margin-top:9px;font-size:.86rem;font-weight:700;color:#0B2D68;line-height:1.35;white-space:normal}
+.sacola-pensamento{position:relative;height:36px}
+.sacola-pensamento i{position:absolute;background:#fff;border-radius:50%;box-shadow:0 3px 8px rgba(10,40,110,.14)}
+.sacola-pensamento i.b1{width:22px;height:22px;right:38px;top:2px}
+.sacola-pensamento i.b2{width:13px;height:13px;right:20px;top:22px}
+.vchat-msgs .msg .ped-btn.sacola-voltar{margin-top:0}
 .vchat-msgs .msg.digitando{display:block;width:auto}
 .vchat-msgs .digitando i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5b8a72;margin-right:4px;animation:viniDig 1s ease-in-out infinite}
 .vchat-msgs .digitando i:nth-child(2){animation-delay:.15s}.vchat-msgs .digitando i:nth-child(3){animation-delay:.3s;margin-right:0}
@@ -2259,6 +2268,32 @@ renderKit();
    b.addEventListener('click',function(){ if(window.viniComprarSite) window.viniComprarSite(b.getAttribute('data-vale')); });
   });
  }
+ /* ===== "Ver a sacola" (pedido do Luis, 28/12/2026) =====
+    No fluxo do kit, o cliente ve a sacola personalizada REAL da
+    loja dentro de um balao de pensamento (nuvem de quadrinhos
+    saindo do Vini, com os circulozinhos de pensamento), sem sair
+    do chat. O botao "Voltar pro Vini" fecha a vista e devolve o
+    foco pra conversa — mesmo espirito do "Ver o perfume" /
+    "Voltar pro Vini" das paginas de perfume. A foto e real
+    (assets/sacola-inspired.jpg, foto do Luis da sacola da loja). */
+ function botaoSacolaHTML(){
+  return '<button type="button" class="ped-btn secundario ped-ver" data-sacola>🛍️ Ver a sacola</button>';
+ }
+ function mostrarSacola(){
+  var abertos=chatMsgs.querySelectorAll('.sacola-msg');
+  if(abertos.length){ abertos[abertos.length-1].scrollIntoView({block:'center'}); return; }
+  var d=document.createElement('div'); d.className='msg vini sacola-msg';
+  d.innerHTML='<div class="sacola-nuvem"><img src="https://inspiredfragrancias.com.br/assets/sacola-inspired.jpg" alt="Sacola personalizada da Inspired Fragrâncias"><div class="sacola-legenda">Essa é a nossa <b>sacola personalizada</b> 💙<br>Seu kit vai nela, prontinho pra presentear 🎁</div></div><div class="sacola-pensamento"><i class="b1"></i><i class="b2"></i></div><button type="button" class="ped-btn sacola-voltar" data-voltar-vini>💬 Voltar pro Vini</button>';
+  chatMsgs.appendChild(d); rolarFimChat();
+  var bv=d.querySelector('[data-voltar-vini]');
+  if(bv) bv.addEventListener('click',function(){ d.remove(); rolarFimChat(); if(chatInput) chatInput.focus(); });
+ }
+ function ligarBotaoSacola(box){
+  box.querySelectorAll('[data-sacola]').forEach(function(b){
+   b.addEventListener('click',function(){ mostrarSacola(); });
+  });
+ }
+ window.viniVerSacola=mostrarSacola;
  function finalizarAtendimento(btn,textoResposta){
   var i=textoResposta.search(/resumo pro lojista/i);
   var trecho=(i>=0?textoResposta.slice(i):textoResposta).slice(0,2000);
@@ -2280,6 +2315,9 @@ renderKit();
      falando de presente. Com presente, entram os botoes do
      vale-presente junto das saidas. */
   var ctxPresente=/presente|presentear|aniversario|namorad|esposa|marido|noiv/.test(perguntaNorm)||/presente/i.test(texto);
+  /* Contexto de KIT: pergunta ou resposta falando de kit — entra o
+     botao "Ver a sacola" (a sacola personalizada acompanha o kit). */
+  var ctxKit=/\bkit/.test(perguntaNorm)||/\bkit/i.test(texto);
   var querPagar=/pagar|pagamento|pix|entrada|fechar|quero/.test(perguntaNorm);
   var cods=codigosParaCompra(texto,perguntaNorm);
   /* Fallback do fechamento: a resposta do Vini ANUNCIA o botao
@@ -2299,7 +2337,7 @@ renderKit();
   function addP(c){ if(c&&SLUGS_SITE[c]&&!vistosP[c]&&ordem.length<3){ vistosP[c]=1; ordem.push(c); } }
   cods.forEach(addP);
   codigosCitados(texto).forEach(addP);
-  if(!temResumo && !(ctxExc && querPagar) && !ordem.length && !ctxPresente) return;
+  if(!temResumo && !(ctxExc && querPagar) && !ordem.length && !ctxPresente && !ctxKit) return;
   var d=document.createElement('div'); d.className='msg vini';
   var html='';
   ordem.forEach(function(c){
@@ -2309,6 +2347,7 @@ renderKit();
   if(ctxExc) html+=botoesEntradaHTML();
   if(ctxPresente) html+='<a class="ped-btn secundario ped-ver" href="#kits">👀 Ver kits & presentes</a>';
   if(ctxPresente) html+=botoesValeHTML(!!(ordem.length||ctxExc));
+  if(ctxKit) html+=botaoSacolaHTML();
   if(temResumo) html+='<button type="button" class="ped-btn'+((ctxExc||ordem.length||ctxPresente)?' secundario':'')+'" data-finalizar>✅ Finalizar atendimento</button>';
   if(!html) return;
   d.innerHTML=html;
@@ -2316,6 +2355,7 @@ renderKit();
   ligarBotoesCompra(d);
   ligarBotoesExc(d);
   ligarBotoesVale(d);
+  ligarBotaoSacola(d);
   var bf=d.querySelector('[data-finalizar]');
   if(bf) bf.addEventListener('click',function(){ finalizarAtendimento(bf,texto); });
  }
@@ -2338,6 +2378,7 @@ renderKit();
   chatBolha(pergunta,'cliente');
   var codCompra=(pergunta.toUpperCase().match(/\b(N100|N101|N102|N103|N104|N105|N106|N107|N108|N01|N02|N03|N04|N05|N06|N07|N08|N09|N10|N11|N12|N13|N14|N15|N16|N17|N18|N19|N20|N21|N22|N23|N24|N25|N26|N27|N28|N29|N30|N31|N32|N33|N34|N35|N36|N37|N38|N39|N40|N41|N42|N43|N44|N45|N46|N47|N48|N49|N50|N51|N52|N53|N54|N55|N56|N57|N58|N59|N60|N61|N62|N63|N64|N65|N66|N67|N68|N69|N70|N71|N72|N73|N74|N75|N76|N77|N78|N79|N80|N81|N82|N83|N84|N85|N86|N87|N88|N89|N90|N91|N92|N93|N94|N95|N96|N97|N98|N99|BS)\b/)||[])[1];
   if(codCompra && /comprar|quero|fecha|fechar|pedir|pagar|pix/.test(normSite(pergunta)) && window.viniComprarSite){ window.viniComprarSite(codCompra); return; }
+  if(/\bsacola\b/.test(normSite(pergunta))){ mostrarSacola(); return; }
   if(/acompanhar|meu pedido|status do pedido|cad[eê] meu/.test(normSite(pergunta)) && window.viniAcompanharPedido){ window.viniAcompanharPedido(); return; }
   var p=normSite(pergunta);
   /* Cliente pede o botao/pagamento SEM citar codigo nem nome do
@@ -2643,7 +2684,7 @@ renderKit();
   var ehClassico=!ehKit && !ehExc && !ehVale && /^N\d+$/.test(cod) && PRECO_SITE[cod]===120;
   var precoCab=ehKit?Math.round(precoKitSite(kit)*100):Math.round(PRECO_SITE[cod]*100);
   var tituloCab=ehKit?('🎁 '+esc(KIT_BASES_SITE[kit.base].nome)+' — Inspired '+esc(kit.perfume)+' · '+esc(kit.nomePerfume||'')):(cod+' · '+esc(NOMES[cod]));
-  d.innerHTML='<b>'+tituloCab+' — '+BRL(precoCab)+'</b>'+(ehKit&&kit.comps&&kit.comps.length?'<br>Complementos ('+kit.comps.map(esc).join(', ')+'): a gente confirma no WhatsApp, <b>sem custo agora</b> 😊':'')+(ehExc?'<br><b>Entrada de 50%</b> do seu perfume exclusivo — o restante você paga na entrega, e as notas você confirma com o Luis no WhatsApp 💙':'')+(ehVale?'<br>🎁 Você paga agora e recebe o <b>número do vale</b> (o nº do pedido). Ele(a) chama a loja com esse número e escolhe ou monta o perfume do jeito dela(e) 💙':'')+'<br>Pra gerar seu Pix, preenche rapidinho (nome, email e CPF vão só pro Mercado Pago):'+
+  d.innerHTML='<b>'+tituloCab+' — '+BRL(precoCab)+'</b>'+(ehKit&&kit.comps&&kit.comps.length?'<br>Complementos ('+kit.comps.map(esc).join(', ')+'): a gente confirma no WhatsApp, <b>sem custo agora</b> 😊':'')+(ehExc?'<br><b>Entrada de 50%</b> do seu perfume exclusivo — o restante você paga na entrega, e as notas você confirma com o Luis no WhatsApp 💙':'')+(ehVale?'<br>🎁 Você paga agora e recebe o <b>número do vale</b> (o nº do pedido). Ele(a) chama a loja com esse número e escolhe ou monta o perfume do jeito dela(e) 💙':'')+(ehKit?'<button type="button" class="ped-btn secundario" data-ver-sacola>🛍️ Ver a sacola</button>':'')+'<br>Pra gerar seu Pix, preenche rapidinho (nome, email e CPF vão só pro Mercado Pago):'+
    '<form class="ped-form" novalidate>'+
    '<input name="nome" placeholder="Seu nome completo" autocomplete="name">'+
    '<input name="email" type="email" placeholder="Seu email" autocomplete="email">'+
@@ -2662,6 +2703,8 @@ renderKit();
    '</div>'+
    '<div class="ped-erro"></div>'+
    '<button type="submit" class="ped-btn">💠 Gerar meu Pix</button></form>';
+  var btnSacola=d.querySelector('[data-ver-sacola]');
+  if(btnSacola) btnSacola.addEventListener('click',function(){ if(window.viniVerSacola) window.viniVerSacola(); });
   var form=d.querySelector('form'), erro=d.querySelector('.ped-erro');
   /* ===== Como receber (2 passos) + CEP com ViaCEP =====
      Passo 1 (sempre): nome/email/CPF/qtd + a escolha de recebimento.
