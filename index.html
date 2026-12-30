@@ -399,6 +399,13 @@
 .sacola-pensamento i.b1{width:22px;height:22px;right:38px;top:2px}
 .sacola-pensamento i.b2{width:13px;height:13px;right:20px;top:22px}
 .vchat-msgs .msg .ped-btn.sacola-voltar{margin-top:0}
+.kit-item{border:1px solid #dbe4f5;border-radius:14px;padding:10px;margin:0 0 12px;background:#fbfcff}
+.kit-item img{display:block;width:100%;border-radius:10px}
+.kit-item .kit-nome{margin-top:8px;font-weight:800;color:#0B2D68;font-size:.95rem;line-height:1.3}
+.kit-item .kit-preco{font-weight:800;color:#0B2D68;font-size:1.1rem;margin-top:2px}
+.kit-item .kit-det{font-size:.82rem;color:#44506b;line-height:1.35;margin-top:2px;white-space:normal}
+.kit-item .ped-btn{margin-top:8px;width:100%}
+
 .vchat-msgs .msg.digitando{display:block;width:auto}
 .vchat-msgs .digitando i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5b8a72;margin-right:4px;animation:viniDig 1s ease-in-out infinite}
 .vchat-msgs .digitando i:nth-child(2){animation-delay:.15s}.vchat-msgs .digitando i:nth-child(3){animation-delay:.3s;margin-right:0}
@@ -2294,6 +2301,55 @@ renderKit();
   });
  }
  window.viniVerSacola=mostrarSacola;
+ /* ===== "Ver o kit" (pedido do Luis, 30/12/2026) =====
+    Mesmo formato do "Ver a sacola": no contexto de kit, o botao
+    "🎁 Ver o kit" abre os kits oficiais na nuvem de pensamento —
+    foto + nome + preco de cada um (caneca 50/100, copo 50/100,
+    precos IDENTICOS aos do servidor/montador) — e tocar num kit
+    abre a compra dele direto pelo site (cliente escolhe o perfume
+    na hora, via viniComprarKit). "Voltar pro Vini" fecha. */
+ var KITS_VER=[
+  {base:'caneca50',img:'kit-caneca-chat.jpg',nome:'Kit 50ml + Caneca Exclusiva',preco:'R$ 159,90',det:'Perfume 50ml à escolha + caneca exclusiva Inspired'},
+  {base:'caneca100',img:'kit-caneca-chat.jpg',nome:'Kit 100ml + Caneca Exclusiva',preco:'R$ 219,90',det:'Perfume 100ml à escolha + caneca exclusiva Inspired'},
+  {base:'copo50',img:'kit-copo-chat.jpg',nome:'Kit 50ml + Copo Térmico Exclusivo',preco:'R$ 179,90',det:'Perfume 50ml à escolha + copo térmico Inspired'},
+  {base:'copo100',img:'kit-copo-chat.jpg',nome:'Kit 100ml + Copo Térmico Exclusivo',preco:'R$ 239,90',det:'Perfume 100ml à escolha + copo térmico Inspired'}
+ ];
+ var kitEscolhido=null;
+ function botaoKitHTML(){
+  return '<button type="button" class="ped-btn secundario ped-ver" data-kit>🎁 Ver o kit</button>';
+ }
+ function montarKitHTML(){
+  var h='<div class="sacola-legenda" style="margin:0 0 10px">Esses são os <b>kits oficiais</b> da Inspired 🎁<br>É só tocar no kit que você quer:</div>';
+  KITS_VER.forEach(function(k){
+   h+='<div class="kit-item"><img src="https://inspiredfragrancias.com.br/assets/'+k.img+'" alt="'+k.nome+'"><div class="kit-nome">'+k.nome+'</div><div class="kit-preco">'+k.preco+'</div><div class="kit-det">'+k.det+'</div><button type="button" class="ped-btn" data-kit-base="'+k.base+'">Quero este kit</button></div>';
+  });
+  return h;
+ }
+ function mostrarKit(){
+  var abertos=chatMsgs.querySelectorAll('.kit-msg');
+  if(abertos.length){ abertos[abertos.length-1].scrollIntoView({block:'center'}); return; }
+  var d=document.createElement('div'); d.className='msg vini sacola-msg kit-msg';
+  d.innerHTML='<div class="sacola-nuvem">'+montarKitHTML()+'</div><div class="sacola-pensamento"><i class="b1"></i><i class="b2"></i></div><button type="button" class="ped-btn sacola-voltar" data-voltar-vini>💬 Voltar pro Vini</button>';
+  chatMsgs.appendChild(d); rolarFimChat();
+  var bv=d.querySelector('[data-voltar-vini]');
+  if(bv) bv.addEventListener('click',function(){ d.remove(); rolarFimChat(); if(chatInput) chatInput.focus(); });
+  d.querySelectorAll('[data-kit-base]').forEach(function(b){
+   b.addEventListener('click',function(){
+    var k=null; KITS_VER.forEach(function(x){ if(x.base===b.getAttribute('data-kit-base')) k=x; });
+    if(!k) return;
+    kitEscolhido=k; d.remove();
+    chatBolha('Quero este kit: '+k.nome+' ('+k.preco+') 🎁','cliente');
+    chatBolha('Ótima escolha! 🎁 O <b>'+k.nome+'</b> sai por <b>'+k.preco+'</b> — e vai na nossa <b>sacola personalizada</b>, prontinho pra presentear 💙<br>Agora me conta: <b>qual perfume</b> você quer nele? Pode ser o nome ou o código (ex.: N29 One Million) 😊','vini');
+   });
+  });
+ }
+ function ligarBotaoKit(box){
+  box.querySelectorAll('[data-kit]').forEach(function(b){
+   b.addEventListener('click',function(){ mostrarKit(); });
+  });
+ }
+ window.viniVerKit=mostrarKit;
+
  function finalizarAtendimento(btn,textoResposta){
   var i=textoResposta.search(/resumo pro lojista/i);
   var trecho=(i>=0?textoResposta.slice(i):textoResposta).slice(0,2000);
@@ -2347,6 +2403,7 @@ renderKit();
   if(ctxExc) html+=botoesEntradaHTML();
   if(ctxPresente) html+='<a class="ped-btn secundario ped-ver" href="#kits">👀 Ver kits & presentes</a>';
   if(ctxPresente) html+=botoesValeHTML(!!(ordem.length||ctxExc));
+  if(ctxKit) html+=botaoKitHTML();
   if(ctxKit) html+=botaoSacolaHTML();
   if(temResumo) html+='<button type="button" class="ped-btn'+((ctxExc||ordem.length||ctxPresente)?' secundario':'')+'" data-finalizar>✅ Finalizar atendimento</button>';
   if(!html) return;
@@ -2356,6 +2413,7 @@ renderKit();
   ligarBotoesExc(d);
   ligarBotoesVale(d);
   ligarBotaoSacola(d);
+  ligarBotaoKit(d);
   var bf=d.querySelector('[data-finalizar]');
   if(bf) bf.addEventListener('click',function(){ finalizarAtendimento(bf,texto); });
  }
@@ -2376,8 +2434,15 @@ renderKit();
  }
  function responderChat(pergunta){
   chatBolha(pergunta,'cliente');
+  if(kitEscolhido && window.viniComprarKit){
+   var codK=(pergunta.toUpperCase().match(/\b(N\d{1,3})\b/)||[])[1];
+   if(codK && NOMES_PERFUMES[codK]){ var kk=kitEscolhido; kitEscolhido=null; window.viniComprarKit(kk.base,codK,NOMES_PERFUMES[codK]); return; }
+   var pk=perfumeNaPergunta(pergunta);
+   if(pk){ var kk2=kitEscolhido; kitEscolhido=null; window.viniComprarKit(kk2.base,pk.cod,pk.nome); return; }
+  }
   var codCompra=(pergunta.toUpperCase().match(/\b(N100|N101|N102|N103|N104|N105|N106|N107|N108|N01|N02|N03|N04|N05|N06|N07|N08|N09|N10|N11|N12|N13|N14|N15|N16|N17|N18|N19|N20|N21|N22|N23|N24|N25|N26|N27|N28|N29|N30|N31|N32|N33|N34|N35|N36|N37|N38|N39|N40|N41|N42|N43|N44|N45|N46|N47|N48|N49|N50|N51|N52|N53|N54|N55|N56|N57|N58|N59|N60|N61|N62|N63|N64|N65|N66|N67|N68|N69|N70|N71|N72|N73|N74|N75|N76|N77|N78|N79|N80|N81|N82|N83|N84|N85|N86|N87|N88|N89|N90|N91|N92|N93|N94|N95|N96|N97|N98|N99|BS)\b/)||[])[1];
   if(codCompra && /comprar|quero|fecha|fechar|pedir|pagar|pix/.test(normSite(pergunta)) && window.viniComprarSite){ window.viniComprarSite(codCompra); return; }
+  if(/\bver\s+(o\s+)?kits?\b/.test(normSite(pergunta))){ mostrarKit(); return; }
   if(/\bsacola\b/.test(normSite(pergunta))){ mostrarSacola(); return; }
   if(/acompanhar|meu pedido|status do pedido|cad[eê] meu/.test(normSite(pergunta)) && window.viniAcompanharPedido){ window.viniAcompanharPedido(); return; }
   var p=normSite(pergunta);
