@@ -401,6 +401,7 @@
 .vchat-msgs .msg .ped-btn.sacola-voltar{margin-top:0}
 .kit-item{border:1px solid #dbe4f5;border-radius:14px;padding:10px;margin:0 0 12px;background:#fbfcff}
 .kit-item img{display:block;width:100%;border-radius:10px}
+.kit-item img.kit-foto{cursor:pointer}
 .kit-item .kit-nome{margin-top:8px;font-weight:800;color:#0B2D68;font-size:.95rem;line-height:1.3}
 .kit-item .kit-preco{font-weight:800;color:#0B2D68;font-size:1.1rem;margin-top:2px}
 .kit-item .kit-det{font-size:.82rem;color:#44506b;line-height:1.35;margin-top:2px;white-space:normal}
@@ -2309,21 +2310,32 @@ renderKit();
     abre a compra dele direto pelo site (cliente escolhe o perfume
     na hora, via viniComprarKit). "Voltar pro Vini" fecha. */
  var KITS_VER=[
-  {base:'caneca50',img:'kit-caneca-chat.jpg',nome:'Kit 50ml + Caneca Exclusiva',preco:'R$ 159,90',det:'Perfume 50ml à escolha + caneca exclusiva Inspired'},
-  {base:'caneca100',img:'kit-caneca-chat.jpg',nome:'Kit 100ml + Caneca Exclusiva',preco:'R$ 219,90',det:'Perfume 100ml à escolha + caneca exclusiva Inspired'},
-  {base:'copo50',img:'kit-copo-chat.jpg',nome:'Kit 50ml + Copo Térmico Exclusivo',preco:'R$ 179,90',det:'Perfume 50ml à escolha + copo térmico Inspired'},
-  {base:'copo100',img:'kit-copo-chat.jpg',nome:'Kit 100ml + Copo Térmico Exclusivo',preco:'R$ 239,90',det:'Perfume 100ml à escolha + copo térmico Inspired'}
+  {base:'caneca50',img:'kit-caneca-chat.jpg',img2:'kit-caneca-chat2.jpg',nome:'Kit 50ml + Caneca Exclusiva',preco:'R$ 159,90',det:'Perfume 50ml à escolha + caneca exclusiva Inspired'},
+  {base:'caneca100',img:'kit-caneca-chat.jpg',img2:'kit-caneca-chat2.jpg',nome:'Kit 100ml + Caneca Exclusiva',preco:'R$ 219,90',det:'Perfume 100ml à escolha + caneca exclusiva Inspired'},
+  {base:'copo50',img:'kit-copo-chat.jpg',img2:'kit-copo-chat2.jpg',nome:'Kit 50ml + Copo Térmico Exclusivo',preco:'R$ 179,90',det:'Perfume 50ml à escolha + copo térmico Inspired'},
+  {base:'copo100',img:'kit-copo-chat.jpg',img2:'kit-copo-chat2.jpg',nome:'Kit 100ml + Copo Térmico Exclusivo',preco:'R$ 239,90',det:'Perfume 100ml à escolha + copo térmico Inspired'}
  ];
  var kitEscolhido=null;
  function botaoKitHTML(){
   return '<button type="button" class="ped-btn secundario ped-ver" data-kit>🎁 Ver o kit</button>';
  }
  function montarKitHTML(){
-  var h='<div class="sacola-legenda" style="margin:0 0 10px">Esses são os <b>kits oficiais</b> da Inspired 🎁<br>É só tocar no kit que você quer:</div>';
+  var h='<div class="sacola-legenda" style="margin:0 0 10px">Esses são os <b>kits oficiais</b> da Inspired 🎁<br>Toque na <b>foto</b> pra ver o kit de pertinho 👆<br>E no botão pra escolher o seu:</div>';
   KITS_VER.forEach(function(k){
-   h+='<div class="kit-item"><img src="https://inspiredfragrancias.com.br/assets/'+k.img+'" alt="'+k.nome+'"><div class="kit-nome">'+k.nome+'</div><div class="kit-preco">'+k.preco+'</div><div class="kit-det">'+k.det+'</div><button type="button" class="ped-btn" data-kit-base="'+k.base+'">Quero este kit</button></div>';
+   h+='<div class="kit-item"><img class="kit-foto" data-kit-foto src="https://inspiredfragrancias.com.br/assets/'+k.img+'" data-img-a="https://inspiredfragrancias.com.br/assets/'+k.img+'" data-img-b="https://inspiredfragrancias.com.br/assets/'+k.img2+'" alt="'+k.nome+'" title="Toque pra ver de pertinho"><div class="kit-nome">'+k.nome+'</div><div class="kit-preco">'+k.preco+'</div><div class="kit-det">'+k.det+'</div><button type="button" class="ped-btn" data-kit-base="'+k.base+'">Quero este kit</button></div>';
   });
   return h;
+ }
+ /* Tocar na foto do kit troca a foto dele: cartaz completo <->
+    detalhe de pertinho (as duas sao derivadas das fotos oficiais
+    do kit). Pedido do Luis, 02/01/2027. */
+ function ligarFotosKit(d){
+  d.querySelectorAll('[data-kit-foto]').forEach(function(img){
+   img.addEventListener('click',function(){
+    var a=img.getAttribute('data-img-a'), b=img.getAttribute('data-img-b');
+    img.src=(img.src===a)?b:a;
+   });
+  });
  }
  function mostrarKit(){
   var abertos=chatMsgs.querySelectorAll('.kit-msg');
@@ -2331,6 +2343,7 @@ renderKit();
   var d=document.createElement('div'); d.className='msg vini sacola-msg kit-msg';
   d.innerHTML='<div class="sacola-nuvem">'+montarKitHTML()+'</div><div class="sacola-pensamento"><i class="b1"></i><i class="b2"></i></div><button type="button" class="ped-btn sacola-voltar" data-voltar-vini>💬 Voltar pro Vini</button>';
   chatMsgs.appendChild(d); rolarFimChat();
+  ligarFotosKit(d);
   var bv=d.querySelector('[data-voltar-vini]');
   if(bv) bv.addEventListener('click',function(){ d.remove(); rolarFimChat(); if(chatInput) chatInput.focus(); });
   d.querySelectorAll('[data-kit-base]').forEach(function(b){
@@ -2401,7 +2414,7 @@ renderKit();
    if(cods.indexOf(c)>=0) html+=botoesCompraHTML([c]);
   });
   if(ctxExc) html+=botoesEntradaHTML();
-  if(ctxPresente) html+='<a class="ped-btn secundario ped-ver" href="#kits">👀 Ver kits & presentes</a>';
+  if(ctxPresente) html+='<button type="button" class="ped-btn secundario ped-ver" data-kit>👀 Ver kits & presentes</button>';
   if(ctxPresente) html+=botoesValeHTML(!!(ordem.length||ctxExc));
   if(ctxKit) html+=botaoKitHTML();
   if(ctxKit) html+=botaoSacolaHTML();
